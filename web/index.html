@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquidity Migration Map</title>
+<style>
+  :root { --bg: #fff; --fg: #111; --muted: #666; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1115; --fg: #e8e8e8; --muted: #999; } }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 16px; }
+  small, .muted { color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; } td, th { padding: 4px 8px; text-align: right; border-bottom: 1px solid #8883; } td:first-child, th:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<h1>Liquidity Migration Map</h1>
+<p class="muted">Pipeline check page. The dashboard comes next.</p>
+<p id="status">Loading…</p>
+<table id="tokens"></table>
+<p><small>Data provided by <a href="https://www.coingecko.com/en/api?utm_source=liquidity-migration-map&utm_medium=referral">CoinGecko</a>. On-chain data provided by <a href="https://www.geckoterminal.com/?utm_source=liquidity-migration-map&utm_medium=referral">GeckoTerminal</a>.</small></p>
+<script>
+const fmt = n => n == null ? "–" : "$" + (n / 1e6).toFixed(1) + "M";
+const pct = n => n == null ? "–" : (n * 100).toFixed(1) + "%";
+Promise.all([fetch("/data/meta.json").then(r => r.json()), fetch("/status.json").then(r => r.ok ? r.json() : null), fetch("/data/tokens.json").then(r => r.json())])
+  .then(([meta, status, tokens]) => {
+    document.getElementById("status").textContent =
+      `Latest day: ${meta.latest_day} · ${meta.tokens} tokens · exported ${meta.exported_at.slice(0, 16)} UTC` +
+      (status ? ` · last run: ${status.mode} ${status.ok ? "ok" : "FAILED"} at ${status.finished_at.slice(0, 16)} UTC` : "");
+    const rows = tokens.slice(0, 40).map(t => `<tr><td>${(t.symbol || t.coingecko_id).toUpperCase()}${t.is_sunrise_listing ? " ☀" : ""}</td><td>${fmt(t.total_volume_30d_usd)}</td><td>${fmt(t.solana_dex_volume_30d_usd)}</td><td>${pct(t.solana_share_30d)}</td></tr>`);
+    document.getElementById("tokens").innerHTML = `<tr><th>Token (30d)</th><th>Total volume</th><th>Solana DEX</th><th>Solana share</th></tr>` + rows.join("");
+  })
+  .catch(e => { document.getElementById("status").textContent = "No data yet: " + e; });
+</script>
+</body>
+</html>

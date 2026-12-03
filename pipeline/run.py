@@ -1,0 +1,59 @@
+"""Runs the whole pipeline: extract + load (Python), transform + test (dbt), export (JSON for the site).
+
+Usage: python pipeline/run.py daily|backfill
+Writes a run record to $SITE_DIR/status.json so the site can show when data last updated.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PY = sys.executable
+DBT = str(Path(PY).parent / "dbt")
+SITE_DIR = Path(os.environ.get("SITE_DIR") or ROOT / "data" / "site")
+
+
+def steps(mode):
+    backfill = ["--backfill"] if mode == "backfill" else []
+    dbt = [DBT, "--no-use-colors"]
+    d = ["--profiles-dir", "."]
+    return [
+        ("extract refs", [PY, "pipeline/extract.py", "refs"], ROOT),
+        ("dbt universe", dbt + ["build", *d, "--select", "+int_universe"], ROOT / "warehouse"),
+        ("extract pools", [PY, "pipeline/extract.py", "pools"], ROOT),
+        ("dbt tracked pools", dbt + ["build", *d, "--select", "+int_tracked_pools"], ROOT / "warehouse"),
+        ("extract ohlcv", [PY, "pipeline/extract.py", "ohlcv", *backfill], ROOT),
+        ("extract market_chart", [PY, "pipeline/extract.py", "market_chart"], ROOT),
+        ("dbt source freshness", dbt + ["source", "freshness", *d], ROOT / "warehouse"),
+        ("dbt build", dbt + ["build", *d], ROOT / "warehouse"),
+        ("export", [PY, "pipeline/export.py"], ROOT),
+    ]
+
+
+def main(mode):
+    SITE_DIR.mkdir(parents=True, exist_ok=True)
+    record = {"mode": mode, "started_at": datetime.now(timezone.utc).isoformat(), "steps": [], "ok": True}
+    for name, cmd, cwd in steps(mode):
+        t = time.time()
+        print(f"== {name}", flush=True)
+        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+        sys.stdout.write(r.stdout[-4000:])
+        sys.stderr.write(r.stderr[-4000:])
+        record["steps"].append({"step": name, "ok": r.returncode == 0, "seconds": round(time.time() - t)})
+        if r.returncode != 0:
+            record["ok"] = False
+            record["error"] = (r.stdout + r.stderr)[-2000:]
+            break  # later steps depend on this one; the site keeps serving the last good export
+    record["finished_at"] = datetime.now(timezone.utc).isoformat()
+    (SITE_DIR / "status.json").write_text(json.dumps(record, indent=2))
+    return record["ok"]
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) > 1 else "daily"
+    assert mode in ("daily", "backfill"), mode
+    sys.exit(0 if main(mode) else 1)
