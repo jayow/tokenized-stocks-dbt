@@ -105,11 +105,19 @@ def ohlcv(con, args):
     with ThreadPoolExecutor(max_workers=WORKERS) as pool_exec:
         futures = [pool_exec.submit(_fetch_pool_history, net, pool, created, seen.get((net, pool)), args.backfill)
                    for (net, pool), created in pairs.items()]
+        failed = 0
         for i, f in enumerate(as_completed(futures), 1):
-            for key, params, data in f.result():
+            try:
+                pages = f.result()
+            except Exception as e:  # one bad pool must not stop the run; it is retried next run
+                failed += 1
+                print(f"  skipped a pool: {e}", flush=True)
+                continue
+            for key, params, data in pages:
                 raw.save(con, "pool_ohlcv_day", key, params, data)
             if i % 200 == 0:
                 print(f"  {i}/{len(futures)} pools, {cg.calls} calls", flush=True)
+    print(f"ohlcv: {failed} pools failed", flush=True)
 
 
 def market_chart(con, args):

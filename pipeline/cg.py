@@ -33,7 +33,7 @@ class NotFound(Exception):
 def get(path, **params):
     """GET a CoinGecko endpoint. Retries on 429 and 5xx; raises NotFound on 404."""
     global calls
-    url = BASE + path + ("?" + urllib.parse.urlencode(params) if params else "")
+    url = BASE + urllib.parse.quote(path, safe="/:") + ("?" + urllib.parse.urlencode(params) if params else "")
     req = urllib.request.Request(url, headers={"x-cg-pro-api-key": KEY, "accept": "application/json"})
     for attempt in range(5):
         calls += 1
