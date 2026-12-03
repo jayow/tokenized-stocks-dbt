@@ -1,7 +1,12 @@
 -- One row per tracked coin.
+-- Names come from the coins list, falling back to markets for coins with no contract address (native coins).
 with names as (
     select coingecko_id, max(symbol) as symbol, max(coin_name) as coin_name
-    from {{ ref('stg_coins__platforms') }}
+    from (
+        select coingecko_id, symbol, coin_name from {{ ref('stg_coins__platforms') }}
+        union all
+        select coingecko_id, symbol, coin_name from {{ ref('stg_coins__markets') }}
+    )
     group by coingecko_id
 ),
 

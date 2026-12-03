@@ -18,7 +18,7 @@ import cg
 import raw
 
 TODAY = datetime.now(timezone.utc).date().isoformat()  # UTC, same on a laptop and on Railway
-WORKERS = 6  # about 400 calls a minute, under the 500 RPM Analyst limit
+WORKERS = 5  # about 350 calls a minute, under the 500 RPM Analyst limit
 
 
 def coin_filter(args):
