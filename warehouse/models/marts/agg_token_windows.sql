@@ -40,6 +40,9 @@ select
     solana_dex_30d / nullif(solana_dex_30d + other_dex_30d, 0)
         - solana_dex_prior_30d / nullif(solana_dex_prior_30d + other_dex_prior_30d, 0) as solana_share_of_dex_change,
     solana_dex_30d / nullif(total_30d, 0) as solana_share_of_total_30d,
+    solana_dex_prior_30d / nullif(total_prior_30d, 0) as solana_share_of_total_prior_30d,
+    solana_dex_30d / nullif(total_30d, 0) - solana_dex_prior_30d / nullif(total_prior_30d, 0) as solana_share_of_total_change,
+    cex_and_other_30d / nullif(total_30d, 0) as cex_and_other_share_30d,
     solana_dex_90d / nullif(solana_dex_90d + other_dex_90d, 0) as solana_share_of_dex_90d,
     (select last_day from anchor) as as_of_day
 from agg

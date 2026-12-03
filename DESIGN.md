@@ -1,4 +1,4 @@
-# Liquidity Migration Map: data design
+# Solana vs the World: data design
 
 ELT pipeline. Python extracts and loads raw API responses into DuckDB. dbt Core (dbt-duckdb) does every transform and test in SQL. The dashboard reads exported marts only.
 
