@@ -1,5 +1,5 @@
--- One row per tracked coin.
--- Names come from the coins list, falling back to markets for coins with no contract address (native coins).
+-- One row per tracked token (one issuer's version of one stock).
+-- Names come from the coins list, falling back to markets for tokens with no contract address.
 with names as (
     select coingecko_id, max(symbol) as symbol, max(coin_name) as coin_name
     from (
@@ -20,14 +20,12 @@ select
     u.coingecko_id,
     n.symbol,
     n.coin_name,
+    m.asset_id,
+    m.issuer,
+    m.asset_type,
     u.market_cap_rank,
-    g.token_group,
-    u.is_sunrise_listing,
-    u.sunrise_listing_date,
-    u.sunrise_origin_chain,
-    u.sunrise_bridge_route,
     w.networks
 from {{ ref('int_universe') }} as u
+inner join {{ ref('int_asset_map') }} as m on m.coingecko_id = u.coingecko_id
 left join names as n on n.coingecko_id = u.coingecko_id
 left join networks as w on w.coingecko_id = u.coingecko_id
-left join {{ ref('int_token_group') }} as g on g.coingecko_id = u.coingecko_id

@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: dim_token
-    description: One row per tracked coin, with Sunrise listing details where they exist.
+    description: One row per tracked token, one issuer's version of one stock, with its stock (asset_id) and issuer.
     columns:
       - name: coingecko_id
         tests: [unique, not_null]
@@ -71,18 +71,13 @@ models:
       - name: volume_usd
         tests: [non_negative]
 
-  - name: agg_sector_share_24h
-    description: Solana DEX vs other DEX vs CEX per sector for each daily 24h snapshot.
-    tests:
-      - unique_combination:
-          arguments:
-            columns: [sector, snapshot_date]
+  - name: agg_market_24h
+    description: All tracked stocks together, Solana DEX vs other DEX vs CEX, for each daily 24h snapshot.
     columns:
-      - name: sector
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['Tokenized stocks', 'Stablecoins', 'Other RWA', 'Crypto', 'Sunrise listings', 'All']
+      - name: snapshot_date
+        tests: [unique, not_null]
+      - name: total_volume_usd
+        tests: [not_null, non_negative]
 
   - name: agg_token_windows
     description: DEX split per coin for the last 30 days, the prior 30 days and the last 90 days.
@@ -109,31 +104,24 @@ models:
       - name: dex_volume_usd
         tests: [non_negative]
 
-  - name: agg_sector_share_daily
-    description: Solana vs other chains' DEX volume per sector per day, from pool candles. DEX only.
-    tests:
-      - unique_combination:
-          arguments:
-            columns: [sector, day]
+  - name: agg_market_daily
+    description: All tracked stocks together, Solana vs other chains' DEX volume per day, from pool candles. DEX only; history layer, not on the site yet.
     columns:
-      - name: sector
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['Tokenized stocks', 'Stablecoins', 'Other RWA', 'Crypto', 'Sunrise listings', 'All']
+      - name: day
+        tests: [unique, not_null]
       - name: solana_share_of_dex
         tests: [non_negative]
 
   - name: dim_asset
-    description: One row per asset. A tokenized stock is one asset with all its wrappers (xStocks, Ondo, bStocks, Coinbase, Robinhood, ...); any other coin is its own asset.
+    description: One row per stock or ETF (CoinGecko RWA id), with every issuer's token counted together (xStocks, Ondo, bStocks, Coinbase, Robinhood, ...).
     columns:
       - name: asset_id
         tests: [unique, not_null]
-      - name: token_group
+      - name: asset_type
         tests:
           - accepted_values:
               arguments:
-                values: ['Tokenized stocks', 'Stablecoins', 'Other RWA', 'Crypto']
+                values: ['stock', 'etf']
 
   - name: fct_asset_venue_24h
     description: fct_token_venue_24h summed per asset and daily snapshot.

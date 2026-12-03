@@ -3,7 +3,6 @@ version: "1.0.0"
 profile: liquidity_migration_map
 
 model-paths: ["models"]
-seed-paths: ["seeds"]
 macro-paths: ["macros"]
 test-paths: ["tests"]
 
@@ -18,15 +17,3 @@ models:
     marts:
       +schema: marts
       +materialized: table
-
-seeds:
-  liquidity_migration_map:
-    +schema: seeds
-    sunrise_listings:
-      +column_types:
-        listing_date: date
-    stock_underlying_overrides:
-      +column_types:
-        coingecko_id: varchar
-        underlying_ticker: varchar
-        note: varchar

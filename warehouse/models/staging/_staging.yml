@@ -69,12 +69,6 @@ models:
         tests:
           - non_negative
 
-  - name: stg_coins__category_members
-    tests:
-      - unique_combination:
-          arguments:
-            columns: [category_id, coingecko_id]
-
   - name: stg_snapshot__tickers
     description: Every market for each coin at snapshot time, CEX and DEX, with rolling 24h volume and 2% depth.
     tests:
@@ -103,3 +97,15 @@ models:
         tests: [not_null]
       - name: volume_24h_usd
         tests: [non_negative]
+
+  - name: stg_rwas__tokens
+    description: CoinGecko's own stock grouping (/rwas/{id}?tokens=true), one row per stock or ETF and token.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [rwa_id, coingecko_id]
+    columns:
+      - name: rwa_id
+        tests: [not_null]
+      - name: coingecko_id
+        tests: [not_null]

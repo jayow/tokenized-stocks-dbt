@@ -21,22 +21,12 @@ models:
           arguments:
             columns: [coingecko_id, network_id, pool_address]
 
-  - name: int_token_group
-    columns:
-      - name: coingecko_id
-        tests: [unique, not_null]
-      - name: token_group
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['Tokenized stocks', 'Stablecoins', 'Other RWA', 'Crypto']
-
   - name: int_stock_underlying
-    description: Underlying stock ticker for every tokenized stock wrapper, read from issuer, symbol and name.
+    description: The real stock or ETF behind every tokenized stock token, from CoinGecko's /rwas grouping.
     columns:
       - name: coingecko_id
         tests: [unique, not_null]
-      - name: underlying_ticker
+      - name: rwa_id
         tests: [not_null]
 
   - name: int_asset_map

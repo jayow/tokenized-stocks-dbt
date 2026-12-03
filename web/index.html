@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solana vs the World</title>
-<meta name="description" content="Where tokenized stocks trade: Solana DEXes vs other chains' DEXes vs CEXes, every issuer's wrapper counted together, measured daily from CoinGecko and GeckoTerminal data.">
+<title>Where Tokenized Stocks Trade</title>
+<meta name="description" content="Where tokenized stocks trade: CEXes vs Solana DEXes vs other chains' DEXes, every issuer's token counted together, measured daily from CoinGecko and GeckoTerminal data.">
 <style>
 :root {
   color-scheme: light;
@@ -116,8 +116,8 @@ footer p { margin: 6px 0; }
 <div class="wrap">
   <header>
     <div class="brand">Hanyon Analytics</div>
-    <h1>Solana vs the World</h1>
-    <p class="muted" style="margin:0;max-width:720px">Where tokenized stocks actually trade: Solana DEXes against every other chain's DEXes and every CEX, with every issuer's token for a stock (xStocks, Ondo, Binance bStocks, Coinbase, Robinhood and more) counted together. Every number is measured from CoinGecko and GeckoTerminal, none is estimated. Updated daily.</p>
+    <h1>Where Tokenized Stocks Trade</h1>
+    <p class="muted" style="margin:0;max-width:720px">Every venue that trades tokenized stocks, split apart: CEX order books, Solana DEXes and every other chain's DEXes, with every issuer's token for a stock (xStocks, Ondo, Binance bStocks, Coinbase, Robinhood and more) counted together. Every number is measured from CoinGecko and GeckoTerminal, none is estimated. Updated daily.</p>
   </header>
 
   <div class="card hero-card">
@@ -184,9 +184,9 @@ footer p { margin: 6px 0; }
   </section>
 
   <footer>
-    <p><b>Method.</b> Every number is measured, none is derived. Last 24h: DEX volume is GeckoTerminal's 24h volume across all pools of the token on each chain. CEX volume is the sum of CoinGecko's tickers on centralized exchanges, leaving out tickers CoinGecko flags as stale or anomalous. Both are taken in one daily snapshot just after 00:00 UTC. CoinGecko keeps no per-token CEX history, so this site shows the latest 24h only. History will be added once our daily snapshots have built it up. Volume is raw, with no wash trading filter. Stocks are tokens in CoinGecko's tokenized stock, ETF and pre-IPO categories, grouped by the real stock: every issuer's wrapper (xStocks, Ondo, Binance bStocks, Coinbase, Robinhood, Bitget rStocks and others), on any chain, counts toward the stock. A stock is tracked when at least one wrapper is on Solana and its wrappers span two or more chains. The stock is read from each wrapper's name and symbol. Leveraged and inverse ETFs have their own tickers and are listed separately.</p>
+    <p><b>Method.</b> Every number is measured, none is derived. Last 24h: DEX volume is GeckoTerminal's 24h volume across all pools of the token on each chain. CEX volume is the sum of CoinGecko's tickers on centralized exchanges, leaving out tickers CoinGecko flags as stale or anomalous. Both are taken in one daily snapshot just after 00:00 UTC. CoinGecko keeps no per-token CEX history, so this site shows the latest 24h only. History will be added once our daily snapshots have built it up. Volume is raw, with no wash trading filter. Tokens are grouped by the real stock or ETF using CoinGecko's own grouping (the /rwas endpoints): every issuer's token (xStocks, Ondo, Binance bStocks, Coinbase, Robinhood, Reality and others), on any chain, counts toward the stock. A stock is tracked when at least one token is on Solana and its tokens span two or more chains. Leveraged and inverse ETFs are their own entries.</p>
     <p id="f-status"></p>
-    <p>Data provided by <a href="https://www.coingecko.com/en/api?utm_source=solana-vs-the-world&utm_medium=referral">CoinGecko</a>. On-chain data provided by <a href="https://www.geckoterminal.com/?utm_source=solana-vs-the-world&utm_medium=referral">GeckoTerminal</a>. Built by <a href="https://hanyon.app">Hanyon Analytics</a>.</p>
+    <p>Data provided by <a href="https://www.coingecko.com/en/api?utm_source=hanyon-tokenized-stocks&utm_medium=referral">CoinGecko</a>. On-chain data provided by <a href="https://www.geckoterminal.com/?utm_source=hanyon-tokenized-stocks&utm_medium=referral">GeckoTerminal</a>. Built by <a href="https://hanyon.app">Hanyon Analytics</a>. <a href="/docs">Data model (dbt docs)</a>.</p>
   </footer>
 </div>
 <div class="tip" id="tip" role="tooltip"></div>
@@ -219,8 +219,8 @@ const VENUES = [
   { key: "cex", name: "CEX", color: "var(--s3)" },
 ];
 
-const state = { sector: "Tokenized stocks", query: "", sort: "soldex", dir: -1, showAll: false, token: null };
-let TOKENS = [], CHAINS = {}, CEX = {}, WRAPPERS = {}, LEAGUE = { issuers: [], chains: [] }, META = {}, SECTORS = null, VERSION = "";
+const state = { query: "", sort: "soldex", dir: -1, showAll: false, token: null };
+let TOKENS = [], CHAINS = {}, CEX = {}, WRAPPERS = {}, LEAGUE = { issuers: [], chains: [] }, META = {}, MARKET = {}, VERSION = "";
 
 /* ---------- tooltip ---------- */
 const tip = $("tip");
@@ -247,21 +247,20 @@ const hideTip = () => { tip.style.display = "none"; };
 async function load() {
   const meta = await fetch("/data/meta.json").then(r => r.json());
   VERSION = encodeURIComponent(meta.exported_at);
-  const [tokens, chains, cex, wrappers, league, sectors, status] = await Promise.all([
+  const [tokens, chains, cex, wrappers, league, market, status] = await Promise.all([
     fetch(`/data/tokens.json?v=${VERSION}`).then(r => r.json()),
     fetch(`/data/chains.json?v=${VERSION}`).then(r => r.json()),
     fetch(`/data/cex.json?v=${VERSION}`).then(r => r.json()),
     fetch(`/data/wrappers.json?v=${VERSION}`).then(r => r.ok ? r.json() : {}),
     fetch(`/data/league.json?v=${VERSION}`).then(r => r.ok ? r.json() : { issuers: [], chains: [] }),
-    fetch(`/data/sectors.json?v=${VERSION}`).then(r => r.json()),
+    fetch(`/data/market.json?v=${VERSION}`).then(r => r.json()),
     fetch("/status.json").then(r => r.ok ? r.json() : null).catch(() => null),
   ]);
-  TOKENS = tokens; CHAINS = chains; CEX = cex; WRAPPERS = wrappers; LEAGUE = league; META = meta; SECTORS = sectors;
+  TOKENS = tokens; CHAINS = chains; CEX = cex; WRAPPERS = wrappers; LEAGUE = league; META = meta; MARKET = market;
   const s = status ? ` Last pipeline run: ${status.ok ? "ok" : "failed"}, ${status.finished_at.slice(0, 16).replace("T", " ")} UTC.` : "";
-  const now = Object.values(sectors.now || {})[0];
-  $("f-status").textContent = `Latest 24h snapshot taken ${now ? fmtTs(now.window_end_at) : "–"}. Exported ${fmtTs(meta.exported_at)}.${s}`;
+  $("f-status").textContent = `Latest 24h snapshot taken ${fmtTs(market.window_end_at)}. Exported ${fmtTs(meta.exported_at)}.${s}`;
   const fromHash = new URLSearchParams(location.hash.slice(1)).get("token");
-  const stocks = TOKENS.filter(t => t.token_group === "Tokenized stocks" && (t.total_24h || 0) > 0)
+  const stocks = TOKENS.filter(t => (t.total_24h || 0) > 0)
     .sort((a, b) => (b.sol_24h || 0) - (a.sol_24h || 0));
   state.token = (fromHash && TOKENS.find(t => t.asset_id === fromHash)) ? fromHash : (stocks[0] || TOKENS[0]).asset_id;
   renderHero(); renderLeague(); renderFilters(); renderBoard(); renderDetail();
@@ -271,11 +270,8 @@ function sumBy(list, f) { return list.reduce((a, t) => a + (f(t) || 0), 0); }
 
 const shareFmt = v => pct(v, v < 0.1 ? 1 : 0);
 const fmtTs = s => s ? s.slice(0, 16).replace("T", " ") + " UTC" : "–";
-const venueSums = list => {
-  const sol = sumBy(list, t => t.sol_24h), oth = sumBy(list, t => t.oth_24h), cex = sumBy(list, t => t.cex_24h);
-  return { sol, oth, cex, tot: sol + oth + cex };
 };
-const nowOf = g => { const n = (SECTORS.now || {})[g]; return n ? { sol: n.solana_dex_volume_usd, oth: n.other_dex_volume_usd, cex: n.cex_volume_usd, tot: n.total_volume_usd } : venueSums([]); };
+const marketNow = () => ({ sol: MARKET.solana_dex_volume_usd || 0, oth: MARKET.other_dex_volume_usd || 0, cex: MARKET.cex_volume_usd || 0, tot: MARKET.total_volume_usd || 0 });
 
 // Tall segmented bar: share printed inside a block only when it fits.
 function tallBar(bar, v, title) {
@@ -298,20 +294,15 @@ function legendInto(id) {
   for (const v of VENUES) { const s = el("span"), i = el("i"); i.style.background = v.color; s.append(i, document.createTextNode(v.name)); lg.append(s); }
 }
 
-const SECTOR_NOUN = { "Tokenized stocks": "tokenized stock", "Crypto": "crypto token", "Stablecoins": "stablecoin",
-  "Other RWA": "other RWA", "Sunrise listings": "Sunrise-listed token", "All": "tracked multichain token" };
-
 function renderHero() {
-  const g = state.sector, noun = SECTOR_NOUN[g];
-  const v = nowOf(g);
-  $("hero-label").textContent = `${g}, all venues, last 24h`;
-  $("hero-fig").textContent = shareFmt(v.sol / v.tot);
-  const vsOther = v.sol >= v.oth ? "more than" : "less than";
+  const v = marketNow();
+  $("hero-label").textContent = `${MARKET.assets || "–"} stocks and ETFs, ${MARKET.tokens || "–"} tokens, all venues, last 24h`;
+  $("hero-fig").textContent = usd(v.tot);
   $("hero-text").replaceChildren(
-    document.createTextNode(`of all ${noun} trading happened on Solana DEXes (${usd(v.sol)} of ${usd(v.tot)}), ${vsOther} every other chain's DEXes combined (${shareFmt(v.oth / v.tot)}). CEXes did ${shareFmt(v.cex / v.tot)}. `),
-    el("span", { class: "muted" }, `On DEXes alone, Solana's share is ${shareFmt(v.sol / (v.sol + v.oth))}.`)
+    document.createTextNode(`traded in tokenized stocks. CEXes did ${shareFmt(v.cex / v.tot)} (${usd(v.cex)}), DEXes on every chain ${shareFmt((v.sol + v.oth) / v.tot)} (${usd(v.sol + v.oth)}). `),
+    el("span", { class: "muted" }, `Solana is ${shareFmt(v.sol / (v.sol + v.oth))} of DEX volume.`)
   );
-  tallBar($("hero-bar"), v, `${g}, last 24h`);
+  tallBar($("hero-bar"), v, `All stocks, last 24h`);
   legendInto("hero-legend");
 
   $("t-soldex").textContent = usd(sumBy(TOKENS, t => t.sol_24h));
@@ -444,7 +435,6 @@ function renderDetail() {
   if (!t) return;
   $("d-title").textContent = `${sym(t)} · ${t.coin_name || t.asset_id}`;
   const tags = $("d-tags"); tags.replaceChildren();
-  if (t.is_sunrise_listing) tags.append(el("span", { class: "tag" }, `Sunrise listing ${t.sunrise_listing_date || ""} · from ${t.sunrise_origin_chain || "?"}`));
   tags.append(el("span", { class: "tag" }, `Last 24h: Solana ${pct(t.solana_share_24h)} of all volume, ${pct(t.solana_share_of_dex_24h)} of DEX volume`));
   if (t.wrappers > 1) tags.append(el("span", { class: "tag" }, `${t.wrappers} wrappers: ${t.issuers || ""}`));
   renderChainTable(t);
@@ -476,7 +466,7 @@ function renderWrappers(t) {
 function renderChainTable(t) {
   const table = $("d-chains"); table.replaceChildren();
   const list = CHAINS[t.asset_id] || [];
-  const h = el("tr"); h.append(el("th", { class: "l" }, "Chain"), el("th", {}, "DEX volume"), el("th", {}, "Share"));
+  const h = el("tr"); h.append(el("th", { class: "l" }, "Chain"), el("th", {}, "DEX volume"), el("th", {}, "Share"), el("th", {}, "Pool reserves"));
   const th = el("thead"); th.append(h); table.append(th);
   const tb = el("tbody");
   for (const c of list.slice(0, 8)) {
@@ -484,10 +474,10 @@ function renderChainTable(t) {
     const s = el("td"), bc = el("span", { class: "barcell" }), mb = el("span", { class: "minibar" }), f = el("span");
     f.style.width = (c.share_of_dex * 100) + "%"; f.style.background = c.network_id === "solana" ? "var(--s1)" : "var(--s2)";
     mb.append(f); bc.append(mb, el("span", {}, pct(c.share_of_dex))); s.append(bc);
-    tr.append(el("td", { class: "l" }, c.network_name || c.network_id), el("td", {}, usd(c.dex_volume_usd)), s);
+    tr.append(el("td", { class: "l" }, c.network_name || c.network_id), el("td", {}, usd(c.dex_volume_usd)), s, el("td", {}, usd(c.reserve_usd)));
     tb.append(tr);
   }
-  if (list.length > 8) { const tr = el("tr"); tr.append(el("td", { class: "l muted", colspan: "3" }, `+ ${list.length - 8} more chains`)); tb.append(tr); }
+  if (list.length > 8) { const tr = el("tr"); tr.append(el("td", { class: "l muted", colspan: "4" }, `+ ${list.length - 8} more chains`)); tb.append(tr); }
   if (!list.length) { const tr = el("tr"); tr.append(el("td", { class: "l muted", colspan: "3" }, "No DEX volume in the latest snapshot.")); tb.append(tr); }
   table.append(tb);
 }

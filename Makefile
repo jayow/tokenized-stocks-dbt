@@ -1,4 +1,4 @@
-# Liquidity Migration Map pipeline. Each run: extract + load (Python), then transform + test (dbt).
+# Where Tokenized Stocks Trade pipeline. Each run: extract + load (Python), then transform + test (dbt).
 PY  = .venv/bin/python
 DBT = cd warehouse && ../.venv/bin/dbt
 DBT_ARGS = --profiles-dir .

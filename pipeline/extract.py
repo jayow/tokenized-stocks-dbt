@@ -1,7 +1,7 @@
 """Extract + load. Each step calls CoinGecko and saves raw responses; no business logic here.
 
 Steps (run in this order, with `dbt build` between them, see Makefile):
-  refs          coins list, top 1000 markets, category members, onchain networks
+  refs          coins list, top 1000 markets, onchain networks
   rwas          CoinGecko's own stock grouping: every stock and ETF (/rwas/list) and each one's tokens from
                 every issuer (/rwas/{id}?tokens=true), refreshed weekly
   pools         pools for every (coin, network) of the history set (int_universe.in_history_set)
@@ -14,7 +14,6 @@ Steps (run in this order, with `dbt build` between them, see Makefile):
 Usage: python pipeline/extract.py STEP [--backfill] [--coins id1,id2]
 """
 import argparse
-import csv
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -37,15 +36,6 @@ def refs(con, args):
     for page in range(1, 5):
         p = {"vs_currency": "usd", "order": "market_cap_desc", "per_page": 250, "page": page}
         raw.save(con, "coins_markets", f"{TODAY}:{page}", p, cg.get("/coins/markets", **p))
-    # Category members, for grouping tokens. The category list lives in the dbt seed so it is defined once.
-    seed = raw.ROOT / "warehouse" / "seeds" / "token_group_categories.csv"
-    for cat in sorted({r["category_id"] for r in csv.DictReader(open(seed))}):
-        for page in range(1, 9):
-            p = {"vs_currency": "usd", "category": cat, "per_page": 250, "page": page}
-            data = cg.get("/coins/markets", **p)
-            raw.save(con, "category_markets", f"{TODAY}:{cat}:{page}", p, data)
-            if len(data) < 250:
-                break
     page = 1
     while True:
         data = cg.get("/onchain/networks", page=page)

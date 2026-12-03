@@ -20,11 +20,16 @@ sources:
         description: /onchain/networks/{net}/pools/{pool}/ohlcv/day, one row per pool and before_timestamp page
       - name: coin_market_chart
         description: /coins/{id}/market_chart days=max, latest snapshot per coin
-      - name: category_markets
-        description: /coins/markets?category=X for the categories in seeds/token_group_categories.csv, one row per day, category and page
       - name: coin_tickers
         description: /coins/{id}/tickers with depth, every page, one row per day, coin and page. 24h volume per exchange and pair; the API has no history, so this daily snapshot builds it.
       - name: onchain_token_info
         description: /onchain/networks/{net}/tokens/multi/{addrs} (or /tokens/{addr} as fallback), one row per day, network and batch. 24h volume across all pools.
       - name: exchanges
         description: /exchanges/{id}, latest per exchange, refreshed weekly. Used for the centralized flag.
+      - name: rwas_list
+        description: /rwas/list, every stock, ETF and commodity CoinGecko tracks, replaced daily.
+      - name: rwa_tokens
+        description: /rwas/{id}?tokens=true, one row per stock or ETF, refreshed weekly. Every issuer's token for that stock.
+        freshness:
+          warn_after: {count: 8, period: day}
+          error_after: {count: 15, period: day}

@@ -3,6 +3,7 @@
   /                 dashboard (web/)
   /data/...         exported JSON (written by pipeline/export.py to $SITE_DIR/data)
   /status.json      last pipeline run
+  /docs/            dbt docs (model lineage), written by the pipeline
 
 The daily run starts at RUN_AT_UTC (default 00:20, after CoinGecko's daily candles close at 00:00 UTC).
 Standard library only, so the image stays small.
@@ -49,6 +50,8 @@ class Handler(SimpleHTTPRequestHandler):
         clean = path.split("?", 1)[0]
         if clean.startswith("/data/") or clean == "/status.json":
             base, rel = SITE_DIR, clean.lstrip("/")
+        elif clean.rstrip("/") == "/docs":
+            base, rel = SITE_DIR, "docs/index.html"
         else:
             base, rel = ROOT / "web", clean.lstrip("/") or "index.html"
         target = (base / rel).resolve()

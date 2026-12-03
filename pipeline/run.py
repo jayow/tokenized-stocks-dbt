@@ -21,20 +21,30 @@ def steps(mode):
     backfill = ["--backfill"] if mode == "backfill" else []
     dbt = [DBT, "--no-use-colors"]
     d = ["--profiles-dir", "."]
-    return [
+    out = [
         # First, so the 24h windows close at about 00:20 UTC. Uses the universe from the last run.
         ("extract snapshot", [PY, "pipeline/extract.py", "snapshot"], ROOT),
         ("extract refs", [PY, "pipeline/extract.py", "refs"], ROOT),
         ("extract rwas", [PY, "pipeline/extract.py", "rwas"], ROOT),
         ("dbt universe", dbt + ["build", *d, "--select", "+int_universe"], ROOT / "warehouse"),
-        ("extract pools", [PY, "pipeline/extract.py", "pools"], ROOT),
-        ("dbt tracked pools", dbt + ["build", *d, "--select", "+int_tracked_pools"], ROOT / "warehouse"),
-        ("extract ohlcv", [PY, "pipeline/extract.py", "ohlcv", *backfill], ROOT),
-        ("extract market_chart", [PY, "pipeline/extract.py", "market_chart"], ROOT),
+    ]
+    # LIGHT=1 skips the pool candle history (the bulk of the API calls) and keeps the daily 24h snapshot.
+    # Use it once the free Analyst key ends and a smaller plan is in place.
+    if os.environ.get("LIGHT") != "1":
+        out += [
+            ("extract pools", [PY, "pipeline/extract.py", "pools"], ROOT),
+            ("dbt tracked pools", dbt + ["build", *d, "--select", "+int_tracked_pools"], ROOT / "warehouse"),
+            ("extract ohlcv", [PY, "pipeline/extract.py", "ohlcv", *backfill], ROOT),
+            ("extract market_chart", [PY, "pipeline/extract.py", "market_chart"], ROOT),
+        ]
+    out += [
         ("dbt source freshness", dbt + ["source", "freshness", *d], ROOT / "warehouse"),
         ("dbt build", dbt + ["build", *d], ROOT / "warehouse"),
+        # One self-contained HTML page with the model lineage, served at /docs.
+        ("dbt docs", dbt + ["docs", "generate", "--static", *d], ROOT / "warehouse"),
         ("export", [PY, "pipeline/export.py"], ROOT),
     ]
+    return out
 
 
 def main(mode):
