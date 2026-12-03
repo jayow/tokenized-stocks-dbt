@@ -1,7 +1,7 @@
 """Export marts to static JSON for the site. Reads marts only; no logic beyond shaping rows.
 
 Writes to $SITE_DIR/data/:
-  tokens.json            one row per stock (every issuer's token together): dim_asset + latest 24h split
+  tokens.json            one row per stock that traded (every issuer's token together): dim_asset + latest 24h split
   wrappers.json          per stock, each wrapper's 24h split (issuer, chains, Solana DEX, other DEX, CEX)
   league.json            issuers and chains ranked for all stocks together, latest 24h snapshot
   chains.json            per asset, DEX volume by network in the latest 24h snapshot
@@ -42,8 +42,9 @@ def main():
             n.total_volume_usd as total_24h, n.solana_share as solana_share_24h,
             n.solana_share_of_dex as solana_share_of_dex_24h, n.cex_exchanges, n.wrappers_traded, n.window_end_at
         from marts.dim_asset as d
-        left join marts.fct_asset_venue_24h as n on n.asset_id = d.asset_id and n.snapshot_date = date '{snap[0]}'
-        order by n.total_volume_usd desc nulls last
+        inner join marts.fct_asset_venue_24h as n on n.asset_id = d.asset_id and n.snapshot_date = date '{snap[0]}'
+        where n.total_volume_usd > 0
+        order by n.total_volume_usd desc
     """)
     (tmp / "tokens.json").write_text(json.dumps(tokens))
 

@@ -6,7 +6,12 @@ select
     rwa_symbol as underlying_ticker,
     rwa_name as underlying_name,
     asset_type,
-    issuer_name as issuer
+    case issuer_name
+        -- display labels for legal entity names; issuer volumes match the token brands exactly
+        when 'BTech Holdings Limited' then 'bStocks (Binance)'
+        when 'Robinhood Assets (Jersey) Limited' then 'Robinhood'
+        else issuer_name
+    end as issuer
 from {{ ref('stg_rwas__tokens') }}
 where asset_type in ('stock', 'etf')
 qualify row_number() over (partition by coingecko_id order by asset_type desc, rwa_id) = 1

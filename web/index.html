@@ -296,7 +296,7 @@ function legendInto(id) {
 
 function renderHero() {
   const v = marketNow();
-  $("hero-label").textContent = `${MARKET.assets || "–"} stocks and ETFs, ${MARKET.tokens || "–"} tokens, all venues, last 24h`;
+  $("hero-label").textContent = `${MARKET.assets || "–"} stocks and ETFs traded, ${MARKET.tokens || "–"} tokens, all venues, last 24h`;
   $("hero-fig").textContent = usd(v.tot);
   $("hero-text").replaceChildren(
     document.createTextNode(`traded in tokenized stocks. CEXes did ${shareFmt(v.cex / v.tot)} (${usd(v.cex)}), DEXes on every chain ${shareFmt((v.sol + v.oth) / v.tot)} (${usd(v.sol + v.oth)}). `),
