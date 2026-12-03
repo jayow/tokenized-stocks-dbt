@@ -55,6 +55,9 @@ Staging (views):
 4. stg_onchain__token_pools: pool, token, network, dex, reserve, 24h volume, created at, snapshot date.
 5. stg_onchain__pool_ohlcv_day: pool, day, close, volume_usd (latest fetch wins).
 6. stg_coins__market_chart: coin, day, total volume.
+7. stg_snapshot__tickers: snapshot day, coin, exchange, pair, 24h volume, stale and anomaly flags, 2% depth.
+8. stg_snapshot__exchanges: exchange, centralized flag.
+9. stg_snapshot__token_info: snapshot day, network, token address, GeckoTerminal 24h volume across all pools.
 
 Intermediate:
 1. int_token_chain_addresses: coin to (network, address), Sunrise mints override CoinGecko where missing.
@@ -66,14 +69,17 @@ Intermediate:
 Marts (tables):
 1. dim_token: coin, symbol, group, origin chain, Sunrise listing date, chains.
 2. fct_token_chain_volume_daily: grain coin x network x day, DEX volume in USD.
-3. fct_token_venue_share_daily: grain coin x day, Solana DEX, other chain DEX, CEX and other (total minus all DEX), with shares.
-4. agg_token_windows: grain coin, venue split for the last 30 days, the prior 30 days and the last 90 days, plus the change in Solana's share of DEX volume.
+3. fct_token_venue_share_daily: grain coin x day, Solana DEX vs other chains' DEX from pool candles, with CoinGecko's own total kept as context only. DEX only. Today's open candle is left out.
+4. agg_token_windows: grain coin, DEX split for the last 30 days, the prior 30 days and the last 90 days, plus the change in Solana's share of DEX volume.
 5. agg_token_chain_30d: grain coin x network, DEX volume over the last 30 days with share and rank.
-6. agg_sector_share_daily: grain sector x day (token groups plus Sunrise listings and All), Solana DEX, other DEX and CEX volume with Solana's share of all volume and of DEX volume. The site groups it into daily, weekly or monthly bars.
+6. agg_sector_share_daily: grain sector x day (token groups plus Sunrise listings and All), Solana DEX vs other DEX volume. The site groups it into daily, weekly or monthly bars.
+7. fct_token_venue_24h: grain coin x snapshot day. Solana DEX and other DEX (GeckoTerminal 24h, all pools) and CEX (centralized tickers, no stale or anomaly). All measured, none derived. History starts 3 Dec 2026.
+8. fct_token_cex_24h: grain coin x snapshot day x exchange, CEX volume and 2% depth.
+9. agg_sector_share_24h: grain sector x snapshot day, the 24h split per sector.
 
 ## Dashboard (web/index.html)
 
-Static page, no framework, hand-built SVG charts. It reads `meta.json` fresh, then the other JSON files tagged with the export time, so a new export shows at once. Sections: hero (tokenized stocks), group cards, group filter, token detail (venue split over time in share or volume, Solana share of DEX line with the Sunrise listing marker, chains table, table view), leaderboard, movers. Venue colors are validated for colorblind separation in light and dark mode.
+Static page, no framework, hand-built SVG charts. It reads `meta.json` fresh, then the other JSON files tagged with the export time, so a new export shows at once. Sections: hero (sector chips, latest 24h split with CEX, DEX history bars), tiles and group cards (24h), group filter, token detail (24h split, CEX by exchange with depth, DEX history in share or volume, Solana share of DEX line with the Sunrise listing marker, chains table, table view), leaderboard (24h), movers (DEX, 30 days). Venue colors are validated for colorblind separation in light and dark mode.
 
 ## Why CEX is not derived from total volume (checked 3 Dec 2026)
 
@@ -82,11 +88,13 @@ CoinGecko's total volume equals the sum of its listed tickers minus stale and an
 ## Known limits (shown on the site)
 
 1. DEX volume sums tracked pools only (top pools per chain), so it is a floor.
-2. CEX and other is derived (total minus tracked DEX), not per exchange.
+2. CEX volume exists only from the first daily snapshot (3 Dec 2026). CoinGecko has no per-coin CEX history.
 3. Liquidity has no history in the API; we snapshot it daily from the first run.
 4. Pools that died before our first snapshot may be missing from history.
 5. TAO has no origin chain DEX mapping yet (Bittensor subnet pools are not TAO markets), so its split is Solana vs CEX and other.
 6. Total volume points at 00:00 UTC are rolling 24h volume, so they are shifted to the previous day to line up with DEX candles.
+7. A few onchain order books are CoinGecko DEX tickers but not GeckoTerminal pools (AlphaX, Dexalot), so their volume is in no bucket. On 3 Dec that was about $150M, mostly stablecoins. Hyperliquid spot and Manifest are covered by GeckoTerminal.
+8. The 24h snapshot and DEX candles count different pool sets (all pools vs tracked pools), so 24h DEX numbers run slightly higher than a day of candles.
 
 ## Call budget (first full run, 3 Dec 2026)
 

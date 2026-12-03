@@ -1,7 +1,6 @@
--- Where each coin trades, per day: Solana DEX, other chain DEX, and CEX plus untracked venues.
--- CEX and other = total volume across all venues minus tracked DEX volume, so it is derived.
--- When tracked DEX volume exceeds the reported total (data timing differences), CEX and other
--- is set to 0, the total becomes the DEX sum, and the row is flagged.
+-- Where each coin trades on DEXes, per day: Solana vs every other chain, from daily pool candles.
+-- DEX only. CEX volume has no daily history per coin in the API, so it lives in fct_token_venue_24h.
+-- coingecko_total_volume_usd is CoinGecko's own total (listed markets only), kept as context, never split.
 with dex as (
     select
         coingecko_id,
@@ -9,45 +8,19 @@ with dex as (
         sum(case when network_id = 'solana' then dex_volume_usd else 0 end) as solana_dex_volume_usd,
         sum(case when network_id <> 'solana' then dex_volume_usd else 0 end) as other_dex_volume_usd
     from {{ ref('fct_token_chain_volume_daily') }}
+    where day < cast(timezone('UTC', now()) as date)  -- today's candle is still open
     group by coingecko_id, day
-),
-
-joined as (
-    select
-        m.coingecko_id,
-        m.day,
-        coalesce(d.solana_dex_volume_usd, 0) as solana_dex_volume_usd,
-        coalesce(d.other_dex_volume_usd, 0) as other_dex_volume_usd,
-        m.total_volume_usd as reported_total_volume_usd
-    from {{ ref('stg_coins__market_chart') }} as m
-    inner join {{ ref('int_universe') }} as u on u.coingecko_id = m.coingecko_id
-    left join dex as d on d.coingecko_id = m.coingecko_id and d.day = m.day
-    where m.total_volume_usd > 0
-),
-
-with_cex as (
-    select
-        *,
-        greatest(reported_total_volume_usd - solana_dex_volume_usd - other_dex_volume_usd, 0) as cex_and_other_volume_usd
-    from joined
-),
-
-totals as (
-    select
-        *,
-        solana_dex_volume_usd + other_dex_volume_usd + cex_and_other_volume_usd as total_volume_usd
-    from with_cex
 )
 
 select
-    coingecko_id,
-    day,
-    solana_dex_volume_usd,
-    other_dex_volume_usd,
-    cex_and_other_volume_usd,
-    total_volume_usd,
-    solana_dex_volume_usd / total_volume_usd as solana_share,
-    other_dex_volume_usd / total_volume_usd as other_dex_share,
-    cex_and_other_volume_usd / total_volume_usd as cex_and_other_share,
-    reported_total_volume_usd < solana_dex_volume_usd + other_dex_volume_usd as dex_exceeds_reported_total
-from totals
+    d.coingecko_id,
+    d.day,
+    d.solana_dex_volume_usd,
+    d.other_dex_volume_usd,
+    d.solana_dex_volume_usd + d.other_dex_volume_usd as dex_volume_usd,
+    d.solana_dex_volume_usd / nullif(d.solana_dex_volume_usd + d.other_dex_volume_usd, 0) as solana_share_of_dex,
+    d.other_dex_volume_usd / nullif(d.solana_dex_volume_usd + d.other_dex_volume_usd, 0) as other_dex_share_of_dex,
+    m.total_volume_usd as coingecko_total_volume_usd
+from dex as d
+inner join {{ ref('int_universe') }} as u on u.coingecko_id = d.coingecko_id
+left join {{ ref('stg_coins__market_chart') }} as m on m.coingecko_id = d.coingecko_id and m.day = d.day

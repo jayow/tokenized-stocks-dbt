@@ -74,3 +74,32 @@ models:
       - unique_combination:
           arguments:
             columns: [category_id, coingecko_id]
+
+  - name: stg_snapshot__tickers
+    description: Every market for each coin at snapshot time, CEX and DEX, with rolling 24h volume and 2% depth.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, coingecko_id, exchange_id, base, target]
+    columns:
+      - name: exchange_id
+        tests: [not_null]
+      - name: volume_usd
+        tests: [non_negative]
+
+  - name: stg_snapshot__exchanges
+    columns:
+      - name: exchange_id
+        tests: [unique, not_null]
+
+  - name: stg_snapshot__token_info
+    description: GeckoTerminal rolling 24h volume per token across all its pools on one network.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, network_id, token_address]
+    columns:
+      - name: token_address
+        tests: [not_null]
+      - name: volume_24h_usd
+        tests: [non_negative]

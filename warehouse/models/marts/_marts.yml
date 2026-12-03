@@ -24,20 +24,68 @@ models:
         tests: [not_null, non_negative]
 
   - name: fct_token_venue_share_daily
-    description: Share of each coin's daily volume by venue group. Shares add up to 1.
+    description: DEX volume per coin and day, Solana vs other chains, from tracked pool candles. No CEX.
     tests:
       - unique_combination:
           arguments:
             columns: [coingecko_id, day]
-      - shares_sum_to_one
+      - shares_sum_to_one:
+          arguments:
+            columns: [solana_share_of_dex, other_dex_share_of_dex]
     columns:
-      - name: solana_share
+      - name: solana_dex_volume_usd
         tests: [not_null, non_negative]
-      - name: cex_and_other_volume_usd
+      - name: other_dex_volume_usd
+        tests: [not_null, non_negative]
+
+  - name: fct_token_venue_24h
+    description: Per coin and daily snapshot, 24h volume on Solana DEXes, other chains' DEXes (GeckoTerminal, all pools) and CEXes (centralized tickers). All measured, none derived.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, snapshot_date]
+      - shares_sum_to_one:
+          arguments:
+            columns: [solana_share, other_dex_share, cex_share]
+    columns:
+      - name: coingecko_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_token')
+                field: coingecko_id
+      - name: solana_dex_volume_usd
+        tests: [not_null, non_negative]
+      - name: other_dex_volume_usd
+        tests: [not_null, non_negative]
+      - name: cex_volume_usd
+        tests: [not_null, non_negative]
+
+  - name: fct_token_cex_24h
+    description: CEX volume and 2% depth per coin, exchange and daily snapshot.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, snapshot_date, exchange_id]
+    columns:
+      - name: volume_usd
         tests: [non_negative]
 
+  - name: agg_sector_share_24h
+    description: Solana DEX vs other DEX vs CEX per sector for each daily 24h snapshot.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [sector, snapshot_date]
+    columns:
+      - name: sector
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Tokenized stocks', 'Stablecoins', 'Other RWA', 'Crypto', 'Sunrise listings', 'All']
+
   - name: agg_token_windows
-    description: Venue split per coin for the last 30 days, the prior 30 days and the last 90 days.
+    description: DEX split per coin for the last 30 days, the prior 30 days and the last 90 days.
     columns:
       - name: coingecko_id
         tests: [unique, not_null]
@@ -52,7 +100,7 @@ models:
             columns: [coingecko_id, network_id]
 
   - name: agg_sector_share_daily
-    description: Solana's share of all volume and of DEX volume per sector per day, with 7 day rolling versions.
+    description: Solana vs other chains' DEX volume per sector per day, from pool candles. DEX only.
     tests:
       - unique_combination:
           arguments:
@@ -63,5 +111,5 @@ models:
           - accepted_values:
               arguments:
                 values: ['Tokenized stocks', 'Stablecoins', 'Other RWA', 'Crypto', 'Sunrise listings', 'All']
-      - name: solana_share_of_total
+      - name: solana_share_of_dex
         tests: [non_negative]

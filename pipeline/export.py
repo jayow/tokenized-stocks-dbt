@@ -1,10 +1,11 @@
 """Export marts to static JSON for the site. Reads marts only; no logic beyond shaping rows.
 
 Writes to $SITE_DIR/data/:
-  tokens.json            one row per token: dim_token + agg_token_windows (30d, prior 30d, 90d)
+  tokens.json            one row per token: dim_token + agg_token_windows (DEX, 30d) + latest 24h snapshot split
   chains.json            per token, DEX volume by network over the last 30 days
-  sectors.json           Solana's share per sector per day (agg_sector_share_daily)
-  series/{coin_id}.json  daily venue split for one token
+  cex.json               per token, CEX volume and 2% depth by exchange in the latest 24h snapshot
+  sectors.json           per sector: daily DEX split (history) and the latest 24h split with CEX ("now")
+  series/{coin_id}.json  daily DEX split for one token
   meta.json              when this export ran and the latest day covered
 Files are written to a temp folder and swapped in, so the site never sees a half written export.
 """
@@ -34,11 +35,16 @@ def main():
     (tmp / "series").mkdir(parents=True)
 
     latest = con.execute("select max(day) from marts.fct_token_venue_share_daily").fetchone()[0]
-    tokens = rows(con, """
-        select d.*, w.* exclude (coingecko_id)
+    snap = con.execute("select max(snapshot_date), min(snapshot_date) from marts.fct_token_venue_24h").fetchone()
+    tokens = rows(con, f"""
+        select d.*, w.* exclude (coingecko_id),
+            n.solana_dex_volume_usd as sol_24h, n.other_dex_volume_usd as oth_24h, n.cex_volume_usd as cex_24h,
+            n.total_volume_usd as total_24h, n.solana_share as solana_share_24h,
+            n.solana_share_of_dex as solana_share_of_dex_24h, n.cex_exchanges, n.window_end_at
         from marts.dim_token as d
         left join marts.agg_token_windows as w using (coingecko_id)
-        order by w.solana_dex_30d + w.other_dex_30d desc nulls last
+        left join marts.fct_token_venue_24h as n on n.coingecko_id = d.coingecko_id and n.snapshot_date = date '{snap[0]}'
+        order by n.total_volume_usd desc nulls last
     """)
     (tmp / "tokens.json").write_text(json.dumps(tokens))
 
@@ -51,10 +57,23 @@ def main():
         chains.setdefault(r.pop("coingecko_id"), []).append(r)
     (tmp / "chains.json").write_text(json.dumps(chains))
 
-    # Sector daily shares, compact: one column list plus rows of values. From 2021, when DEX history starts.
-    cols = ["day", "solana_dex_volume_usd", "other_dex_volume_usd", "cex_and_other_volume_usd", "total_volume_usd",
-            "solana_share_of_total", "solana_share_of_dex"]
-    sectors = {"columns": cols, "sectors": {}}
+    cex = {}
+    for r in rows(con, f"""
+        select coingecko_id, exchange_name, volume_usd, depth_2pct_usd, markets
+        from marts.fct_token_cex_24h
+        where snapshot_date = date '{snap[0]}' and volume_usd > 0
+        order by coingecko_id, volume_usd desc
+    """):
+        cex.setdefault(r.pop("coingecko_id"), []).append(r)
+    (tmp / "cex.json").write_text(json.dumps(cex))
+
+    # Sector daily DEX split, compact: one column list plus rows of values. From 2021, when DEX history starts.
+    cols = ["day", "solana_dex_volume_usd", "other_dex_volume_usd", "solana_share_of_dex"]
+    now = {r.pop("sector"): r for r in rows(con, f"""
+        select sector, solana_dex_volume_usd, other_dex_volume_usd, cex_volume_usd, total_volume_usd, tokens, window_end_at
+        from marts.agg_sector_share_24h where snapshot_date = date '{snap[0]}'
+    """)}
+    sectors = {"columns": cols, "sectors": {}, "now": now}
     for r in rows(con, f"""
         select sector, {', '.join(cols)}
         from marts.agg_sector_share_daily
@@ -67,7 +86,7 @@ def main():
     (tmp / "sectors.json").write_text(json.dumps(sectors, separators=(",", ":")))
 
     series = rows(con, """
-        select coingecko_id, day, solana_dex_volume_usd, other_dex_volume_usd, cex_and_other_volume_usd, total_volume_usd
+        select coingecko_id, day, solana_dex_volume_usd, other_dex_volume_usd
         from marts.fct_token_venue_share_daily
         order by coingecko_id, day
     """)
@@ -80,6 +99,8 @@ def main():
     (tmp / "meta.json").write_text(json.dumps({
         "exported_at": datetime.now(timezone.utc).isoformat(),
         "latest_day": latest.isoformat() if latest else None,
+        "snapshot_date": snap[0].isoformat() if snap[0] else None,
+        "first_snapshot_date": snap[1].isoformat() if snap[1] else None,
         "tokens": len(tokens),
     }))
     con.close()
