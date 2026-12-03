@@ -2,6 +2,8 @@
 
 Steps (run in this order, with `dbt build` between them, see Makefile):
   refs          coins list, top 1000 markets, category members, onchain networks
+  rwas          CoinGecko's own stock grouping: every stock and ETF (/rwas/list) and each one's tokens from
+                every issuer (/rwas/{id}?tokens=true), refreshed weekly
   pools         pools for every (coin, network) of the history set (int_universe.in_history_set)
   ohlcv         daily OHLCV for every pool in intermediate.int_tracked_pools (--backfill pages to pool creation)
   market_chart  total volume across all venues for every coin in the history set
@@ -243,7 +245,22 @@ def snapshot(con, args):
         pass
 
 
-STEPS = {"refs": refs, "pools": pools, "ohlcv": ohlcv, "market_chart": market_chart, "snapshot": snapshot}
+def rwas(con, args):
+    """CoinGecko groups every issuer's token of a stock under one RWA id. The list is cheap and saved daily;
+    the per-stock token lists (about 1,900 calls) are fetched for new ids and refreshed weekly."""
+    listing = cg.get("/rwas/list")
+    raw.save(con, "rwas_list", "latest", {}, listing)
+    ids = {r["id"] for r in listing if r.get("asset_type") in ("stock", "etf")}
+    fresh = {r["request_key"] for r in raw.query(con, """
+        select request_key from raw.rwa_tokens where fetched_at > current_timestamp - interval 7 day""")}
+    todo = sorted(ids - fresh)
+    print(f"rwas: {len(ids)} stocks and ETFs, {len(todo)} token lists to fetch", flush=True)
+    get_rwa = lambda i: [(i, {"id": i, "tokens": "true"}, cg.get(f"/rwas/{i}", tokens="true"))]
+    for _ in _run_threads(con, "rwa_tokens", "rwa tokens", [(get_rwa, i) for i in todo]):
+        pass
+
+
+STEPS = {"refs": refs, "rwas": rwas, "pools": pools, "ohlcv": ohlcv, "market_chart": market_chart, "snapshot": snapshot}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
