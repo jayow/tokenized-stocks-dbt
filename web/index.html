@@ -4,189 +4,232 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where Tokenized Stocks Trade</title>
-<meta name="description" content="Where tokenized stocks trade: CEXes vs Solana DEXes vs other chains' DEXes, every issuer's token counted together, measured daily from CoinGecko and GeckoTerminal data.">
+<meta name="description" content="CEX vs DEX volume for every tokenized stock, all issuers combined. Measured daily from CoinGecko and GeckoTerminal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
+/* Layout: three tiers. Market headline, then issuers and chains, then one stock and the full list. */
 :root {
   color-scheme: light;
-  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
-  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10); --wash: rgba(11,11,11,0.04);
+  --page: #f6f7f9; --surface: #ffffff; --ink: #14171c; --ink-2: #5d6470; --ink-3: #8a909b;
+  --grid: #e6e8ec; --axis: #c9cdd4; --ring: rgba(20,30,50,0.09); --wash: rgba(20,30,50,0.04);
   --s1: #257de0; --s2: #f47230; --s3: #00b894;
-  --up: #006c10; --down: #dc3c3d;
-  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
-    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
+    --page: #0c0e11; --surface: #15181d; --ink: #eef0f3; --ink-2: #a0a6b0; --ink-3: #727884;
+    --grid: #262a31; --axis: #3a3f48; --ring: rgba(255,255,255,0.08); --wash: rgba(255,255,255,0.05);
     --s1: #338ced; --s2: #e76624; --s3: #00a888;
-    --up: #53c556; --down: #eb6263;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
-  --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.05);
+  --page: #0c0e11; --surface: #15181d; --ink: #eef0f3; --ink-2: #a0a6b0; --ink-3: #727884;
+  --grid: #262a31; --axis: #3a3f48; --ring: rgba(255,255,255,0.08); --wash: rgba(255,255,255,0.05);
   --s1: #338ced; --s2: #e76624; --s3: #00a888;
-  --up: #53c556; --down: #eb6263;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 var(--font); }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 var(--body); }
 a { color: inherit; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 16px 64px; }
-.muted { color: var(--ink-2); }
-.small { font-size: 13px; }
-h1 { font-size: 28px; line-height: 1.2; margin: 4px 0 6px; font-weight: 700; }
-h2 { font-size: 18px; margin: 0 0 4px; font-weight: 650; }
-h3 { font-size: 15px; margin: 0 0 8px; font-weight: 650; }
-.brand { font-size: 13px; color: var(--ink-2); letter-spacing: .02em; }
-.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 20px; }
-section { margin-top: 28px; }
+:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
 .num { font-variant-numeric: tabular-nums; }
+.tick { font-family: var(--mono); font-weight: 600; letter-spacing: -.01em; }
+.muted { color: var(--ink-2); }
+.eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 14px; padding: 20px; min-width: 0; }
 
-/* hero */
-.hero-card { margin-top: 20px; }
-.hero { margin-top: 18px; max-width: 760px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.hero-fig { font-size: 64px; font-weight: 700; line-height: 1; margin: 6px 0 10px; }
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
-.tile .label { font-size: 13px; color: var(--ink-2); }
-.tile .value { font-size: 24px; font-weight: 650; }
+/* header */
+header { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-end; justify-content: space-between; }
+.brand { font-size: 12.5px; color: var(--ink-3); letter-spacing: .02em; }
+h1 { font: 700 30px/1.15 var(--display); letter-spacing: -.02em; margin: 2px 0 4px; text-wrap: balance; }
+.sub { margin: 0; color: var(--ink-2); }
+.stamp { font-size: 12.5px; color: var(--ink-2); border: 1px solid var(--ring); background: var(--surface); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.stamp i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--s3); margin-right: 7px; vertical-align: 1px; }
 
-/* groups */
-.league { margin-top: 0; grid-template-columns: 1.3fr 1fr; }
-.league .card { padding: 14px 16px; }
-.thin { display: flex; gap: 2px; height: 8px; margin: 6px 0 8px; }
-.thin span { border-radius: 4px; min-width: 0; }
-.tall { display: flex; gap: 2px; height: 28px; margin-top: 16px; }
-.tall span { border-radius: 4px; min-width: 0; color: #fff; font-size: 13px; font-weight: 600; line-height: 28px; padding-left: 8px; white-space: nowrap; overflow: visible; }
+/* tier 1: market */
+.market { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: end; }
+.big { font: 700 76px/1 var(--display); letter-spacing: -.035em; margin: 0; }
+.big-cap { margin: 8px 0 0; color: var(--ink-2); }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--grid); border: 1px solid var(--grid); border-radius: 12px; overflow: hidden; }
+.kpi { background: var(--surface); padding: 14px 16px; }
+.kpi .v { font: 650 26px/1.1 var(--display); letter-spacing: -.02em; }
+.kpi .l { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+.split { margin-top: 24px; }
 
-/* filters */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 28px 0 12px; }
-.chip { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--ring); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-.search { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--ring); border-radius: 999px; padding: 6px 14px; min-width: 180px; margin-left: auto; }
+/* stacked venue bar */
+.tall { display: flex; gap: 2px; height: 34px; }
+.tall span { border-radius: 5px; min-width: 0; color: #fff; font-size: 13px; font-weight: 600; line-height: 34px; padding-left: 10px; white-space: nowrap; overflow: hidden; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
-/* detail */
-.detail-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; }
-.tag { display: inline-block; font-size: 12px; color: var(--ink-2); border: 1px solid var(--ring); border-radius: 999px; padding: 1px 8px; margin-right: 6px; }
-.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin: 14px 0 4px; }
-.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-.two { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; margin-top: 18px; }
+/* tier 2: bar lists */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.bl { display: grid; grid-template-columns: minmax(84px, 150px) minmax(60px, 1fr) auto auto; gap: 9px 12px; align-items: center; font-size: 14px; }
+.bl .h { font-size: 11.5px; color: var(--ink-3); letter-spacing: .04em; text-transform: uppercase; }
+.bl .h.r, .bl .r { text-align: right; }
+.bl .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bl .note { color: var(--ink-2); font-size: 13px; text-align: right; }
+.bl .track { height: 10px; display: flex; }
+.bl .fill { display: flex; gap: 2px; height: 100%; min-width: 3px; }
+.bl .fill span { border-radius: 3px; min-width: 0; }
+.bl .row-hit { display: contents; }
+.bl .more { grid-column: 1 / -1; font-size: 13px; color: var(--ink-3); }
 
-/* tooltip */
-.tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface); color: var(--ink); border: 1px solid var(--ring); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.12); min-width: 170px; display: none; }
-.tip .t { color: var(--ink-2); margin-bottom: 4px; }
-.tip .row { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
-.tip .row b { font-weight: 650; font-variant-numeric: tabular-nums; }
-.tip .key { display: inline-block; width: 12px; height: 2px; border-radius: 1px; margin-right: 6px; vertical-align: middle; }
+/* tier 3: stock */
+.stock-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+.stock-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.stock-title .tick { font-size: 30px; }
+.stock-title .nm { font: 600 18px/1.2 var(--display); color: var(--ink-2); }
+.search { font: inherit; font-size: 14px; color: var(--ink); background: var(--page); border: 1px solid var(--ring); border-radius: 999px; padding: 7px 14px; width: 220px; max-width: 100%; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { font-size: 12.5px; color: var(--ink-2); border: 1px solid var(--ring); border-radius: 999px; padding: 2px 10px; }
+.mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0 14px; }
+.mini .v { font: 650 22px/1.1 var(--display); letter-spacing: -.02em; }
+.mini .l { font-size: 12.5px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+.mini .l i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--grid); }
+.three h3 { font: 600 14px/1.3 var(--body); margin: 0 0 12px; }
 
-/* tables */
+/* tier 4: table */
+.tablewrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
-th { font-weight: 500; color: var(--ink-2); text-align: right; padding: 8px; border-bottom: 1px solid var(--axis); white-space: nowrap; }
+th { font-weight: 500; font-size: 12px; letter-spacing: .03em; color: var(--ink-3); text-align: right; padding: 10px 10px; border-bottom: 1px solid var(--axis); white-space: nowrap; }
 th.sortable { cursor: pointer; user-select: none; }
-th.sortable:hover { color: var(--ink); }
-td { padding: 8px; text-align: right; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; white-space: nowrap; }
-th:first-child, td:first-child, th.l, td.l { text-align: left; }
+th.sortable:hover, th.on { color: var(--ink); }
+td { padding: 10px; text-align: right; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th.l, td.l { text-align: left; }
 tbody tr { cursor: pointer; }
 tbody tr:hover { background: var(--wash); }
 tbody tr.sel { background: var(--wash); box-shadow: inset 3px 0 0 var(--s1); }
-.barcell { display: inline-flex; align-items: center; gap: 8px; }
-.minibar { width: 80px; height: 8px; border-radius: 4px; background: var(--grid); display: inline-block; position: relative; }
-.minibar3 { width: 72px; height: 8px; display: inline-flex; gap: 2px; }
-.minibar3 span { border-radius: 4px; min-width: 0; }
-.minibar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--s1); }
-.up { color: var(--up); } .down { color: var(--down); }
-.tablewrap { overflow-x: auto; }
-.more { margin-top: 12px; }
+.rk { color: var(--ink-3); width: 1%; }
+.minibar3 { width: 96px; height: 8px; display: inline-flex; gap: 2px; vertical-align: middle; margin-right: 8px; }
+.minibar3 span { border-radius: 3px; min-width: 0; }
+.btn { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--ring); border-radius: 999px; padding: 7px 16px; cursor: pointer; margin-top: 14px; }
+.btn:hover { background: var(--wash); }
 
-footer { margin-top: 40px; font-size: 13px; color: var(--ink-2); }
-footer p { margin: 6px 0; }
+/* tooltip */
+.tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface); color: var(--ink); border: 1px solid var(--ring); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.14); min-width: 180px; display: none; }
+.tip .t { color: var(--ink-2); margin-bottom: 4px; }
+.tip .row { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+.tip .row b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tip .key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+/* footer */
+footer { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--grid); padding-top: 18px; display: grid; gap: 8px; }
+footer details summary { cursor: pointer; color: var(--ink); font-weight: 500; }
+footer ul { margin: 8px 0 0; padding-left: 18px; max-width: 760px; }
+footer li { margin: 3px 0; }
+footer p { margin: 0; }
 
 @media (max-width: 900px) {
-  .two, .tiles { grid-template-columns: 1fr; }
-  .search { margin-left: 0; width: 100%; }
+  .market, .pair, .three { grid-template-columns: 1fr; }
+  .big { font-size: 60px; }
 }
 @media (max-width: 520px) {
-  .hero-fig { font-size: 52px; }
+  .big { font-size: 50px; }
+  .mini { grid-template-columns: 1fr 1fr; }
+  .bl { grid-template-columns: minmax(70px, 110px) minmax(40px, 1fr) auto; }
+  .bl .note, .bl .h.n { display: none; }
+  .search { width: 100%; }
 }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand">Hanyon Analytics</div>
-    <h1>Where Tokenized Stocks Trade</h1>
-    <p class="muted" style="margin:0;max-width:720px">Every venue that trades tokenized stocks, split apart: CEX order books, Solana DEXes and every other chain's DEXes, with every issuer's token for a stock (xStocks, Ondo, Binance bStocks, Coinbase, Robinhood and more) counted together. Every number is measured from CoinGecko and GeckoTerminal, none is estimated. Updated daily.</p>
+    <div>
+      <div class="brand">Hanyon Analytics</div>
+      <h1>Where Tokenized Stocks Trade</h1>
+      <p class="sub">CEX vs DEX volume for every tokenized stock, all issuers combined.</p>
+    </div>
+    <div class="stamp" id="stamp"><i></i>Loading…</div>
   </header>
 
-  <div class="card hero-card">
-    <div class="hero" style="margin-top:0">
+  <!-- Tier 1: the market -->
+  <section aria-labelledby="m-eb">
+    <p class="eyebrow" id="m-eb">Market · last 24h</p>
+    <div class="market">
       <div>
-        <div class="muted small" id="hero-label">–</div>
-        <div class="hero-fig" id="hero-fig">–</div>
-        <div id="hero-text">Loading…</div>
-        <div class="tall" id="hero-bar"></div>
-        <div class="legend" id="hero-legend" style="margin-top:8px"></div>
+        <p class="big num" id="hero-fig">–</p>
+        <p class="big-cap" id="hero-cap">traded in tokenized stocks</p>
+      </div>
+      <div class="kpis num">
+        <div class="kpi"><div class="v" id="k-stocks">–</div><div class="l" id="k-stocks-l">stocks traded</div></div>
+        <div class="kpi"><div class="v" id="k-cex">–</div><div class="l">on CEXes</div></div>
+        <div class="kpi"><div class="v" id="k-soldex">–</div><div class="l">Solana's share of DEX</div></div>
+        <div class="kpi"><div class="v" id="k-beat">–</div><div class="l">stocks where Solana beats all CEXes</div></div>
       </div>
     </div>
-  </div>
-  <div class="tiles">
-    <div class="card tile"><div class="label">Tokenized stock volume on Solana DEXes, last 24h</div><div class="value" id="t-soldex">–</div></div>
-    <div class="card tile"><div class="label">Stocks where Solana DEXes out-trade all CEXes combined, last 24h</div><div class="value" id="t-beatcex">–</div></div>
-    <div class="card tile"><div class="label">Stocks where Solana is the top DEX chain, last 24h</div><div class="value" id="t-top">–</div></div>
-  </div>
-
-  <section>
-    <h2>Issuers and chains, head to head</h2>
-    <p class="muted small" style="margin:0 0 12px">Last 24h, all tracked stocks together. Issuers are the companies that make the tokens; one stock can have a token from each.</p>
-    <div class="two league">
-      <div class="card tablewrap"><h3>Issuers, all venues</h3><table id="l-issuers"></table></div>
-      <div class="card tablewrap"><h3>Chains, DEX volume</h3><table id="l-chains"></table></div>
+    <div class="split">
+      <div class="tall" id="hero-bar"></div>
+      <div class="legend" id="hero-legend"></div>
     </div>
   </section>
 
-  <div class="filters" id="filters" role="toolbar" aria-label="Search"></div>
-
-  <section class="card" id="detail" style="margin-top:0">
-    <div class="detail-head">
-      <div>
-        <h2 id="d-title">–</h2>
-        <div id="d-tags"></div>
+  <!-- Tier 2: who and where -->
+  <section aria-label="Issuers and chains">
+    <div class="pair">
+      <div class="card">
+        <p class="eyebrow">Issuers · all venues</p>
+        <div class="bl num" id="l-issuers"></div>
       </div>
-    </div>
-    <div class="two" style="margin-top:14px">
-      <div>
-        <h3>Last 24h, all venues</h3>
-        <div id="d-now-text"></div>
-        <div class="tall" id="d-now-bar"></div>
-        <div class="legend" id="d-now-legend" style="margin-top:8px"></div>
+      <div class="card">
+        <p class="eyebrow">Chains · DEX volume</p>
+        <div class="bl num" id="l-chains"></div>
       </div>
-      <div>
-        <h3>CEX volume by exchange, last 24h</h3>
-        <div class="tablewrap"><table id="d-cex"></table></div>
-      </div>
-    </div>
-    <h3 style="margin-top:24px">DEX volume by chain, last 24h</h3>
-    <div class="tablewrap" style="max-width:640px"><table id="d-chains"></table></div>
-    <div id="d-wrap-sec" style="display:none">
-      <h3 style="margin-top:24px">Volume by wrapper, last 24h</h3>
-      <p class="muted small" style="margin:0 0 8px">Each issuer's token for this stock, on every chain and exchange.</p>
-      <div class="tablewrap"><table id="d-wrappers"></table></div>
     </div>
   </section>
 
-  <section>
-    <h2>Leaderboard</h2>
-    <p class="muted small" style="margin:0 0 12px">Last 24h, all venues. One row per stock, all its wrappers together. The bar splits volume into Solana DEX, other chains' DEX and CEX. Click a row for details, or a header to sort.</p>
-    <div class="card tablewrap" style="padding:8px 12px"><table id="board"></table></div>
-    <button class="chip more" id="more">Show all</button>
+  <!-- Tier 3: one stock -->
+  <section class="card" id="detail" aria-label="Stock detail">
+    <div class="stock-head">
+      <div>
+        <p class="eyebrow" style="margin-bottom:6px">Stock</p>
+        <div class="stock-title"><span class="tick" id="d-tick">–</span><span class="nm" id="d-name"></span></div>
+      </div>
+      <input class="search" id="d-search" type="search" list="d-list" placeholder="Jump to a stock" aria-label="Jump to a stock">
+      <datalist id="d-list"></datalist>
+    </div>
+    <div class="chips" id="d-chips"></div>
+    <div class="mini num" id="d-mini"></div>
+    <div class="tall" id="d-bar"></div>
+    <div class="three">
+      <div><h3>CEXes</h3><div class="bl num" id="d-cex"></div></div>
+      <div><h3>DEX chains</h3><div class="bl num" id="d-chains"></div></div>
+      <div><h3>Issuers' tokens</h3><div class="bl num" id="d-wrappers"></div></div>
+    </div>
+  </section>
+
+  <!-- Tier 4: every stock -->
+  <section aria-labelledby="b-eb">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+      <p class="eyebrow" id="b-eb">All stocks · last 24h</p>
+      <input class="search" id="b-search" type="search" placeholder="Search" aria-label="Search stocks">
+    </div>
+    <div class="card tablewrap" style="padding:4px 12px"><table id="board"></table></div>
+    <button class="btn" id="more" type="button">Show all</button>
   </section>
 
   <footer>
-    <p><b>Method.</b> Every number is measured, none is derived. Last 24h: DEX volume is GeckoTerminal's 24h volume across all pools of the token on each chain. CEX volume is the sum of CoinGecko's tickers on centralized exchanges, leaving out tickers CoinGecko flags as stale or anomalous. Both are taken in one daily snapshot just after 00:00 UTC. CoinGecko keeps no per-token CEX history, so this site shows the latest 24h only. History will be added once our daily snapshots have built it up. Volume is raw, with no wash trading filter. Tokens are grouped by the real stock or ETF using CoinGecko's own grouping (the /rwas endpoints): every issuer's token (xStocks, Ondo, Binance bStocks, Coinbase, Robinhood, Reality and others), on any chain, counts toward the stock. A stock is tracked when at least one token is on Solana and its tokens span two or more chains. Leveraged and inverse ETFs are their own entries.</p>
+    <details>
+      <summary>Method</summary>
+      <ul>
+        <li>DEX volume: GeckoTerminal 24h volume across all pools of each token, per chain.</li>
+        <li>CEX volume: CoinGecko tickers on centralized exchanges, minus stale or anomalous ones. Never total minus DEX.</li>
+        <li>Grouping: CoinGecko's own /rwas data. Every issuer's token for a stock counts toward it.</li>
+        <li>Tracked: stocks with a Solana token and tokens on 2+ chains. One snapshot daily, just after 00:00 UTC.</li>
+        <li>Raw volume, no wash filter. Depth (CEX ±2%) and pool reserves (DEX) are different measures, shown side by side.</li>
+      </ul>
+    </details>
     <p id="f-status"></p>
-    <p>Data provided by <a href="https://www.coingecko.com/en/api?utm_source=hanyon-tokenized-stocks&utm_medium=referral">CoinGecko</a>. On-chain data provided by <a href="https://www.geckoterminal.com/?utm_source=hanyon-tokenized-stocks&utm_medium=referral">GeckoTerminal</a>. Built by <a href="https://hanyon.app">Hanyon Analytics</a>. <a href="/docs">Data model (dbt docs)</a>.</p>
+    <p>Data: <a href="https://www.coingecko.com/en/api?utm_source=hanyon-tokenized-stocks&utm_medium=referral">CoinGecko</a> and <a href="https://www.geckoterminal.com/?utm_source=hanyon-tokenized-stocks&utm_medium=referral">GeckoTerminal</a>. Built by <a href="https://hanyon.app">Hanyon Analytics</a>. <a href="/docs">Data model</a>.</p>
   </footer>
 </div>
 <div class="tip" id="tip" role="tooltip"></div>
@@ -200,18 +243,20 @@ const el = (tag, attrs = {}, text) => {
   if (text != null) e.textContent = text;
   return e;
 };
-
 const usd = n => {
   if (n == null || isNaN(n)) return "–";
   const a = Math.abs(n);
   if (a >= 1e12) return "$" + (n / 1e12).toFixed(1) + "T";
-  if (a >= 1e9) return "$" + (n / 1e9).toFixed(a >= 1e10 ? 0 : 1) + "B";
+  if (a >= 1e9) return "$" + (n / 1e9).toFixed(a >= 1e10 ? 0 : 2) + "B";
   if (a >= 1e6) return "$" + (n / 1e6).toFixed(a >= 1e7 ? 0 : 1) + "M";
   if (a >= 1e3) return "$" + (n / 1e3).toFixed(a >= 1e4 ? 0 : 1) + "K";
   return "$" + n.toFixed(0);
 };
 const pct = (n, d = 1) => n == null || isNaN(n) ? "–" : (n * 100).toFixed(d) + "%";
+const shareFmt = v => pct(v, v < 0.1 ? 1 : 0);
 const sym = t => (t.symbol || t.asset_id).toUpperCase();
+const sumBy = (list, f) => list.reduce((a, t) => a + (f(t) || 0), 0);
+const fmtTs = s => s ? s.slice(0, 16).replace("T", " ") + " UTC" : "–";
 
 const VENUES = [
   { key: "sol", name: "Solana DEX", color: "var(--s1)" },
@@ -219,16 +264,15 @@ const VENUES = [
   { key: "cex", name: "CEX", color: "var(--s3)" },
 ];
 
-const state = { query: "", sort: "soldex", dir: -1, showAll: false, token: null };
-let TOKENS = [], CHAINS = {}, CEX = {}, WRAPPERS = {}, LEAGUE = { issuers: [], chains: [] }, META = {}, MARKET = {}, VERSION = "";
+const state = { query: "", sort: "total", dir: -1, showAll: false, token: null };
+let TOKENS = [], CHAINS = {}, CEX = {}, WRAPPERS = {}, LEAGUE = { issuers: [], chains: [] }, META = {}, MARKET = {};
 
 /* ---------- tooltip ---------- */
 const tip = $("tip");
 function showTip(evt, title, rows) {
   tip.replaceChildren(el("div", { class: "t" }, title));
   for (const r of rows) {
-    const row = el("div", { class: "row" });
-    const left = el("span");
+    const row = el("div", { class: "row" }), left = el("span");
     if (r.color) { const k = el("span", { class: "key" }); k.style.background = r.color; left.append(k); }
     left.append(document.createTextNode(r.label));
     row.append(left, el("b", {}, r.value));
@@ -242,37 +286,9 @@ function showTip(evt, title, rows) {
   tip.style.left = x + "px"; tip.style.top = y + "px";
 }
 const hideTip = () => { tip.style.display = "none"; };
+const venueRows = v => VENUES.filter(q => v[q.key] > 0).map(q => ({ label: q.name, value: `${usd(v[q.key])} · ${pct(v[q.key] / v.tot)}`, color: q.color }));
 
-/* ---------- data loading ---------- */
-async function load() {
-  const meta = await fetch("/data/meta.json").then(r => r.json());
-  VERSION = encodeURIComponent(meta.exported_at);
-  const [tokens, chains, cex, wrappers, league, market, status] = await Promise.all([
-    fetch(`/data/tokens.json?v=${VERSION}`).then(r => r.json()),
-    fetch(`/data/chains.json?v=${VERSION}`).then(r => r.json()),
-    fetch(`/data/cex.json?v=${VERSION}`).then(r => r.json()),
-    fetch(`/data/wrappers.json?v=${VERSION}`).then(r => r.ok ? r.json() : {}),
-    fetch(`/data/league.json?v=${VERSION}`).then(r => r.ok ? r.json() : { issuers: [], chains: [] }),
-    fetch(`/data/market.json?v=${VERSION}`).then(r => r.json()),
-    fetch("/status.json").then(r => r.ok ? r.json() : null).catch(() => null),
-  ]);
-  TOKENS = tokens; CHAINS = chains; CEX = cex; WRAPPERS = wrappers; LEAGUE = league; META = meta; MARKET = market;
-  const s = status ? ` Last pipeline run: ${status.ok ? "ok" : "failed"}, ${status.finished_at.slice(0, 16).replace("T", " ")} UTC.` : "";
-  $("f-status").textContent = `Latest 24h snapshot taken ${fmtTs(market.window_end_at)}. Exported ${fmtTs(meta.exported_at)}.${s}`;
-  const fromHash = new URLSearchParams(location.hash.slice(1)).get("token");
-  const stocks = TOKENS.filter(t => (t.total_24h || 0) > 0)
-    .sort((a, b) => (b.sol_24h || 0) - (a.sol_24h || 0));
-  state.token = (fromHash && TOKENS.find(t => t.asset_id === fromHash)) ? fromHash : (stocks[0] || TOKENS[0]).asset_id;
-  renderHero(); renderLeague(); renderFilters(); renderBoard(); renderDetail();
-}
-
-function sumBy(list, f) { return list.reduce((a, t) => a + (f(t) || 0), 0); }
-
-const shareFmt = v => pct(v, v < 0.1 ? 1 : 0);
-const fmtTs = s => s ? s.slice(0, 16).replace("T", " ") + " UTC" : "–";
-const marketNow = () => ({ sol: MARKET.solana_dex_volume_usd || 0, oth: MARKET.other_dex_volume_usd || 0, cex: MARKET.cex_volume_usd || 0, tot: MARKET.total_volume_usd || 0 });
-
-// Tall segmented bar: share printed inside a block only when it fits.
+/* ---------- shared pieces ---------- */
 function tallBar(bar, v, title) {
   bar.replaceChildren();
   bar.setAttribute("role", "img");
@@ -288,227 +304,203 @@ function tallBar(bar, v, title) {
   requestAnimationFrame(() => { for (const blk of bar.children) if (blk.scrollWidth > blk.clientWidth) blk.textContent = ""; });
 }
 
-function legendInto(id) {
-  const lg = $(id); lg.replaceChildren();
-  for (const v of VENUES) { const s = el("span"), i = el("i"); i.style.background = v.color; s.append(i, document.createTextNode(v.name)); lg.append(s); }
+function legendInto(box) {
+  box.replaceChildren();
+  for (const v of VENUES) { const s = el("span"), i = el("i"); i.style.background = v.color; s.append(i, document.createTextNode(v.name)); box.append(s); }
 }
 
-function renderHero() {
-  const v = marketNow();
-  $("hero-label").textContent = `${MARKET.assets || "–"} stocks and ETFs traded, ${MARKET.tokens || "–"} tokens, all venues, last 24h`;
+// Ranked bar list: name, bar scaled to the largest value, value, optional note column.
+// rows: { name, nameEl?, value, segs: [{ v, color }], note?, tipTitle?, tipRows? }
+function barList(box, rows, { head, limit = 8, moreLabel } = {}) {
+  box.replaceChildren();
+  if (head) head.forEach((h, i) => box.append(el("div", { class: "h" + (i >= 2 ? " r" : "") + (i === 3 ? " n" : "") }, h)));
+  const max = Math.max(...rows.map(r => r.value), 1);
+  for (const r of rows.slice(0, limit)) {
+    const name = el("div", { class: "name", title: r.name });
+    if (r.nameEl) name.append(r.nameEl); else name.textContent = r.name;
+    const track = el("div", { class: "track" }), fill = el("div", { class: "fill" });
+    fill.style.width = (r.value / max * 100) + "%";
+    for (const s of r.segs) if (s.v > 0) { const sp = el("span"); sp.style.flex = String(s.v); sp.style.background = s.color; fill.append(sp); }
+    track.append(fill);
+    if (r.tipRows) {
+      track.addEventListener("pointermove", e => showTip(e, r.tipTitle || r.name, r.tipRows));
+      track.addEventListener("pointerleave", hideTip);
+    }
+    box.append(name, track, el("div", { class: "r" }, usd(r.value)), el("div", { class: "note" }, r.note ?? ""));
+  }
+  if (rows.length > limit) box.append(el("div", { class: "more" }, moreLabel ? moreLabel(rows.slice(limit)) : `+ ${rows.length - limit} more`));
+  if (!rows.length) box.append(el("div", { class: "more" }, "None in the latest snapshot."));
+}
+
+/* ---------- data loading ---------- */
+async function load() {
+  const meta = await fetch("/data/meta.json").then(r => r.json());
+  const V = encodeURIComponent(meta.exported_at);
+  const [tokens, chains, cex, wrappers, league, market, status] = await Promise.all([
+    fetch(`/data/tokens.json?v=${V}`).then(r => r.json()),
+    fetch(`/data/chains.json?v=${V}`).then(r => r.json()),
+    fetch(`/data/cex.json?v=${V}`).then(r => r.json()),
+    fetch(`/data/wrappers.json?v=${V}`).then(r => r.ok ? r.json() : {}),
+    fetch(`/data/league.json?v=${V}`).then(r => r.ok ? r.json() : { issuers: [], chains: [] }),
+    fetch(`/data/market.json?v=${V}`).then(r => r.json()),
+    fetch("/status.json").then(r => r.ok ? r.json() : null).catch(() => null),
+  ]);
+  TOKENS = tokens.filter(t => (t.total_24h || 0) > 0); CHAINS = chains; CEX = cex; WRAPPERS = wrappers; LEAGUE = league; META = meta; MARKET = market;
+  $("stamp").replaceChildren(el("i"), document.createTextNode(`Snapshot ${fmtTs(market.window_end_at)}`));
+  const s = status ? ` Last pipeline run ${status.ok ? "ok" : "failed"}, ${fmtTs(status.finished_at)}.` : "";
+  $("f-status").textContent = `Snapshot taken ${fmtTs(market.window_end_at)}, exported ${fmtTs(meta.exported_at)}.${s}`;
+  const fromHash = new URLSearchParams(location.hash.slice(1)).get("token");
+  const bySol = [...TOKENS].sort((a, b) => (b.sol_24h || 0) - (a.sol_24h || 0));
+  state.token = (fromHash && TOKENS.find(t => t.asset_id === fromHash)) ? fromHash : bySol[0]?.asset_id;
+  const dl = $("d-list");
+  for (const t of TOKENS) dl.append(el("option", { value: `${sym(t)} · ${t.coin_name || ""}` }));
+  $("d-search").addEventListener("change", e => {
+    const q = e.target.value.split(" · ")[0].trim().toLowerCase();
+    const t = TOKENS.find(x => sym(x).toLowerCase() === q) || TOKENS.find(x => (x.coin_name || "").toLowerCase().includes(q) || sym(x).toLowerCase().includes(q));
+    if (t) { e.target.value = ""; selectToken(t.asset_id, false); }
+  });
+  $("b-search").addEventListener("input", e => { state.query = e.target.value.trim().toLowerCase(); renderBoard(); });
+  renderMarket(); renderLeague(); renderBoard(); renderDetail();
+}
+
+/* ---------- tier 1 ---------- */
+function renderMarket() {
+  const v = { sol: MARKET.solana_dex_volume_usd || 0, oth: MARKET.other_dex_volume_usd || 0, cex: MARKET.cex_volume_usd || 0, tot: MARKET.total_volume_usd || 0 };
   $("hero-fig").textContent = usd(v.tot);
-  $("hero-text").replaceChildren(
-    document.createTextNode(`traded in tokenized stocks. CEXes did ${shareFmt(v.cex / v.tot)} (${usd(v.cex)}), DEXes on every chain ${shareFmt((v.sol + v.oth) / v.tot)} (${usd(v.sol + v.oth)}). `),
-    el("span", { class: "muted" }, `Solana is ${shareFmt(v.sol / (v.sol + v.oth))} of DEX volume.`)
-  );
-  tallBar($("hero-bar"), v, `All stocks, last 24h`);
-  legendInto("hero-legend");
-
-  $("t-soldex").textContent = usd(sumBy(TOKENS, t => t.sol_24h));
-  const traded = TOKENS.filter(t => (t.total_24h || 0) > 0);
-  $("t-beatcex").textContent = `${traded.filter(t => (t.sol_24h || 0) > (t.cex_24h || 0)).length} of ${traded.length}`;
-  const top = TOKENS.filter(t => (CHAINS[t.asset_id] || [])[0]?.network_id === "solana").length;
-  $("t-top").textContent = `${top} of ${TOKENS.filter(t => CHAINS[t.asset_id]).length}`;
+  $("hero-cap").textContent = `traded in tokenized stocks, ${usd(v.sol + v.oth)} of it on DEXes`;
+  $("k-stocks").textContent = (MARKET.assets || TOKENS.length).toLocaleString();
+  $("k-stocks-l").textContent = `stocks traded, ${(MARKET.tokens || 0).toLocaleString()} tokens`;
+  $("k-cex").textContent = shareFmt(v.cex / v.tot);
+  $("k-soldex").textContent = shareFmt(v.sol / (v.sol + v.oth));
+  $("k-beat").textContent = String(TOKENS.filter(t => (t.sol_24h || 0) > (t.cex_24h || 0)).length);
+  tallBar($("hero-bar"), v, "All stocks, last 24h");
+  legendInto($("hero-legend"));
 }
 
-function thinBar(v) {
-  const b = el("div", { class: "thin", role: "img", "aria-label": VENUES.map(q => `${q.name} ${pct(v[q.key] / v.tot)}`).join(", ") });
-  for (const q of VENUES) {
-    if (v[q.key] > 0) { const s = el("span"); s.style.flex = String(v[q.key]); s.style.background = q.color; b.append(s); }
-  }
-  return b;
-}
-
-/* ---------- issuers and chains ---------- */
+/* ---------- tier 2 ---------- */
 function renderLeague() {
-  const it = $("l-issuers"); it.replaceChildren();
-  const h = el("tr");
-  for (const [c, l] of [["l", "Issuer"], ["", "Volume"], ["", "Share of all"], ["", "Solana share"], ["", "Stocks"]]) h.append(el("th", { class: c }, l));
-  const th = el("thead"); th.append(h); it.append(th);
-  const tb = el("tbody");
-  for (const r of LEAGUE.issuers.slice(0, 10)) {
-    const tr = el("tr"); tr.style.cursor = "default";
+  barList($("l-issuers"), LEAGUE.issuers.map(r => {
     const v = { sol: r.sol, oth: r.oth, cex: r.cex, tot: r.total };
-    const sh = el("td"), bc = el("span", { class: "barcell" }), mb = el("span", { class: "minibar3", role: "img",
-      "aria-label": VENUES.map(q => `${q.name} ${pct(v[q.key] / v.tot)}`).join(", ") });
-    for (const q of VENUES) { const f = el("span"); f.style.flex = String(v[q.key] || 0); f.style.background = q.color; mb.append(f); }
-    bc.append(mb, el("span", {}, pct(r.solana_share))); sh.append(bc);
-    tr.append(el("td", { class: "l" }, r.issuer), el("td", {}, usd(r.total)), el("td", {}, pct(r.share_of_all)), sh, el("td", {}, String(r.stocks_traded)));
-    tb.append(tr);
-  }
-  if (LEAGUE.issuers.length > 10) { const tr = el("tr"); tr.append(el("td", { class: "l muted", colspan: "5" }, `+ ${LEAGUE.issuers.length - 10} more, ${usd(sumBy(LEAGUE.issuers.slice(10), r => r.total))}`)); tb.append(tr); }
-  it.append(tb);
+    return { name: r.issuer, value: r.total, note: `${r.stocks_traded} stocks`,
+      segs: VENUES.map(q => ({ v: v[q.key], color: q.color })), tipTitle: r.issuer, tipRows: venueRows(v) };
+  }), { limit: 8, moreLabel: rest => `+ ${rest.length} more issuers, ${usd(sumBy(rest, r => r.value))}` });
 
-  const ct = $("l-chains"); ct.replaceChildren();
-  const h2 = el("tr");
-  for (const [c, l] of [["l", "Chain"], ["", "DEX volume"], ["", "Share of DEX"], ["", "Stocks"]]) h2.append(el("th", { class: c }, l));
-  const th2 = el("thead"); th2.append(h2); ct.append(th2);
-  const tb2 = el("tbody");
-  for (const c of LEAGUE.chains.slice(0, 10)) {
-    const tr = el("tr"); tr.style.cursor = "default";
-    const s = el("td"), bc = el("span", { class: "barcell" }), mb = el("span", { class: "minibar" }), f = el("span");
-    f.style.width = (c.share_of_dex * 100) + "%"; f.style.background = c.network_id === "solana" ? "var(--s1)" : "var(--s2)";
-    mb.append(f); bc.append(mb, el("span", {}, pct(c.share_of_dex))); s.append(bc);
-    tr.append(el("td", { class: "l" }, c.network_name || c.network_id), el("td", {}, usd(c.dex_volume_usd)), s, el("td", {}, String(c.stocks_traded)));
-    tb2.append(tr);
-  }
-  if (LEAGUE.chains.length > 10) { const tr = el("tr"); tr.append(el("td", { class: "l muted", colspan: "4" }, `+ ${LEAGUE.chains.length - 10} more chains, ${usd(sumBy(LEAGUE.chains.slice(10), c => c.dex_volume_usd))}`)); tb2.append(tr); }
-  ct.append(tb2);
+  barList($("l-chains"), LEAGUE.chains.map(c => ({
+    name: c.network_name || c.network_id, value: c.dex_volume_usd, note: pct(c.share_of_dex),
+    segs: [{ v: 1, color: c.network_id === "solana" ? "var(--s1)" : "var(--s2)" }],
+    tipTitle: c.network_name || c.network_id,
+    tipRows: [{ label: "DEX volume", value: usd(c.dex_volume_usd) }, { label: "Share of DEX", value: pct(c.share_of_dex) }, { label: "Stocks traded", value: String(c.stocks_traded) }],
+  })), { limit: 8, moreLabel: rest => `+ ${rest.length} more chains, ${usd(sumBy(rest, r => r.value))}` });
 }
 
-function renderFilters() {
-  const box = $("filters"); box.replaceChildren();
-  const s = el("input", { class: "search", type: "search", placeholder: "Search stock", "aria-label": "Search stock" });
-  s.value = state.query;
-  s.oninput = () => { state.query = s.value.trim().toLowerCase(); renderBoard(); };
-  box.append(s);
+/* ---------- tier 3 ---------- */
+function selectToken(id, scroll = true) {
+  state.token = id;
+  history.replaceState(null, "", "#token=" + encodeURIComponent(id));
+  renderBoard(); renderDetail();
+  if (scroll) $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-/* ---------- leaderboard ---------- */
+function renderDetail() {
+  const t = TOKENS.find(x => x.asset_id === state.token);
+  if (!t) return;
+  $("d-tick").textContent = sym(t);
+  $("d-name").textContent = t.coin_name || t.asset_id;
+  const chips = $("d-chips"); chips.replaceChildren();
+  chips.append(el("span", { class: "chip" }, `${t.wrappers} issuer token${t.wrappers === 1 ? "" : "s"}`));
+  chips.append(el("span", { class: "chip" }, `Solana ${pct(t.solana_share_of_dex_24h, 0)} of DEX`));
+  if (t.cex_exchanges) chips.append(el("span", { class: "chip" }, `${t.cex_exchanges} CEXes`));
+
+  const v = { sol: t.sol_24h || 0, oth: t.oth_24h || 0, cex: t.cex_24h || 0 }; v.tot = v.sol + v.oth + v.cex;
+  const mini = $("d-mini"); mini.replaceChildren();
+  const cell = (val, label, color) => {
+    const d = el("div"), l = el("div", { class: "l" });
+    if (color) { const i = el("i"); i.style.background = color; l.append(i); }
+    l.append(document.createTextNode(label));
+    d.append(el("div", { class: "v" }, val), l); mini.append(d);
+  };
+  cell(usd(v.tot), "total, 24h");
+  for (const q of VENUES) cell(usd(v[q.key]), q.name, q.color);
+  tallBar($("d-bar"), v, `${sym(t)}, last 24h`);
+
+  const cexList = CEX[t.asset_id] || [];
+  barList($("d-cex"), cexList.map(c => ({ name: c.exchange_name, value: c.volume_usd, note: c.depth_2pct_usd ? usd(c.depth_2pct_usd) : "–",
+    segs: [{ v: 1, color: "var(--s3)" }], tipRows: [{ label: "Volume", value: usd(c.volume_usd) }, { label: "Share of CEX", value: pct(c.volume_usd / (v.cex || 1)) }, { label: "±2% depth", value: c.depth_2pct_usd ? usd(c.depth_2pct_usd) : "–" }] })),
+    { head: ["Exchange", "", "Vol", "±2% depth"], limit: 7, moreLabel: rest => `+ ${rest.length} more, ${usd(sumBy(rest, r => r.value))}` });
+
+  const chainList = (CHAINS[t.asset_id] || []).filter(c => c.dex_volume_usd > 0 || c.reserve_usd > 0);
+  barList($("d-chains"), chainList.map(c => ({ name: c.network_name || c.network_id, value: c.dex_volume_usd || 0, note: usd(c.reserve_usd),
+    segs: [{ v: 1, color: c.network_id === "solana" ? "var(--s1)" : "var(--s2)" }],
+    tipRows: [{ label: "DEX volume", value: usd(c.dex_volume_usd) }, { label: "Share of DEX", value: pct(c.share_of_dex) }, { label: "Pool reserves", value: usd(c.reserve_usd) }] })),
+    { head: ["Chain", "", "Vol", "Reserves"], limit: 7 });
+
+  const wl = (WRAPPERS[t.asset_id] || []).filter(w => w.total > 0);
+  barList($("d-wrappers"), wl.map(w => {
+    const wv = { sol: w.sol, oth: w.oth, cex: w.cex, tot: w.total };
+    return { name: w.issuer, value: w.total, note: pct(w.total / (v.tot || 1), 0),
+      segs: VENUES.map(q => ({ v: wv[q.key], color: q.color })), tipTitle: `${(w.symbol || "").toUpperCase()} · ${w.issuer}`, tipRows: venueRows(wv) };
+  }), { head: ["Issuer", "", "Vol", "Share"], limit: 7, moreLabel: rest => `+ ${rest.length} more, ${usd(sumBy(rest, r => r.value))}` });
+}
+
+/* ---------- tier 4 ---------- */
 const COLS = [
   { key: "rank", label: "#", sort: null },
-  { key: "token", label: "Name", sort: t => sym(t), cls: "l" },
-  { key: "total", label: "Total volume", sort: t => t.total_24h || 0 },
+  { key: "token", label: "Stock", sort: t => sym(t), cls: "l" },
+  { key: "total", label: "Volume", sort: t => t.total_24h || 0 },
+  { key: "split", label: "Solana share", sort: t => t.solana_share_24h ?? -1, cls: "l" },
   { key: "soldex", label: "Solana DEX", sort: t => t.sol_24h || 0 },
-  { key: "all", label: "Solana share of all", sort: t => t.solana_share_24h ?? -1 },
   { key: "cex", label: "CEX", sort: t => t.cex_24h || 0 },
-  { key: "share", label: "Solana share of DEX", sort: t => t.solana_share_of_dex_24h ?? -1 },
   { key: "top", label: "Top DEX chain", sort: t => (CHAINS[t.asset_id] || [])[0]?.network_name || "", cls: "l" },
 ];
-
 const rowShare = (t, k) => !t.total_24h ? 0 : ({ sol: t.sol_24h, oth: t.oth_24h, cex: t.cex_24h }[k] || 0) / t.total_24h;
-
-function boardRows() {
-  const col = COLS.find(c => c.key === state.sort);
-  return TOKENS.filter(t => (t.total_24h || 0) > 0)
-    .filter(t => !state.query || sym(t).toLowerCase().includes(state.query) || (t.coin_name || "").toLowerCase().includes(state.query))
-    .sort((a, b) => { const x = col.sort(a), y = col.sort(b); return (x > y ? 1 : x < y ? -1 : 0) * state.dir; });
-}
 
 function renderBoard() {
   const table = $("board"); table.replaceChildren();
   const thead = el("thead"), hr = el("tr");
   for (const c of COLS) {
-    const th = el("th", { class: (c.cls || "") + (c.sort ? " sortable" : ""), scope: "col" }, c.label + (state.sort === c.key ? (state.dir < 0 ? " ↓" : " ↑") : ""));
+    const th = el("th", { class: (c.cls || "") + (c.sort ? " sortable" : "") + (state.sort === c.key ? " on" : ""), scope: "col" }, c.label + (state.sort === c.key ? (state.dir < 0 ? " ↓" : " ↑") : ""));
     if (c.sort) th.onclick = () => { state.dir = state.sort === c.key ? -state.dir : -1; state.sort = c.key; renderBoard(); };
     hr.append(th);
   }
   thead.append(hr); table.append(thead);
-  const rows = boardRows(), shown = state.showAll ? rows : rows.slice(0, 25);
+  const col = COLS.find(c => c.key === state.sort);
+  const rows = TOKENS
+    .filter(t => !state.query || sym(t).toLowerCase().includes(state.query) || (t.coin_name || "").toLowerCase().includes(state.query))
+    .sort((a, b) => { const x = col.sort(a), y = col.sort(b); return (x > y ? 1 : x < y ? -1 : 0) * state.dir; });
+  const shown = state.showAll ? rows : rows.slice(0, 20);
   const tb = el("tbody");
   shown.forEach((t, i) => {
     const tr = el("tr", { tabindex: "0" });
     if (t.asset_id === state.token) tr.classList.add("sel");
     const name = el("td", { class: "l" });
-    name.append(el("b", {}, sym(t)), document.createTextNode(" "), el("span", { class: "muted small" }, (t.coin_name || "") + (t.wrappers > 1 ? ` · ${t.wrappers} wrappers` : "")));
-    // Solana share of all volume, with a three-way mini bar (Solana DEX, other DEX, CEX and other)
-    const all = el("td"), bc = el("span", { class: "barcell" }), mb = el("span", { class: "minibar3", role: "img",
+    name.append(el("span", { class: "tick" }, sym(t)), document.createTextNode("  "), el("span", { class: "muted" }, t.coin_name || ""));
+    const split = el("td", { class: "l" }), mb = el("span", { class: "minibar3", role: "img",
       "aria-label": VENUES.map(q => `${q.name} ${pct(rowShare(t, q.key))}`).join(", ") });
     for (const q of VENUES) { const f = el("span"); f.style.flex = String(rowShare(t, q.key) || 0); f.style.background = q.color; mb.append(f); }
-    bc.append(mb, el("span", {}, pct(t.solana_share_24h))); all.append(bc);
-    const cexTd = el("td", { title: `${t.cex_exchanges || 0} centralized exchanges` }, usd(t.cex_24h));
+    split.append(mb, document.createTextNode(pct(t.solana_share_24h, 0)));
+    split.addEventListener("pointermove", e => showTip(e, sym(t), venueRows({ sol: t.sol_24h, oth: t.oth_24h, cex: t.cex_24h, tot: t.total_24h })));
+    split.addEventListener("pointerleave", hideTip);
     const top = (CHAINS[t.asset_id] || [])[0];
-    tr.append(el("td", { class: "muted" }, String(i + 1)), name, el("td", {}, usd(t.total_24h)), el("td", {}, usd(t.sol_24h)), all, cexTd,
-      el("td", {}, pct(t.solana_share_of_dex_24h)), el("td", { class: "l" }, top ? `${top.network_name || top.network_id} ${pct(top.share_of_dex, 0)}` : "–"));
+    tr.append(el("td", { class: "rk" }, String(i + 1)), name, el("td", {}, usd(t.total_24h)), split, el("td", {}, usd(t.sol_24h)), el("td", {}, usd(t.cex_24h)),
+      el("td", { class: "l muted" }, top ? `${top.network_name || top.network_id} ${pct(top.share_of_dex, 0)}` : "–"));
     const pick = () => selectToken(t.asset_id);
     tr.onclick = pick; tr.onkeydown = e => { if (e.key === "Enter") pick(); };
     tb.append(tr);
   });
   table.append(tb);
   const more = $("more");
-  more.style.display = rows.length > 25 ? "" : "none";
-  more.textContent = state.showAll ? "Show top 25" : `Show all ${rows.length}`;
+  more.style.display = rows.length > 20 ? "" : "none";
+  more.textContent = state.showAll ? "Show top 20" : `Show all ${rows.length}`;
   more.onclick = () => { state.showAll = !state.showAll; renderBoard(); };
 }
 
-/* ---------- detail ---------- */
-function selectToken(id) {
-  state.token = id;
-  history.replaceState(null, "", "#token=" + encodeURIComponent(id));
-  renderBoard(); renderDetail();
-  $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function renderDetail() {
-  const t = TOKENS.find(x => x.asset_id === state.token);
-  if (!t) return;
-  $("d-title").textContent = `${sym(t)} · ${t.coin_name || t.asset_id}`;
-  const tags = $("d-tags"); tags.replaceChildren();
-  tags.append(el("span", { class: "tag" }, `Last 24h: Solana ${pct(t.solana_share_24h)} of all volume, ${pct(t.solana_share_of_dex_24h)} of DEX volume`));
-  if (t.wrappers > 1) tags.append(el("span", { class: "tag" }, `${t.wrappers} wrappers: ${t.issuers || ""}`));
-  renderChainTable(t);
-  renderNow(t);
-  renderWrappers(t);
-}
-
-// Every issuer's token for one stock, so you can see whose wrapper trades where.
-function renderWrappers(t) {
-  const list = (WRAPPERS[t.asset_id] || []).filter(w => w.total > 0);
-  $("d-wrap-sec").style.display = list.length ? "" : "none";
-  const table = $("d-wrappers"); table.replaceChildren();
-  if (!list.length) return;
-  const h = el("tr");
-  for (const [c, l] of [["l", "Wrapper"], ["", "Total"], ["", "Solana DEX"], ["", "Other chains' DEX"], ["", "CEX"], ["", "Share of stock"]]) h.append(el("th", { class: c }, l));
-  const th = el("thead"); th.append(h); table.append(th);
-  const tb = el("tbody");
-  for (const w of list.slice(0, 12)) {
-    const tr = el("tr"); tr.style.cursor = "default";
-    const name = el("td", { class: "l" });
-    name.append(el("b", {}, (w.symbol || "").toUpperCase()), document.createTextNode(" "), el("span", { class: "muted small" }, w.issuer));
-    tr.append(name, el("td", {}, usd(w.total)), el("td", {}, usd(w.sol)), el("td", {}, usd(w.oth)), el("td", {}, usd(w.cex)), el("td", {}, pct(w.total / (t.total_24h || 1))));
-    tb.append(tr);
-  }
-  if (list.length > 12) { const tr = el("tr"); tr.append(el("td", { class: "l muted", colspan: "6" }, `+ ${list.length - 12} more wrappers, ${usd(sumBy(list.slice(12), w => w.total))}`)); tb.append(tr); }
-  table.append(tb);
-}
-
-function renderChainTable(t) {
-  const table = $("d-chains"); table.replaceChildren();
-  const list = CHAINS[t.asset_id] || [];
-  const h = el("tr"); h.append(el("th", { class: "l" }, "Chain"), el("th", {}, "DEX volume"), el("th", {}, "Share"), el("th", {}, "Pool reserves"));
-  const th = el("thead"); th.append(h); table.append(th);
-  const tb = el("tbody");
-  for (const c of list.slice(0, 8)) {
-    const tr = el("tr"); tr.style.cursor = "default";
-    const s = el("td"), bc = el("span", { class: "barcell" }), mb = el("span", { class: "minibar" }), f = el("span");
-    f.style.width = (c.share_of_dex * 100) + "%"; f.style.background = c.network_id === "solana" ? "var(--s1)" : "var(--s2)";
-    mb.append(f); bc.append(mb, el("span", {}, pct(c.share_of_dex))); s.append(bc);
-    tr.append(el("td", { class: "l" }, c.network_name || c.network_id), el("td", {}, usd(c.dex_volume_usd)), s, el("td", {}, usd(c.reserve_usd)));
-    tb.append(tr);
-  }
-  if (list.length > 8) { const tr = el("tr"); tr.append(el("td", { class: "l muted", colspan: "4" }, `+ ${list.length - 8} more chains`)); tb.append(tr); }
-  if (!list.length) { const tr = el("tr"); tr.append(el("td", { class: "l muted", colspan: "3" }, "No DEX volume in the latest snapshot.")); tb.append(tr); }
-  table.append(tb);
-}
-
-function renderNow(t) {
-  const v = { sol: t.sol_24h || 0, oth: t.oth_24h || 0, cex: t.cex_24h || 0 }; v.tot = v.sol + v.oth + v.cex;
-  $("d-now-text").replaceChildren(v.tot > 0
-    ? document.createTextNode(`${usd(v.tot)} traded. Solana DEXes ${usd(v.sol)} (${shareFmt(v.sol / v.tot)}), other chains' DEXes ${usd(v.oth)} (${shareFmt(v.oth / v.tot)}), CEXes ${usd(v.cex)} (${shareFmt(v.cex / v.tot)}).`)
-    : el("span", { class: "muted" }, "No volume in the latest snapshot."));
-  tallBar($("d-now-bar"), v, `${sym(t)}, last 24h`);
-  legendInto("d-now-legend");
-  const table = $("d-cex"); table.replaceChildren();
-  const h = el("tr"); h.append(el("th", { class: "l" }, "Exchange"), el("th", {}, "Volume"), el("th", {}, "Share of CEX"), el("th", {}, "±2% depth"));
-  const th = el("thead"); th.append(h); table.append(th);
-  const tb = el("tbody"), list = CEX[t.asset_id] || [];
-  for (const c of list.slice(0, 8)) {
-    const tr = el("tr"); tr.style.cursor = "default";
-    tr.append(el("td", { class: "l" }, c.exchange_name), el("td", {}, usd(c.volume_usd)), el("td", {}, pct(c.volume_usd / (v.cex || 1))), el("td", {}, c.depth_2pct_usd ? usd(c.depth_2pct_usd) : "–"));
-    tb.append(tr);
-  }
-  if (list.length > 8) { const tr = el("tr"); tr.append(el("td", { class: "l muted", colspan: "4" }, `+ ${list.length - 8} more exchanges, ${usd(sumBy(list.slice(8), c => c.volume_usd))}`)); tb.append(tr); }
-  if (!list.length) { const tr = el("tr"); tr.append(el("td", { class: "l muted", colspan: "4" }, "No CEX volume in the latest snapshot.")); tb.append(tr); }
-  table.append(tb);
-}
-
 let resizeTimer;
-addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderHero(); renderDetail(); }, 150); });
+addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderMarket(); renderDetail(); }, 150); });
 addEventListener("hashchange", () => {
   const id = new URLSearchParams(location.hash.slice(1)).get("token");
   if (id && id !== state.token && TOKENS.find(t => t.asset_id === id)) { state.token = id; renderBoard(); renderDetail(); }
 });
-load().catch(e => { $("hero-text").textContent = "Could not load data: " + e.message; });
+load().catch(e => { $("hero-cap").textContent = "Could not load data: " + e.message; });
 </script>
 </body>
 </html>
