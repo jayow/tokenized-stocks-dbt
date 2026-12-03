@@ -88,7 +88,7 @@ CoinGecko's total volume equals the sum of its listed tickers minus stale and an
 
 ## Call budget
 
-1. Daily snapshot: about 1,500 ticker calls, 300 token info batches and a few exchanges.
+1. Daily snapshot: about 3,200 ticker calls (one or more per token, 3,198 tokens after the /rwas grouping), a few hundred token info batches and a few exchanges.
 2. /rwas: 1 list call daily, about 1,900 token list calls a week.
 3. History layer: pool list and candle calls for the top 1000 by market cap.
 4. The free Analyst key ends 31 Dec 2026. After that, set `LIGHT=1` to skip the history layer.
