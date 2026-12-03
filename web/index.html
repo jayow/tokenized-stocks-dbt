@@ -154,11 +154,11 @@ footer p { margin: 6px 0; }
           <h3 id="h-chart-title">Solana's share per day</h3>
           <div class="controls">
             <div class="seg" id="h-metric" aria-label="Metric"></div>
-            <div class="seg" id="h-smooth" aria-label="Smoothing"></div>
             <div class="seg" id="h-range" aria-label="Time range"></div>
           </div>
         </div>
-        <div class="chart" id="c-sector" aria-label="Solana share per day for the selected sector"></div>
+        <div class="legend" id="h-legend" style="margin:4px 0 2px"></div>
+        <div class="chart" id="c-sector" aria-label="Solana vs other venues over time for the selected sector"></div>
       </div>
     </div>
   </div>
@@ -264,7 +264,7 @@ const VENUES = [
 const GROUPS = ["All", "Tokenized stocks", "Crypto", "Stablecoins", "Other RWA", "Sunrise listings"];
 const inGroup = (t, g) => g === "All" || (g === "Sunrise listings" ? t.is_sunrise_listing : t.token_group === g);
 
-const state = { sector: "Tokenized stocks", hMetric: "total", hSmooth: "7d", hRange: "1Y", group: "All", query: "", sort: "soldex", dir: -1, showAll: false, token: null, range: "1Y", mode: "share" };
+const state = { sector: "Tokenized stocks", hMetric: "total", hRange: "1Y", group: "All", query: "", sort: "soldex", dir: -1, showAll: false, token: null, range: "1Y", mode: "share" };
 let TOKENS = [], CHAINS = {}, META = {}, SECTORS = null, SERIES_CACHE = {}, VERSION = "";
 
 /* ---------- tooltip ---------- */
@@ -366,63 +366,25 @@ function renderHero() {
 
 function renderSectorChart() {
   segControl("h-metric", [["total", "All volume"], ["dex", "DEX only"]], state.hMetric, x => { state.hMetric = x; renderSectorChart(); });
-  segControl("h-smooth", [["7d", "7-day avg"], ["daily", "Daily"]], state.hSmooth, x => { state.hSmooth = x; renderSectorChart(); });
   segControl("h-range", [["90D", "90D"], ["1Y", "1Y"], ["All", "All"]], state.hRange, x => { state.hRange = x; renderSectorChart(); });
-  const metricLabel = state.hMetric === "total" ? "share of all volume (CEX included)" : "share of DEX volume";
-  $("h-chart-title").textContent = `Solana's ${metricLabel}, ${state.hSmooth === "7d" ? "7-day average" : "daily"}`;
+  const unit = { "90D": "day", "1Y": "week", "All": "month" }[state.hRange];
+  const keys = state.hMetric === "total" ? ["sol", "oth", "cex"] : ["sol", "oth"];
+  $("h-chart-title").textContent = `Solana vs ${state.hMetric === "total" ? "every other venue" : "other chains' DEXes"}, ${{ day: "daily", week: "weekly", month: "monthly" }[unit]}`;
+  const lg = $("h-legend"); lg.replaceChildren();
+  for (const q of VENUES.filter(q => keys.includes(q.key))) { const sp = el("span"), i = el("i"); i.style.background = q.color; sp.append(i, document.createTextNode(q.name)); lg.append(sp); }
   const cols = SECTORS.columns, idx = n => cols.indexOf(n);
-  const rows = SECTORS.sectors[state.sector] || [];
-  const key = "solana_share_of_" + state.hMetric + (state.hSmooth === "7d" ? "_7d" : "");
+  const all = SECTORS.sectors[state.sector] || [];
   const days = { "90D": 90, "1Y": 365, "All": 1e5 }[state.hRange];
-  const last = rows.length ? rows[rows.length - 1][0] : null;
+  const last = all.length ? all[all.length - 1][0] : null;
   const cutoff = last ? new Date(new Date(last + "T00:00:00Z").getTime() - (days - 1) * 864e5).toISOString().slice(0, 10) : "";
-  const pts = rows.filter(r => r[0] >= cutoff).map(r => ({
-    day: r[0], v: r[idx(key)], sol: r[idx("solana_dex_volume_usd")], oth: r[idx("other_dex_volume_usd")], tot: r[idx("total_volume_usd")],
+  const rows = all.filter(r => r[0] >= cutoff).map(r => ({
+    day: r[0], solana_dex_volume_usd: r[idx("solana_dex_volume_usd")], other_dex_volume_usd: r[idx("other_dex_volume_usd")],
+    cex_and_other_volume_usd: r[idx("cex_and_other_volume_usd")],
   }));
-  drawDailyLine($("c-sector"), pts);
-}
-
-function drawDailyLine(container, pts) {
-  const valid = pts.filter(p => p.v != null);
-  if (!valid.length) return emptyNote(container, "No volume for this sector in this range.");
-  const f = frame(container, 260), n = pts.length;
-  const max = Math.min(1, niceMax(Math.max(...valid.map(p => p.v)) * 1.1));
-  yAxis(f, max, x => (x * 100).toFixed(max < 0.05 ? 1 : 0) + "%");
-  const xOf = i => n === 1 ? f.m.l + f.iw / 2 : f.m.l + (f.iw * i) / (n - 1);
-  const yOf = x => f.m.t + f.ih - (x / max) * f.ih;
-  let d = "", pen = false;
-  pts.forEach((p, i) => {
-    if (p.v == null) { pen = false; return; }
-    d += (pen ? "L" : "M") + xOf(i).toFixed(1) + "," + yOf(p.v).toFixed(1) + " "; pen = true;
-  });
-  f.svg.append(sv("path", { d, fill: "none", stroke: "var(--s1)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-  const li = pts.length - 1 - [...pts].reverse().findIndex(p => p.v != null), lp = pts[li];
-  f.svg.append(sv("circle", { cx: xOf(li), cy: yOf(lp.v), r: 4, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2 }));
-  const lbl = sv("text", { x: xOf(li) - 6, y: yOf(lp.v) - 10, "text-anchor": "end", style: "fill:var(--ink)" });
-  lbl.textContent = pct(lp.v, lp.v < 0.1 ? 1 : 0); f.svg.append(lbl);
-  const span = Math.round((new Date(pts[n - 1].day) - new Date(pts[0].day)) / 864e5) + 1;
-  const want = Math.max(2, Math.floor(f.iw / 90)), step = Math.max(1, Math.ceil(n / want));
-  for (let i = 0; i < n; i += step) {
-    const tx = sv("text", { x: xOf(i), y: f.H - 6, "text-anchor": "middle" }); tx.textContent = axisDate(pts[i].day, "day", span); f.svg.append(tx);
-  }
-  const cross = sv("line", { y1: f.m.t, y2: f.m.t + f.ih, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" });
-  const dot = sv("circle", { r: 4, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden" });
-  const hit = sv("rect", { x: f.m.l, y: f.m.t, width: f.iw, height: f.ih, fill: "transparent" });
-  f.svg.append(cross, dot, hit);
-  hit.addEventListener("pointermove", e => {
-    const rect = f.svg.getBoundingClientRect(), px = (e.clientX - rect.left) * (f.W / rect.width);
-    const i = n === 1 ? 0 : Math.min(n - 1, Math.max(0, Math.round((px - f.m.l) / (f.iw / (n - 1)))));
-    const p = pts[i], x = xOf(i);
-    cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
-    if (p.v != null) { dot.setAttribute("cx", x); dot.setAttribute("cy", yOf(p.v)); dot.setAttribute("visibility", "visible"); } else dot.setAttribute("visibility", "hidden");
-    const dt = new Date(p.day + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-    showTip(e, dt, [
-      { label: state.hSmooth === "7d" ? "Solana share, 7-day avg" : "Solana share", value: p.v == null ? "–" : pct(p.v), color: "var(--s1)" },
-      { label: "Solana DEX, that day", value: usd(p.sol) },
-      { label: state.hMetric === "total" ? "All venues, that day" : "All DEXes, that day", value: usd(state.hMetric === "total" ? p.tot : p.sol + p.oth) },
-    ]);
-  });
-  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); hideTip(); });
+  const span = rows.length ? Math.round((new Date(rows[rows.length - 1].day) - new Date(rows[0].day)) / 864e5) + 1 : 0;
+  const { buckets } = bucketize(rows, span, unit);
+  drawStacked($("c-sector"), buckets.filter(b => keys.some(k => b[k] > 0)), unit, span,
+    { share: true, keys, height: 260, empty: "No volume for this sector in this range." });
 }
 
 function thinBar(v) {
@@ -566,31 +528,34 @@ function segControl(id, options, current, onPick) {
   }
 }
 
-function bucketize(rows, days) {
-  // Weekly buckets (Monday start, UTC) up to a year; monthly beyond that.
-  const monthly = days > 400;
+function bucketize(rows, days, forceUnit) {
+  // Weekly buckets (Monday start, UTC) up to a year; monthly beyond that. forceUnit can pick day, week or month.
+  const unit = forceUnit || (days > 400 ? "month" : "week");
+  const monthly = unit === "month";
   const map = new Map();
   for (const r of rows) {
     const d = new Date(r.day + "T00:00:00Z");
     let k;
     if (monthly) k = r.day.slice(0, 7) + "-01";
+    else if (unit === "day") k = r.day;
     else { const dow = (d.getUTCDay() + 6) % 7; k = new Date(d.getTime() - dow * 864e5).toISOString().slice(0, 10); }
     const b = map.get(k) || { start: k, sol: 0, oth: 0, cex: 0, days: 0 };
     b.sol += r.solana_dex_volume_usd; b.oth += r.other_dex_volume_usd; b.cex += r.cex_and_other_volume_usd; b.days += 1;
     map.set(k, b);
   }
   const out = [...map.values()].sort((a, b) => a.start < b.start ? -1 : 1);
-  for (const b of out) { b.total = b.sol + b.oth + b.cex; b.partial = monthly ? false : b.days < 7; }
+  for (const b of out) { b.total = b.sol + b.oth + b.cex; b.partial = unit === "week" ? b.days < 7 : false; }
   if (monthly && out.length) {
     const last = out[out.length - 1], lastDay = rows[rows.length - 1].day;
     const end = new Date(Date.UTC(+last.start.slice(0, 4), +last.start.slice(5, 7), 0)).toISOString().slice(0, 10);
     last.partial = lastDay < end;
   }
-  return { buckets: out, unit: monthly ? "month" : "week" };
+  return { buckets: out, unit };
 }
 
 const fmtStart = (s, unit) => {
   const d = new Date(s + "T00:00:00Z");
+  if (unit === "day") return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   return unit === "month" ? d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
     : "Week of " + d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 };
@@ -699,18 +664,24 @@ function xLabels(f, buckets, unit, span, xOf) {
 function emptyNote(container, text) { container.replaceChildren(el("div", { class: "muted small", style: "padding:40px 0;text-align:center" }, text)); }
 
 function drawVenues(container, buckets, unit, span, t) {
-  if (!buckets.length) return emptyNote(container, "No volume history for this token yet.");
-  const f = frame(container, 300), share = state.mode === "share";
+  drawStacked(container, buckets, unit, span, { share: state.mode === "share", keys: ["sol", "oth", "cex"], height: 300, empty: "No volume history for this token yet." });
+}
+
+function drawStacked(container, buckets, unit, span, opts) {
+  if (!buckets.length) return emptyNote(container, opts.empty);
+  const keys = opts.keys, share = opts.share;
+  const sumOf = b => keys.reduce((a, k) => a + b[k], 0);
+  const f = frame(container, opts.height);
   const n = buckets.length, slot = f.iw / n, bw = Math.min(24, Math.max(1, slot - (slot > 6 ? 2 : 0)));
-  const max = share ? 1 : niceMax(Math.max(...buckets.map(b => b.total)));
+  const max = share ? 1 : niceMax(Math.max(...buckets.map(sumOf)));
   yAxis(f, max, share ? v => Math.round(v * 100) + "%" : usd);
   const xOf = i => f.m.l + slot * i + slot / 2;
   const yOf = v => f.m.t + f.ih - (v / max) * f.ih;
   const gap = bw >= 4 ? 2 : 0;
   buckets.forEach((b, i) => {
-    const denom = share ? b.total || 1 : 1;
+    const denom = share ? sumOf(b) || 1 : 1;
     let base = 0;
-    const parts = [["sol", b.sol], ["oth", b.oth], ["cex", b.cex]].filter(([, v]) => v > 0);
+    const parts = keys.map(k => [k, b[k]]).filter(([, v]) => v > 0);
     parts.forEach(([key, v], j) => {
       const val = v / denom, y0 = yOf(base), y1 = yOf(base + val);
       let h = y0 - y1 - (j > 0 ? gap : 0);
@@ -736,10 +707,10 @@ function drawVenues(container, buckets, unit, span, t) {
     const i = Math.min(n - 1, Math.max(0, Math.floor((px - f.m.l) / slot)));
     const b = buckets[i];
     hover.setAttribute("x", f.m.l + slot * i); hover.setAttribute("visibility", "visible");
-    const v = k => share ? pct(b[k] / (b.total || 1)) : usd(b[k]);
+    const tot = sumOf(b);
     showTip(e, fmtStart(b.start, unit) + (b.partial ? " (partial)" : ""), [
-      ...VENUES.map(q => ({ label: q.name, value: v(q.key), color: q.color })),
-      { label: "Total", value: usd(b.total) },
+      ...VENUES.filter(q => keys.includes(q.key)).map(q => ({ label: q.name, value: `${usd(b[q.key])} · ${pct(b[q.key] / (tot || 1))}`, color: q.color })),
+      { label: keys.includes("cex") ? "All venues" : "All DEXes", value: usd(tot) },
     ]);
   });
   hit.addEventListener("pointerleave", () => { hover.setAttribute("visibility", "hidden"); hideTip(); });

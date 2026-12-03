@@ -64,7 +64,7 @@ Marts (tables):
 3. fct_token_venue_share_daily: grain coin x day, Solana DEX, other chain DEX, CEX and other (total minus all DEX), with shares.
 4. agg_token_windows: grain coin, venue split for the last 30 days, the prior 30 days and the last 90 days, plus the change in Solana's share of DEX volume.
 5. agg_token_chain_30d: grain coin x network, DEX volume over the last 30 days with share and rank.
-6. agg_sector_share_daily: grain sector x day (token groups plus Sunrise listings and All), Solana share of all volume and of DEX volume, daily and 7 day rolling. A day spine fills gaps so the window is always 7 days.
+6. agg_sector_share_daily: grain sector x day (token groups plus Sunrise listings and All), Solana DEX, other DEX and CEX volume with Solana's share of all volume and of DEX volume. The site groups it into daily, weekly or monthly bars.
 
 ## Dashboard (web/index.html)
 

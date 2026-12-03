@@ -53,7 +53,7 @@ def main():
 
     # Sector daily shares, compact: one column list plus rows of values. From 2021, when DEX history starts.
     cols = ["day", "solana_dex_volume_usd", "other_dex_volume_usd", "cex_and_other_volume_usd", "total_volume_usd",
-            "solana_share_of_total", "solana_share_of_dex", "solana_share_of_total_7d", "solana_share_of_dex_7d"]
+            "solana_share_of_total", "solana_share_of_dex"]
     sectors = {"columns": cols, "sectors": {}}
     for r in rows(con, f"""
         select sector, {', '.join(cols)}
