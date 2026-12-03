@@ -270,7 +270,6 @@ function sumBy(list, f) { return list.reduce((a, t) => a + (f(t) || 0), 0); }
 
 const shareFmt = v => pct(v, v < 0.1 ? 1 : 0);
 const fmtTs = s => s ? s.slice(0, 16).replace("T", " ") + " UTC" : "–";
-};
 const marketNow = () => ({ sol: MARKET.solana_dex_volume_usd || 0, oth: MARKET.other_dex_volume_usd || 0, cex: MARKET.cex_volume_usd || 0, tot: MARKET.total_volume_usd || 0 });
 
 // Tall segmented bar: share printed inside a block only when it fits.
