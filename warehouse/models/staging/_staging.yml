@@ -68,3 +68,9 @@ models:
       - name: total_volume_usd
         tests:
           - non_negative
+
+  - name: stg_coins__category_members
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [category_id, coingecko_id]

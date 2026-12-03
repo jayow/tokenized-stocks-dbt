@@ -35,3 +35,18 @@ models:
         tests: [not_null, non_negative]
       - name: cex_and_other_volume_usd
         tests: [non_negative]
+
+  - name: agg_token_windows
+    description: Venue split per coin for the last 30 days, the prior 30 days and the last 90 days.
+    columns:
+      - name: coingecko_id
+        tests: [unique, not_null]
+      - name: solana_dex_30d
+        tests: [non_negative]
+
+  - name: agg_token_chain_30d
+    description: DEX volume per coin and network over the last 30 days.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, network_id]

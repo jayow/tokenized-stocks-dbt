@@ -56,10 +56,18 @@ Intermediate:
 2. int_universe: coins on Solana plus at least one other chain with DEX data (top 1000 by market cap, plus all Sunrise listings).
 3. int_tracked_pools: top pools per token and network, the list Python uses for OHLCV calls.
 
+4. int_token_group: Tokenized stocks, Stablecoins, Other RWA or Crypto, from CoinGecko categories (seed `token_group_categories.csv`) with hand-checked exceptions in `token_group_overrides.csv`.
+
 Marts (tables):
-1. dim_token: coin, symbol, origin chain, Sunrise listing date, chains.
+1. dim_token: coin, symbol, group, origin chain, Sunrise listing date, chains.
 2. fct_token_chain_volume_daily: grain coin x network x day, DEX volume in USD.
 3. fct_token_venue_share_daily: grain coin x day, Solana DEX, other chain DEX, CEX and other (total minus all DEX), with shares.
+4. agg_token_windows: grain coin, venue split for the last 30 days, the prior 30 days and the last 90 days, plus the change in Solana's share of DEX volume.
+5. agg_token_chain_30d: grain coin x network, DEX volume over the last 30 days with share and rank.
+
+## Dashboard (web/index.html)
+
+Static page, no framework, hand-built SVG charts. It reads `meta.json` fresh, then the other JSON files tagged with the export time, so a new export shows at once. Sections: hero (tokenized stocks), group cards, group filter, token detail (venue split over time in share or volume, Solana share of DEX line with the Sunrise listing marker, chains table, table view), leaderboard, movers. Venue colors are validated for colorblind separation in light and dark mode.
 
 ## Known limits (shown on the site)
 

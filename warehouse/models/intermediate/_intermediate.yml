@@ -20,3 +20,13 @@ models:
       - unique_combination:
           arguments:
             columns: [coingecko_id, network_id, pool_address]
+
+  - name: int_token_group
+    columns:
+      - name: coingecko_id
+        tests: [unique, not_null]
+      - name: token_group
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Tokenized stocks', 'Stablecoins', 'Other RWA', 'Crypto']

@@ -20,3 +20,5 @@ sources:
         description: /onchain/networks/{net}/pools/{pool}/ohlcv/day, one row per pool and before_timestamp page
       - name: coin_market_chart
         description: /coins/{id}/market_chart days=max, latest snapshot per coin
+      - name: category_markets
+        description: /coins/markets?category=X for the categories in seeds/token_group_categories.csv, one row per day, category and page

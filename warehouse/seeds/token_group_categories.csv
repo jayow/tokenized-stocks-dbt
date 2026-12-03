@@ -1,0 +1,15 @@
+category_id,token_group,priority
+tokenized-stock,Tokenized stocks,1
+tokenized-exchange-traded-funds-etfs,Tokenized stocks,1
+tokenized-pre-ipo-stocks,Tokenized stocks,1
+stablecoins,Stablecoins,2
+tokenized-treasuries,Other RWA,3
+tokenized-t-bills,Other RWA,3
+tokenized-money-market-fund-mmfs,Other RWA,3
+tokenized-credit,Other RWA,3
+tokenized-private-credit,Other RWA,3
+tokenized-gold,Other RWA,3
+tokenized-silver,Other RWA,3
+tokenized-commodities,Other RWA,3
+tokenized-products,Other RWA,4
+yield-bearing-stablecoins,Stablecoins,2

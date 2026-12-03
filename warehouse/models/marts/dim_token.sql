@@ -21,6 +21,7 @@ select
     n.symbol,
     n.coin_name,
     u.market_cap_rank,
+    g.token_group,
     u.is_sunrise_listing,
     u.sunrise_listing_date,
     u.sunrise_origin_chain,
@@ -29,3 +30,4 @@ select
 from {{ ref('int_universe') }} as u
 left join names as n on n.coingecko_id = u.coingecko_id
 left join networks as w on w.coingecko_id = u.coingecko_id
+left join {{ ref('int_token_group') }} as g on g.coingecko_id = u.coingecko_id

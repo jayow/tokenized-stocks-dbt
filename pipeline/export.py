@@ -1,7 +1,8 @@
 """Export marts to static JSON for the site. Reads marts only; no logic beyond shaping rows.
 
 Writes to $SITE_DIR/data/:
-  tokens.json            one row per token with its last 30 day venue split
+  tokens.json            one row per token: dim_token + agg_token_windows (30d, prior 30d, 90d)
+  chains.json            per token, DEX volume by network over the last 30 days
   series/{coin_id}.json  daily venue split for one token
   meta.json              when this export ran and the latest day covered
 Files are written to a temp folder and swapped in, so the site never sees a half written export.
@@ -33,29 +34,21 @@ def main():
 
     latest = con.execute("select max(day) from marts.fct_token_venue_share_daily").fetchone()[0]
     tokens = rows(con, """
-        with last30 as (
-            select
-                coingecko_id,
-                sum(solana_dex_volume_usd) as solana_dex_volume_usd,
-                sum(other_dex_volume_usd) as other_dex_volume_usd,
-                sum(cex_and_other_volume_usd) as cex_and_other_volume_usd,
-                sum(total_volume_usd) as total_volume_usd
-            from marts.fct_token_venue_share_daily
-            where day > (select max(day) from marts.fct_token_venue_share_daily) - 30
-            group by coingecko_id
-        )
-        select
-            d.*,
-            l.solana_dex_volume_usd as solana_dex_volume_30d_usd,
-            l.other_dex_volume_usd as other_dex_volume_30d_usd,
-            l.cex_and_other_volume_usd as cex_and_other_volume_30d_usd,
-            l.total_volume_usd as total_volume_30d_usd,
-            l.solana_dex_volume_usd / nullif(l.total_volume_usd, 0) as solana_share_30d
+        select d.*, w.* exclude (coingecko_id)
         from marts.dim_token as d
-        left join last30 as l using (coingecko_id)
-        order by l.total_volume_usd desc nulls last
+        left join marts.agg_token_windows as w using (coingecko_id)
+        order by w.solana_dex_30d + w.other_dex_30d desc nulls last
     """)
     (tmp / "tokens.json").write_text(json.dumps(tokens))
+
+    chains = {}
+    for r in rows(con, """
+        select coingecko_id, network_id, network_name, dex_volume_30d, share_of_dex_30d
+        from marts.agg_token_chain_30d
+        order by coingecko_id, network_rank
+    """):
+        chains.setdefault(r.pop("coingecko_id"), []).append(r)
+    (tmp / "chains.json").write_text(json.dumps(chains))
 
     series = rows(con, """
         select coingecko_id, day, solana_dex_volume_usd, other_dex_volume_usd, cex_and_other_volume_usd, total_volume_usd

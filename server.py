@@ -55,8 +55,12 @@ class Handler(SimpleHTTPRequestHandler):
         return str(target) if str(target).startswith(str(base.resolve())) else str(base / "__missing__")
 
     def end_headers(self):
-        if self.path.startswith("/data/") or self.path.startswith("/status.json"):
-            self.send_header("Cache-Control", "public, max-age=300")
+        # meta.json and status.json always revalidate; other data files are requested with ?v=<export time>,
+        # so they can be cached and a new export still shows at once. Pages revalidate so a deploy shows at once.
+        if self.path.startswith("/data/") and "?v=" in self.path:
+            self.send_header("Cache-Control", "public, max-age=86400")
+        else:
+            self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
 
