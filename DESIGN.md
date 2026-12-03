@@ -28,14 +28,18 @@ CoinGecko API ──> pipeline/ (Python: extract + load) ──> DuckDB raw.*  (
 
 | table | endpoint | request_key | cadence |
 | - | - | - | - |
-| coins_list | /coins/list?include_platform=true | date | daily |
-| coins_markets | /coins/markets (top 1000) | date + page | daily |
-| onchain_networks | /onchain/networks | date + page | weekly |
-| token_pools | /onchain/networks/{net}/tokens/{addr}/pools | date + net + addr + page | daily |
-| pool_ohlcv_day | /onchain/networks/{net}/pools/{pool}/ohlcv/day | net + pool + before_ts | incremental |
-| coin_market_chart | /coins/{id}/market_chart (total volume, all venues) | id + date | daily |
+| coins_list | /coins/list?include_platform=true | latest (4 MB, replaced daily) | daily |
+| coins_markets | /coins/markets (top 1000) | date + page (keeps rank history) | daily |
+| onchain_networks | /onchain/networks | latest + page | daily |
+| token_pools | /onchain/networks/{net}/tokens/{addr}/pools | date + net + addr + page (keeps liquidity history) | daily |
+| pool_ohlcv_day | /onchain/networks/{net}/pools/{pool}/ohlcv/day | net + pool + before_ts ("latest" for the newest page) | daily latest page, backfill pages to pool creation |
+| coin_market_chart | /coins/{id}/market_chart days=max (total volume, all venues) | coin id (full history, replaced daily) | daily |
 
-Reference data that the API doesn't have goes in dbt seeds: `sunrise_listings.csv` (official Solana mint, origin chain, bridge, listing date, CoinGecko id).
+The newest OHLCV page holds about 183 days, so a daily run only needs one call per pool and older pages stay as they were.
+
+Reference data that the API doesn't have goes in dbt seeds:
+1. `sunrise_listings.csv`: official Solana mint, origin chain, bridge, listing date, CoinGecko parent coin id (from docs.sunrise.xyz listed assets).
+2. `origin_address_overrides.csv`: origin chain addresses CoinGecko lacks, such as wrapped native gas tokens (WAVAX, WMON, WHYPE).
 
 ## Models
 
@@ -63,6 +67,13 @@ Marts (tables):
 2. CEX and other is derived (total minus tracked DEX), not per exchange.
 3. Liquidity has no history in the API; we snapshot it daily from the first run.
 4. Pools that died before our first snapshot may be missing from history.
+5. TAO has no origin chain DEX mapping yet (Bittensor subnet pools are not TAO markets), so its split is Solana vs CEX and other.
+6. Total volume points at 00:00 UTC are rolling 24h volume, so they are shifted to the previous day to line up with DEX candles.
+
+## Call budget (first full run, 3 Dec 2026)
+
+1. Universe: 174 coins, 966 coin/network pairs, 6,307 tracked pools.
+2. Daily run: about 1,700 pool list calls + 6,300 candle calls + 174 total volume calls, about 8k calls a day. Fine on Analyst (500k a month). After the free key ends, a Demo key (10k a month) needs a smaller daily run, for example pools weekly and only the top pools daily.
 
 ## Run
 
