@@ -3,6 +3,7 @@
 Writes to $SITE_DIR/data/:
   tokens.json            one row per token: dim_token + agg_token_windows (30d, prior 30d, 90d)
   chains.json            per token, DEX volume by network over the last 30 days
+  sectors.json           Solana's share per sector per day (agg_sector_share_daily)
   series/{coin_id}.json  daily venue split for one token
   meta.json              when this export ran and the latest day covered
 Files are written to a temp folder and swapped in, so the site never sees a half written export.
@@ -49,6 +50,21 @@ def main():
     """):
         chains.setdefault(r.pop("coingecko_id"), []).append(r)
     (tmp / "chains.json").write_text(json.dumps(chains))
+
+    # Sector daily shares, compact: one column list plus rows of values. From 2021, when DEX history starts.
+    cols = ["day", "solana_dex_volume_usd", "other_dex_volume_usd", "cex_and_other_volume_usd", "total_volume_usd",
+            "solana_share_of_total", "solana_share_of_dex", "solana_share_of_total_7d", "solana_share_of_dex_7d"]
+    sectors = {"columns": cols, "sectors": {}}
+    for r in rows(con, f"""
+        select sector, {', '.join(cols)}
+        from marts.agg_sector_share_daily
+        where day >= date '2021-01-01'
+        order by sector, day
+    """):
+        sector = r.pop("sector")
+        sectors["sectors"].setdefault(sector, []).append(
+            [r["day"]] + [None if r[c] is None else round(r[c], 6 if "share" in c else 0) for c in cols[1:]])
+    (tmp / "sectors.json").write_text(json.dumps(sectors, separators=(",", ":")))
 
     series = rows(con, """
         select coingecko_id, day, solana_dex_volume_usd, other_dex_volume_usd, cex_and_other_volume_usd, total_volume_usd

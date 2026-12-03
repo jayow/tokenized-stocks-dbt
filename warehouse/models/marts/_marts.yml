@@ -50,3 +50,18 @@ models:
       - unique_combination:
           arguments:
             columns: [coingecko_id, network_id]
+
+  - name: agg_sector_share_daily
+    description: Solana's share of all volume and of DEX volume per sector per day, with 7 day rolling versions.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [sector, day]
+    columns:
+      - name: sector
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Tokenized stocks', 'Stablecoins', 'Other RWA', 'Crypto', 'Sunrise listings', 'All']
+      - name: solana_share_of_total
+        tests: [non_negative]
