@@ -174,3 +174,23 @@ models:
       - unique_combination:
           arguments:
             columns: [coingecko_id, snapshot_date]
+
+  - name: agg_issuer_24h
+    description: Tokenized stock volume per issuer and daily snapshot, split into Solana DEX, other chains' DEX and CEX.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [issuer, snapshot_date]
+    columns:
+      - name: total_volume_usd
+        tests: [not_null, non_negative]
+
+  - name: agg_chain_24h
+    description: Tokenized stock DEX volume per chain and daily snapshot, with share and rank.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [network_id, snapshot_date]
+    columns:
+      - name: dex_volume_usd
+        tests: [not_null, non_negative]

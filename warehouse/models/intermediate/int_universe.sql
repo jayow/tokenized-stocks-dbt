@@ -1,12 +1,9 @@
--- Coins we track.
---   Tokenized stocks: every wrapper, on any chain or none, of a stock that has at least one Solana wrapper
---     and trades on at least two chains across all its wrappers (int_stock_underlying). So Binance's
---     SpaceX bStock (BNB Chain only) counts with SpaceX xStock (Solana and others).
---   Everything else: every coin on Solana plus at least one other chain, any market cap.
---   Plus every Sunrise listing with an origin chain (Solana-native launches are left out).
--- in_history_set marks the coins whose pool candle history we pull (top 1000 by market cap and
--- Sunrise listings). Pulling candles for every pool of every coin would exceed the API budget;
--- the daily 24h snapshot covers the whole universe.
+-- Coins we track: tokenized stocks only. Every wrapper, on any chain or none, of a stock that has at
+-- least one Solana wrapper and trades on at least two chains across all its wrappers (int_stock_underlying).
+-- So Binance's SpaceX bStock (BNB Chain only) counts with SpaceX xStock (Solana and others).
+-- Crypto, stablecoins, other RWA and Sunrise listings were dropped on 3 Dec 2026 to keep the site on one story.
+-- in_history_set marks the coins whose pool candle history we pull (top 1000 by market cap); the daily
+-- 24h snapshot covers the whole universe.
 with latest_markets as (
     select *
     from {{ ref('stg_coins__markets') }}
@@ -16,8 +13,7 @@ with latest_markets as (
 chains as (
     select
         coingecko_id,
-        count(distinct network_id) as network_count,
-        max(case when network_id = 'solana' then 1 else 0 end) as on_solana
+        count(distinct network_id) as network_count
     from {{ ref('int_token_chain_addresses') }}
     group by coingecko_id
 ),
@@ -37,33 +33,19 @@ stock_wrappers as (
     inner join stock_underlyings as u on u.underlying_ticker = s.underlying_ticker
 ),
 
-sunrise as (
-    select coingecko_id, listing_date, origin_chain, bridge_route
-    from {{ ref('sunrise_listings') }}
-    where coalesce(coingecko_id, '') <> '' and origin_chain <> 'Solana'
-),
-
 members as (
     select coingecko_id from stock_wrappers
-    union
-    select c.coingecko_id
-    from chains as c
-    where c.on_solana = 1 and c.network_count >= 2
-      and c.coingecko_id not in (select coingecko_id from {{ ref('int_stock_underlying') }})
-    union
-    select coingecko_id from sunrise
 )
 
 select
     m.coingecko_id,
     k.market_cap_rank,
     coalesce(c.network_count, 0) as network_count,
-    s.coingecko_id is not null as is_sunrise_listing,
-    s.listing_date as sunrise_listing_date,
-    s.origin_chain as sunrise_origin_chain,
-    s.bridge_route as sunrise_bridge_route,
-    s.coingecko_id is not null or coalesce(k.market_cap_rank <= 1000, false) as in_history_set
+    false as is_sunrise_listing,
+    cast(null as date) as sunrise_listing_date,
+    cast(null as varchar) as sunrise_origin_chain,
+    cast(null as varchar) as sunrise_bridge_route,
+    coalesce(k.market_cap_rank <= 1000, false) as in_history_set
 from members as m
 left join chains as c on c.coingecko_id = m.coingecko_id
 left join latest_markets as k on k.coingecko_id = m.coingecko_id
-left join sunrise as s on s.coingecko_id = m.coingecko_id

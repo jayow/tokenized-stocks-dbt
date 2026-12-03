@@ -3,6 +3,7 @@
 Writes to $SITE_DIR/data/:
   tokens.json            one row per asset (a stock with all its wrappers, or a single coin): dim_asset + latest 24h split
   wrappers.json          per stock, each wrapper's 24h split (issuer, chains, Solana DEX, other DEX, CEX)
+  league.json            issuers and chains ranked for all stocks together, latest 24h snapshot
   chains.json            per asset, DEX volume by network in the latest 24h snapshot
   cex.json               per asset, CEX volume and 2% depth by exchange in the latest 24h snapshot
   sectors.json           per sector: daily DEX split (history) and the latest 24h split with CEX ("now")
@@ -58,6 +59,23 @@ def main():
     """):
         wrappers.setdefault(r.pop("asset_id"), []).append(r)
     (tmp / "wrappers.json").write_text(json.dumps(wrappers))
+
+    league = {
+        "issuers": rows(con, f"""
+            select issuer, solana_dex_volume_usd as sol, other_dex_volume_usd as oth, cex_volume_usd as cex,
+                total_volume_usd as total, solana_share, share_of_all, stocks_traded, wrappers_traded
+            from marts.agg_issuer_24h
+            where snapshot_date = date '{snap[0]}' and total_volume_usd > 0
+            order by total_volume_usd desc
+        """),
+        "chains": rows(con, f"""
+            select network_id, network_name, dex_volume_usd, share_of_dex, stocks_traded
+            from marts.agg_chain_24h
+            where snapshot_date = date '{snap[0]}' and dex_volume_usd > 0
+            order by network_rank
+        """),
+    }
+    (tmp / "league.json").write_text(json.dumps(league))
 
     chains = {}
     for r in rows(con, f"""
