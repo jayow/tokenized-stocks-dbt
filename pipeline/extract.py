@@ -5,6 +5,9 @@ Steps (run in this order, with `dbt build` between them, see Makefile):
   pools         pools for every (coin, network) in intermediate.int_token_chain_addresses
   ohlcv         daily OHLCV for every pool in intermediate.int_tracked_pools (--backfill pages to pool creation)
   market_chart  total volume across all venues for every coin in intermediate.int_universe
+  snapshot      24h snapshots that have no history in the API, saved daily so history builds up:
+                CEX and DEX tickers per coin, GeckoTerminal 24h volume per token and network (all pools),
+                and exchange details (centralized or not) for every exchange seen in the tickers
 
 Usage: python pipeline/extract.py STEP [--backfill] [--coins id1,id2]
 """
@@ -158,7 +161,88 @@ def market_chart(con, args):
             pass
 
 
-STEPS = {"refs": refs, "pools": pools, "ohlcv": ohlcv, "market_chart": market_chart}
+def _fetch_tickers(cid):
+    """Runs in a worker thread: every ticker page for one coin (100 per page), with order book depth."""
+    pages = []
+    for page in range(1, 200):
+        p = {"page": page, "depth": "true", "include_exchange_logo": "false"}
+        try:
+            data = cg.get(f"/coins/{cid}/tickers", **p)
+        except cg.NotFound:
+            break
+        pages.append((f"{TODAY}:{cid}:{page}", {"coin": cid, **p}, data))
+        if len(data.get("tickers", [])) < 100:
+            break
+    return pages
+
+
+def _fetch_token_info(net, addrs):
+    """Runs in a worker thread: 24h volume across all pools for up to 30 tokens on one network.
+    If the batch call fails (an odd address), falls back to one call per token."""
+    try:
+        data = cg.get(f"/onchain/networks/{net}/tokens/multi/{','.join(addrs)}")
+        return [(f"{TODAY}:{net}:multi:{addrs[0]}", {"network": net, "addresses": addrs}, data)]
+    except Exception:
+        out = []
+        for a in addrs:
+            try:
+                out.append((f"{TODAY}:{net}:{a}", {"network": net, "addresses": [a]}, cg.get(f"/onchain/networks/{net}/tokens/{a}")))
+            except Exception as e:
+                print(f"  skipped token {net}/{a}: {e}", flush=True)
+        return out
+
+
+def _run_threads(con, table, label, calls):
+    failed = 0
+    with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+        for f in as_completed([ex.submit(fn, *a) for fn, *a in calls]):
+            try:
+                pages = f.result()
+            except Exception as e:  # one bad item must not stop the run
+                failed += 1
+                print(f"  skipped {label}: {e}", flush=True)
+                continue
+            for key, params, data in pages:
+                raw.save(con, table, key, params, data)
+            yield pages
+    print(f"{label}: {failed} failed", flush=True)
+
+
+def snapshot(con, args):
+    """Run first in the daily job, at 00:20 UTC, so the 24h windows line up with the UTC day that just closed."""
+    only = coin_filter(args)
+    coins = [r["coingecko_id"] for r in raw.query(con, "select coingecko_id from intermediate.int_universe")
+             if not only or r["coingecko_id"] in only]
+    print(f"snapshot: tickers for {len(coins)} coins", flush=True)
+    exchange_ids = set()
+    for pages in _run_threads(con, "coin_tickers", "tickers", [(_fetch_tickers, c) for c in coins]):
+        for _, _, data in pages:
+            exchange_ids.update(t["market"]["identifier"] for t in data.get("tickers", []))
+
+    rows = raw.query(con, """
+        select a.coingecko_id, a.network_id, a.token_address
+        from intermediate.int_token_chain_addresses as a
+        inner join intermediate.int_universe as u using (coingecko_id)""")
+    by_net = {}
+    for r in rows:
+        if not only or r["coingecko_id"] in only:
+            by_net.setdefault(r["network_id"], set()).add(r["token_address"])
+    batches = [(net, sorted(a)[i:i + 30]) for net, a in sorted(by_net.items()) for i in range(0, len(a), 30)]
+    print(f"snapshot: token info, {sum(len(a) for a in by_net.values())} tokens in {len(batches)} batches", flush=True)
+    for _ in _run_threads(con, "onchain_token_info", "token info", [(_fetch_token_info, n, b) for n, b in batches]):
+        pass
+
+    # Exchange details change rarely: fetch new exchanges, refresh the rest weekly.
+    fresh = {r["request_key"] for r in raw.query(con, """
+        select request_key from raw.exchanges where fetched_at > current_timestamp - interval 7 day""")}
+    todo = sorted(exchange_ids - fresh)
+    print(f"snapshot: {len(todo)} exchanges to fetch", flush=True)
+    get_ex = lambda e: [(e, {"id": e}, cg.get(f"/exchanges/{e}"))]
+    for _ in _run_threads(con, "exchanges", "exchanges", [(get_ex, e) for e in todo]):
+        pass
+
+
+STEPS = {"refs": refs, "pools": pools, "ohlcv": ohlcv, "market_chart": market_chart, "snapshot": snapshot}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

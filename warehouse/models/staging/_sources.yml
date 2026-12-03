@@ -22,3 +22,9 @@ sources:
         description: /coins/{id}/market_chart days=max, latest snapshot per coin
       - name: category_markets
         description: /coins/markets?category=X for the categories in seeds/token_group_categories.csv, one row per day, category and page
+      - name: coin_tickers
+        description: /coins/{id}/tickers with depth, every page, one row per day, coin and page. 24h volume per exchange and pair; the API has no history, so this daily snapshot builds it.
+      - name: onchain_token_info
+        description: /onchain/networks/{net}/tokens/multi/{addrs} (or /tokens/{addr} as fallback), one row per day, network and batch. 24h volume across all pools.
+      - name: exchanges
+        description: /exchanges/{id}, latest per exchange, refreshed weekly. Used for the centralized flag.

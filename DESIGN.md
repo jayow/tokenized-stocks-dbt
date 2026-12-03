@@ -34,6 +34,11 @@ CoinGecko API ──> pipeline/ (Python: extract + load) ──> DuckDB raw.*  (
 | token_pools | /onchain/networks/{net}/tokens/{addr}/pools | date + net + addr + page (keeps liquidity history) | daily |
 | pool_ohlcv_day | /onchain/networks/{net}/pools/{pool}/ohlcv/day | net + pool + before_ts ("latest" for the newest page) | daily latest page, backfill pages to pool creation |
 | coin_market_chart | /coins/{id}/market_chart days=max (total volume, all venues) | coin id (full history, replaced daily) | daily |
+| coin_tickers | /coins/{id}/tickers?depth=true, every page | date + coin + page | daily snapshot, first step at 00:20 UTC |
+| onchain_token_info | /onchain/networks/{net}/tokens/multi/{addrs} (24h volume across all pools) | date + net + batch | daily snapshot |
+| exchanges | /exchanges/{id} (centralized flag) | exchange id | new exchanges daily, refresh weekly |
+
+The three snapshot tables have no history in the API. Saving them daily is the only way to get a verified CEX figure over time. They are loaded raw now and not yet transformed.
 
 The newest OHLCV page holds about 183 days, so a daily run only needs one call per pool and older pages stay as they were.
 
@@ -69,6 +74,10 @@ Marts (tables):
 ## Dashboard (web/index.html)
 
 Static page, no framework, hand-built SVG charts. It reads `meta.json` fresh, then the other JSON files tagged with the export time, so a new export shows at once. Sections: hero (tokenized stocks), group cards, group filter, token detail (venue split over time in share or volume, Solana share of DEX line with the Sunrise listing marker, chains table, table view), leaderboard, movers. Venue colors are validated for colorblind separation in light and dark mode.
+
+## Why CEX is not derived from total volume (checked 3 Dec 2026)
+
+CoinGecko's total volume equals the sum of its listed tickers minus stale and anomaly tickers and minus some excluded exchanges (NVDAx and HYPE match to the dollar; TSLAx is off by exactly the CoinUp.io ticker). Its DEX part covers only listed pools: for NVDAx on Solana, listed DEXes match GeckoTerminal within 1%, but pump.fun, PumpSwap, Stonkfun and part of Raydium AMM are missing. So total minus GeckoTerminal DEX is not a CEX figure. CEX comes from centralized tickers, which only exist as a 24h snapshot.
 
 ## Known limits (shown on the site)
 

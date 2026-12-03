@@ -22,6 +22,8 @@ def steps(mode):
     dbt = [DBT, "--no-use-colors"]
     d = ["--profiles-dir", "."]
     return [
+        # First, so the 24h windows close at about 00:20 UTC. Uses the universe from the last run.
+        ("extract snapshot", [PY, "pipeline/extract.py", "snapshot"], ROOT),
         ("extract refs", [PY, "pipeline/extract.py", "refs"], ROOT),
         ("dbt universe", dbt + ["build", *d, "--select", "+int_universe"], ROOT / "warehouse"),
         ("extract pools", [PY, "pipeline/extract.py", "pools"], ROOT),
