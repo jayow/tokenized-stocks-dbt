@@ -1,15 +1,18 @@
 version: 2
 
 seeds:
-  - name: unlisted_issuer_tokens
+  - name: issuer_token_addresses
     description: >
-      Issuer tokens CoinGecko has not listed yet, from the issuer's own published list (Backpack Securities
-      via sunrise.xyz/markets, 3 Dec 2026). Each maps to an existing CoinGecko RWA id by ticker. DEX volume
-      comes from GeckoTerminal by token address; there is no CEX volume for them.
+      Token addresses that issuers publish but CoinGecko lacks (audit of 3 Dec 2026, see audit/README.md).
+      Only addresses GeckoTerminal tracks and whose stock maps to a CoinGecko RWA id are kept. token_id is the
+      CoinGecko coin when the same address belongs to it on another chain, else an 'unlisted-' id.
+      DEX volume comes from GeckoTerminal by address; 'unlisted-' tokens have no CEX volume.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [network_id, token_address]
     columns:
       - name: token_id
-        tests: [unique, not_null]
-      - name: token_address
-        tests: [unique, not_null]
+        tests: [not_null]
       - name: rwa_id
         tests: [not_null]

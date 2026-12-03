@@ -22,6 +22,21 @@ were then priced on GeckoTerminal (24h volume across all pools).
 | Stove (DEX share tokens) | proto.stove.finance API | 2,796 | 2,445 | $0 |
 | Tessera | tessera.pe app | 3 | 0 | |
 
+## Second pass: every chain, every issuer
+
+xStocks were first compared on Solana only. On all 12 chains in its list, CoinGecko lacks 9,158 xStocks addresses;
+the ones with volume are on Monad ($2.1M: NVDAx, TSLAx, QQQx, EWYx), TON and X Layer.
+
+Added to `warehouse/seeds/issuer_token_addresses.csv`: every official address GeckoTerminal tracks whose stock maps to
+a CoinGecko RWA id (3,001 rows from 9 issuers, plus the 25 Backpack tokens). When the same address belongs to a
+CoinGecko coin on another chain it is attached to that coin, so ticker data is kept.
+
+Still not counted (about $6M a day, under 0.5% of volume):
+1. Wrapped xStocks (ERC-4626 vault shares, for example wANTx on Monad and X Layer, $3.6M; wEWYx $0.85M). Not in xStocks' product list.
+2. "Few Wrapped" Ondo tokens on Ethereum (third-party wrappers, about $0.6M+).
+3. PreStocks private companies with no listed stock (Zipline, Higgsfield: $1.13M).
+4. Lookalike tokens with stock names at addresses no issuer publishes (left out on purpose).
+
 Also folded: CoinGecko's separate pre-IPO groups into the listed stock (Anthropic, SpaceX).
 
 Not checked: Robinhood's ~2,000 older Arbitrum tokens (no official list; needs an explorer API key),

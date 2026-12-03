@@ -3,8 +3,9 @@
 -- Two additions to CoinGecko's grouping:
 --   1. A pre-IPO RWA id whose listed stock also exists (anthropic-pre-ipo, spacex-pre-ipo) is folded into
 --      that stock, so every token of the same company counts together.
---   2. Issuer tokens CoinGecko has not listed yet come from the seed unlisted_issuer_tokens (issuer's own
---      published list). Their volume still comes from GeckoTerminal by token address.
+--   2. Issuer token addresses CoinGecko lacks come from the seed issuer_token_addresses (each issuer's own
+--      published list, audit of 3 Dec 2026). An address that belongs to a CoinGecko coin on another chain is
+--      attached to that coin; the rest get an 'unlisted-' id. Volume still comes from GeckoTerminal by address.
 with rwas as (
     select
         coingecko_id,
@@ -31,7 +32,8 @@ stocks as (
 tokens as (
     select coingecko_id, rwa_id, issuer, asset_type from rwas
     union all
-    select token_id, rwa_id, issuer, 'stock' from {{ ref('unlisted_issuer_tokens') }}
+    select distinct token_id, rwa_id, issuer, 'stock' from {{ ref('issuer_token_addresses') }}
+    where token_id like 'unlisted-%'
 ),
 
 folded as (
