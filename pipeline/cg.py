@@ -1,6 +1,7 @@
 """CoinGecko Pro API client. Key comes from the environment (Railway) or .env (local); never printed."""
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -10,6 +11,20 @@ from pathlib import Path
 BASE = "https://pro-api.coingecko.com/api/v3"
 ROOT = Path(__file__).resolve().parent.parent
 calls = 0
+# Shared pacing across all worker threads. Analyst plan allows 500 calls a minute; stay under it.
+RATE_PER_MIN = int(os.environ.get("CG_RATE_PER_MIN", "400"))
+_lock = threading.Lock()
+_next_slot = 0.0
+
+
+def _wait_for_slot():
+    """Space calls evenly at RATE_PER_MIN, however many threads are calling."""
+    global _next_slot
+    with _lock:
+        now = time.monotonic()
+        slot = max(now, _next_slot)
+        _next_slot = slot + 60.0 / RATE_PER_MIN
+    time.sleep(max(0.0, slot - now))
 
 
 def _key():
@@ -36,6 +51,7 @@ def get(path, **params):
     url = BASE + urllib.parse.quote(path, safe="/:") + ("?" + urllib.parse.urlencode(params) if params else "")
     req = urllib.request.Request(url, headers={"x-cg-pro-api-key": KEY, "accept": "application/json"})
     for attempt in range(5):
+        _wait_for_slot()
         calls += 1
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -44,7 +60,8 @@ def get(path, **params):
             if e.code == 404:
                 raise NotFound(path)
             if (e.code == 429 or e.code >= 500) and attempt < 4:
-                time.sleep(2 ** attempt)
+                retry_after = e.headers.get("Retry-After")
+                time.sleep(float(retry_after) if retry_after and retry_after.isdigit() else 5 * 2 ** attempt)
                 continue
             raise RuntimeError(f"HTTP {e.code} on {path}: {e.read()[:300]!r}")
         except urllib.error.URLError:

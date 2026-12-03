@@ -77,5 +77,7 @@ Marts (tables):
 
 ## Run
 
-1. Local: `make backfill` once, then `make daily`.
-2. Railway: one service with a volume at `/data` holding `warehouse.duckdb`. It serves the site and runs `make daily` on a schedule.
+1. Local: `make setup`, `make backfill` once, then `make daily`. `make serve` shows the site at localhost:8080.
+2. Railway (project liquidity-migration-map, service web): one service built from the Dockerfile, with a volume mounted at `/data` holding `warehouse.duckdb` and the exported JSON in `/data/site`. `server.py` serves the site and runs `pipeline/run.py daily` every day at RUN_AT_UTC (00:20 UTC, 08:20 Manila). Variables: COINGECKO_API_KEY, RUN_AT_UTC.
+3. Each run writes `/status.json` (steps, seconds, ok or error). If a step fails, later steps stop and the site keeps serving the last good export.
+4. Deploy: `railway up`. The first warehouse was uploaded with `railway volume files upload`, so the backfill did not need to run again.

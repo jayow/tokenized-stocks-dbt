@@ -18,7 +18,7 @@ import cg
 import raw
 
 TODAY = datetime.now(timezone.utc).date().isoformat()  # UTC, same on a laptop and on Railway
-WORKERS = 5  # about 350 calls a minute, under the 500 RPM Analyst limit
+WORKERS = 8  # threads overlap network waits; cg.py paces the actual call rate
 
 
 def coin_filter(args):
@@ -63,9 +63,17 @@ def pools(con, args):
     rows = [r for r in rows if not only or r["coingecko_id"] in only]
     print(f"pools: {len(rows)} coin/network pairs")
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+        failed = 0
         for f in as_completed([ex.submit(_fetch_token_pools, r["network_id"], r["token_address"]) for r in rows]):
-            for key, params, data in f.result():
+            try:
+                pages = f.result()
+            except Exception as e:  # one bad token must not stop the run; it is retried next run
+                failed += 1
+                print(f"  skipped a token: {e}", flush=True)
+                continue
+            for key, params, data in pages:
                 raw.save(con, "token_pools", key, params, data)
+    print(f"pools: {failed} tokens failed", flush=True)
 
 
 def _fetch_pool_history(net, pool, created, have, backfill):
