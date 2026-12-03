@@ -86,8 +86,15 @@ def _fetch_pool_history(net, pool, created, have, backfill):
             break
         oldest = min(r[0] for r in rows)
         oldest_day = datetime.fromtimestamp(oldest, timezone.utc).date()
-        if (created and oldest_day <= created.date()) or (have and oldest_day <= have):
+        if created and oldest_day <= created.date():
             break
+        if have and have < oldest_day:
+            # Days between have and oldest_day are already loaded: jump past them, to our oldest day.
+            before = int(datetime(have.year, have.month, have.day, tzinfo=timezone.utc).timestamp())
+            have = None
+            if created and before <= created.timestamp():
+                break
+            continue
         before = oldest
     return pages
 
