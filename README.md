@@ -18,7 +18,11 @@ What makes it different:
 
 ## Findings (snapshot of 3 Dec 2026)
 
-FINDINGS_PLACEHOLDER
+1. **$1.17B traded in 24h across 372 stocks and ETFs (1,055 tokens).** CEXes did 62% ($721M), DEXes 38% ($444M). Solana DEXes did $102M: 8.8% of all volume, 23% of DEX volume.
+2. **One issuer is 43% of the market.** Binance's bStocks did $497M with 0% on Solana. Then Coinbase $190M, Ondo $140M, xStocks $139M (49% on Solana), Robinhood $101M, Reality $63M, Backpack $34M (100% on Solana).
+3. **Base leads DEX volume, Solana covers the most stocks.** Base 42.7% of DEX volume across 77 stocks, Solana 23.0% across 167, Robinhood chain 22.6%, BNB Chain 10.0%.
+4. **Solana DEXes out-trade every CEX combined on 20 of 372 stocks.** Solana is the top DEX chain for 49 of 359 stocks with DEX volume.
+5. **SpaceX trades through 14 issuers' tokens.** $96M in 24h: Solana DEXes 37%, other chains' DEXes 29%, CEXes 34% (Binance alone 52% of the CEX part). Solana holds $5.7M of its pool reserves, against $1.3M of ±2% depth on Binance.
 
 ## How it works
 
@@ -41,7 +45,7 @@ Full design, decisions and limits: [DESIGN.md](DESIGN.md).
 ## Decisions worth reading
 
 1. **CEX is never total minus DEX.** CoinGecko's total volume only counts listed tickers and misses some DEX pools, so subtracting GeckoTerminal DEX volume from it does not give a CEX figure. CEX comes from centralized tickers only, which exist only as a 24h snapshot, so the pipeline saves one every day.
-2. **Grouping by the real stock uses CoinGecko's `/rwas` endpoints**, not name matching.
+2. **Grouping by the real stock uses CoinGecko's `/rwas` endpoints**, not name matching. Two legal entity names get readable labels (BTech Holdings is bStocks, Robinhood Assets (Jersey) is Robinhood); their volumes match the token brands exactly.
 3. **Raw volume, no wash filter.** Some exchanges are known for inflated volume. The data is shown as reported, and the limit is stated.
 4. **Depth and reserves are not converted into each other.** Turning pool reserves into a ±2% depth needs a model, which would be an estimate.
 
