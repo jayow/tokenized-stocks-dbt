@@ -6,6 +6,10 @@ with names as (
         select coingecko_id, symbol, coin_name from {{ ref('stg_coins__platforms') }}
         union all
         select coingecko_id, symbol, coin_name from {{ ref('stg_coins__markets') }}
+        union all
+        select t.token_id, t.symbol, s.underlying_name || ' (' || t.issuer || ', not on CoinGecko yet)'
+        from {{ ref('unlisted_issuer_tokens') }} as t
+        inner join {{ ref('int_stock_underlying') }} as s on s.coingecko_id = t.token_id
     )
     group by coingecko_id
 ),

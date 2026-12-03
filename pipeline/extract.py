@@ -204,8 +204,9 @@ def _run_threads(con, table, label, calls):
 def snapshot(con, args):
     """Run first in the daily job, at 00:20 UTC, so the 24h windows line up with the UTC day that just closed."""
     only = coin_filter(args)
+    # Tokens CoinGecko has not listed yet (seed unlisted_issuer_tokens) have no tickers; only their DEX volume.
     coins = [r["coingecko_id"] for r in raw.query(con, "select coingecko_id from intermediate.int_universe")
-             if not only or r["coingecko_id"] in only]
+             if (not only or r["coingecko_id"] in only) and not r["coingecko_id"].startswith("unlisted-")]
     print(f"snapshot: tickers for {len(coins)} coins", flush=True)
     exchange_ids = set()
     for pages in _run_threads(con, "coin_tickers", "tickers", [(_fetch_tickers, c) for c in coins]):
