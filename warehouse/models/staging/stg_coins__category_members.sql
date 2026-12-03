@@ -15,6 +15,8 @@ latest as (
 
 select distinct
     p.category_id,
-    p.m ->> 'id' as coingecko_id
+    p.m ->> 'id' as coingecko_id,
+    p.m ->> 'name' as coin_name,
+    p.m ->> 'symbol' as symbol
 from pages as p
 inner join latest as l on l.category_id = p.category_id and l.snapshot_date = p.snapshot_date

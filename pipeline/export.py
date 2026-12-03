@@ -1,9 +1,10 @@
 """Export marts to static JSON for the site. Reads marts only; no logic beyond shaping rows.
 
 Writes to $SITE_DIR/data/:
-  tokens.json            one row per token: dim_token + agg_token_windows (DEX, 30d) + latest 24h snapshot split
-  chains.json            per token, DEX volume by network in the latest 24h snapshot
-  cex.json               per token, CEX volume and 2% depth by exchange in the latest 24h snapshot
+  tokens.json            one row per asset (a stock with all its wrappers, or a single coin): dim_asset + latest 24h split
+  wrappers.json          per stock, each wrapper's 24h split (issuer, chains, Solana DEX, other DEX, CEX)
+  chains.json            per asset, DEX volume by network in the latest 24h snapshot
+  cex.json               per asset, CEX volume and 2% depth by exchange in the latest 24h snapshot
   sectors.json           per sector: daily DEX split (history) and the latest 24h split with CEX ("now")
   series/{coin_id}.json  daily DEX split for one token
   meta.json              when this export ran and the latest day covered
@@ -37,41 +38,51 @@ def main():
     latest = con.execute("select max(day) from marts.fct_token_venue_share_daily").fetchone()[0]
     snap = con.execute("select max(snapshot_date), min(snapshot_date) from marts.fct_token_venue_24h").fetchone()
     tokens = rows(con, f"""
-        select d.*, w.* exclude (coingecko_id),
+        select d.*,
             n.solana_dex_volume_usd as sol_24h, n.other_dex_volume_usd as oth_24h, n.cex_volume_usd as cex_24h,
             n.total_volume_usd as total_24h, n.solana_share as solana_share_24h,
-            n.solana_share_of_dex as solana_share_of_dex_24h, n.cex_exchanges, n.window_end_at
-        from marts.dim_token as d
-        left join marts.agg_token_windows as w using (coingecko_id)
-        left join marts.fct_token_venue_24h as n on n.coingecko_id = d.coingecko_id and n.snapshot_date = date '{snap[0]}'
+            n.solana_share_of_dex as solana_share_of_dex_24h, n.cex_exchanges, n.wrappers_traded, n.window_end_at
+        from marts.dim_asset as d
+        left join marts.fct_asset_venue_24h as n on n.asset_id = d.asset_id and n.snapshot_date = date '{snap[0]}'
         order by n.total_volume_usd desc nulls last
     """)
     (tmp / "tokens.json").write_text(json.dumps(tokens))
 
+    wrappers = {}
+    for r in rows(con, f"""
+        select asset_id, coingecko_id, issuer, symbol, coin_name, networks,
+            solana_dex_volume_usd as sol, other_dex_volume_usd as oth, cex_volume_usd as cex, total_volume_usd as total
+        from marts.fct_stock_wrapper_24h
+        where snapshot_date = date '{snap[0]}'
+        order by asset_id, total_volume_usd desc
+    """):
+        wrappers.setdefault(r.pop("asset_id"), []).append(r)
+    (tmp / "wrappers.json").write_text(json.dumps(wrappers))
+
     chains = {}
     for r in rows(con, f"""
-        select coingecko_id, network_id, network_name, dex_volume_usd, share_of_dex
-        from marts.fct_token_chain_24h
+        select asset_id, network_id, network_name, dex_volume_usd, share_of_dex
+        from marts.fct_asset_chain_24h
         where snapshot_date = date '{snap[0]}'
-        order by coingecko_id, network_rank
+        order by asset_id, network_rank
     """):
-        chains.setdefault(r.pop("coingecko_id"), []).append(r)
+        chains.setdefault(r.pop("asset_id"), []).append(r)
     (tmp / "chains.json").write_text(json.dumps(chains))
 
     cex = {}
     for r in rows(con, f"""
-        select coingecko_id, exchange_name, volume_usd, depth_2pct_usd, markets
-        from marts.fct_token_cex_24h
+        select asset_id, exchange_name, volume_usd, depth_2pct_usd, markets
+        from marts.fct_asset_cex_24h
         where snapshot_date = date '{snap[0]}' and volume_usd > 0
-        order by coingecko_id, volume_usd desc
+        order by asset_id, volume_usd desc
     """):
-        cex.setdefault(r.pop("coingecko_id"), []).append(r)
+        cex.setdefault(r.pop("asset_id"), []).append(r)
     (tmp / "cex.json").write_text(json.dumps(cex))
 
     # Sector daily DEX split, compact: one column list plus rows of values. From 2021, when DEX history starts.
     cols = ["day", "solana_dex_volume_usd", "other_dex_volume_usd", "solana_share_of_dex"]
     now = {r.pop("sector"): r for r in rows(con, f"""
-        select sector, solana_dex_volume_usd, other_dex_volume_usd, cex_volume_usd, total_volume_usd, tokens, window_end_at
+        select sector, solana_dex_volume_usd, other_dex_volume_usd, cex_volume_usd, total_volume_usd, tokens, assets, window_end_at
         from marts.agg_sector_share_24h where snapshot_date = date '{snap[0]}'
     """)}
     sectors = {"columns": cols, "sectors": {}, "now": now}
@@ -113,7 +124,7 @@ def main():
         final.rename(old)
     tmp.rename(final)
     shutil.rmtree(old, ignore_errors=True)
-    print(f"export: {len(tokens)} tokens, latest day {latest}")
+    print(f"export: {len(tokens)} assets, latest day {latest}")
 
 
 if __name__ == "__main__":

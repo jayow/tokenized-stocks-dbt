@@ -25,3 +25,8 @@ seeds:
     sunrise_listings:
       +column_types:
         listing_date: date
+    stock_underlying_overrides:
+      +column_types:
+        coingecko_id: varchar
+        underlying_ticker: varchar
+        note: varchar

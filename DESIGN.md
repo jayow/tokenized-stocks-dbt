@@ -61,8 +61,11 @@ Staging (views):
 
 Intermediate:
 1. int_token_chain_addresses: coin to (network, address), Sunrise mints override CoinGecko where missing.
-2. int_universe: every coin on Solana plus at least one other chain, any market cap, plus all Sunrise listings (about 1,900 coins). in_history_set (top 1000 by market cap plus Sunrise, 174 coins) limits the pool candle history pulls to what the API budget allows; the daily 24h snapshot covers the whole universe.
+2. int_universe: tokenized stocks are tracked per real stock: every wrapper of a stock (any issuer, any chain or none) counts, for every stock with at least one Solana wrapper that trades on two or more chains across its wrappers. So Binance's SpaceX bStock (BNB Chain only) counts with SpaceX xStock. Other coins: every coin on Solana plus at least one other chain, any market cap. Plus all Sunrise listings (about 2,800 coins, 1,460 of them stock wrappers for 480 stocks). in_history_set (top 1000 by market cap plus Sunrise, 174 coins) limits the pool candle history pulls to what the API budget allows; the daily 24h snapshot covers the whole universe.
 3. int_tracked_pools: top pools per token and network, the list Python uses for OHLCV calls.
+
+5. int_stock_underlying: the real stock behind each tokenized stock wrapper. CoinGecko has no such field, so it is read from the name and symbol: find the issuer from the name (xStocks, Ondo, bStocks, Coinbase, Robinhood, Reality, Backpack, Dinari, ...), remove that issuer's fixed ticker mark (NVDAx, NVDAon, NVDAb, NVDAc, rNVDA), and match issuers with no ticker in the symbol (PreStocks, Tessera, Republic) by company name. Hand fixes go in the seed `stock_underlying_overrides.csv`. Leveraged and inverse ETFs have their own tickers, so they stay separate.
+6. int_asset_map: each coin's asset, the page's unit: a stock (all wrappers) or the coin itself.
 
 4. int_token_group: Tokenized stocks, Stablecoins, Other RWA or Crypto, from CoinGecko categories (seed `token_group_categories.csv`) with hand-checked exceptions in `token_group_overrides.csv`.
 
@@ -77,10 +80,12 @@ Marts (tables):
 8. fct_token_cex_24h: grain coin x snapshot day x exchange, CEX volume and 2% depth.
 9. agg_sector_share_24h: grain sector x snapshot day, the 24h split per sector.
 10. fct_token_chain_24h: grain coin x snapshot day x network, GeckoTerminal 24h DEX volume with share and rank.
+11. dim_asset, fct_asset_venue_24h, fct_asset_cex_24h, fct_asset_chain_24h: the 24h marts summed per asset, so a stock shows every wrapper together.
+12. fct_stock_wrapper_24h: each wrapper's 24h split with its issuer, for the per stock wrapper table.
 
 ## Dashboard (web/index.html)
 
-Static page, no framework. Shows the latest 24h snapshot only, until the daily snapshots build a CEX history. It reads `meta.json` fresh, then the other JSON files tagged with the export time, so a new export shows at once. Sections: hero (sector chips, 24h split with CEX), tiles and group cards, group filter, token detail (24h split, CEX by exchange with depth, DEX by chain), leaderboard. The history marts (DEX candles) are still built for later use. Venue colors are validated for colorblind separation in light and dark mode.
+Static page, no framework. Shows the latest 24h snapshot only, until the daily snapshots build a CEX history. It reads `meta.json` fresh, then the other JSON files tagged with the export time, so a new export shows at once. One row per asset: a stock with all its wrappers, or a single coin. Sections: hero (sector chips, 24h split with CEX), tiles and group cards, group filter, detail (24h split, CEX by exchange with depth, DEX by chain, volume by wrapper for stocks), leaderboard. The history marts (DEX candles) are still built for later use. Venue colors are validated for colorblind separation in light and dark mode.
 
 ## Why CEX is not derived from total volume (checked 3 Dec 2026)
 

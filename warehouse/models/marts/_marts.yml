@@ -123,3 +123,54 @@ models:
                 values: ['Tokenized stocks', 'Stablecoins', 'Other RWA', 'Crypto', 'Sunrise listings', 'All']
       - name: solana_share_of_dex
         tests: [non_negative]
+
+  - name: dim_asset
+    description: One row per asset. A tokenized stock is one asset with all its wrappers (xStocks, Ondo, bStocks, Coinbase, Robinhood, ...); any other coin is its own asset.
+    columns:
+      - name: asset_id
+        tests: [unique, not_null]
+      - name: token_group
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Tokenized stocks', 'Stablecoins', 'Other RWA', 'Crypto']
+
+  - name: fct_asset_venue_24h
+    description: fct_token_venue_24h summed per asset and daily snapshot.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [asset_id, snapshot_date]
+      - shares_sum_to_one:
+          arguments:
+            columns: [solana_share, other_dex_share, cex_share]
+    columns:
+      - name: asset_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_asset')
+                field: asset_id
+      - name: total_volume_usd
+        tests: [not_null, non_negative]
+
+  - name: fct_asset_cex_24h
+    description: CEX volume and 2% depth per asset, exchange and daily snapshot.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [asset_id, snapshot_date, exchange_id]
+
+  - name: fct_asset_chain_24h
+    description: DEX volume per asset, network and daily snapshot, with share and rank.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [asset_id, snapshot_date, network_id]
+
+  - name: fct_stock_wrapper_24h
+    description: 24h split per tokenized stock wrapper, with its issuer and underlying stock.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, snapshot_date]
