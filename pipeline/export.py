@@ -2,7 +2,7 @@
 
 Writes to $SITE_DIR/data/:
   tokens.json            one row per token: dim_token + agg_token_windows (DEX, 30d) + latest 24h snapshot split
-  chains.json            per token, DEX volume by network over the last 30 days
+  chains.json            per token, DEX volume by network in the latest 24h snapshot
   cex.json               per token, CEX volume and 2% depth by exchange in the latest 24h snapshot
   sectors.json           per sector: daily DEX split (history) and the latest 24h split with CEX ("now")
   series/{coin_id}.json  daily DEX split for one token
@@ -49,9 +49,10 @@ def main():
     (tmp / "tokens.json").write_text(json.dumps(tokens))
 
     chains = {}
-    for r in rows(con, """
-        select coingecko_id, network_id, network_name, dex_volume_30d, share_of_dex_30d
-        from marts.agg_token_chain_30d
+    for r in rows(con, f"""
+        select coingecko_id, network_id, network_name, dex_volume_usd, share_of_dex
+        from marts.fct_token_chain_24h
+        where snapshot_date = date '{snap[0]}'
         order by coingecko_id, network_rank
     """):
         chains.setdefault(r.pop("coingecko_id"), []).append(r)

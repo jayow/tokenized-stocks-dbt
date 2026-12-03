@@ -76,10 +76,11 @@ Marts (tables):
 7. fct_token_venue_24h: grain coin x snapshot day. Solana DEX and other DEX (GeckoTerminal 24h, all pools) and CEX (centralized tickers, no stale or anomaly). All measured, none derived. History starts 3 Dec 2026.
 8. fct_token_cex_24h: grain coin x snapshot day x exchange, CEX volume and 2% depth.
 9. agg_sector_share_24h: grain sector x snapshot day, the 24h split per sector.
+10. fct_token_chain_24h: grain coin x snapshot day x network, GeckoTerminal 24h DEX volume with share and rank.
 
 ## Dashboard (web/index.html)
 
-Static page, no framework, hand-built SVG charts. It reads `meta.json` fresh, then the other JSON files tagged with the export time, so a new export shows at once. Sections: hero (sector chips, latest 24h split with CEX, DEX history bars), tiles and group cards (24h), group filter, token detail (24h split, CEX by exchange with depth, DEX history in share or volume, Solana share of DEX line with the Sunrise listing marker, chains table, table view), leaderboard (24h), movers (DEX, 30 days). Venue colors are validated for colorblind separation in light and dark mode.
+Static page, no framework. Shows the latest 24h snapshot only, until the daily snapshots build a CEX history. It reads `meta.json` fresh, then the other JSON files tagged with the export time, so a new export shows at once. Sections: hero (sector chips, 24h split with CEX), tiles and group cards, group filter, token detail (24h split, CEX by exchange with depth, DEX by chain), leaderboard. The history marts (DEX candles) are still built for later use. Venue colors are validated for colorblind separation in light and dark mode.
 
 ## Why CEX is not derived from total volume (checked 3 Dec 2026)
 

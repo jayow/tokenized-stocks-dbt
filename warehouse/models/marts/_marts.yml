@@ -99,6 +99,16 @@ models:
           arguments:
             columns: [coingecko_id, network_id]
 
+  - name: fct_token_chain_24h
+    description: DEX volume per coin, network and daily snapshot (GeckoTerminal 24h, all pools), with share and rank.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, snapshot_date, network_id]
+    columns:
+      - name: dex_volume_usd
+        tests: [non_negative]
+
   - name: agg_sector_share_daily
     description: Solana vs other chains' DEX volume per sector per day, from pool candles. DEX only.
     tests:

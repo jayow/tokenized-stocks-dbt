@@ -46,10 +46,8 @@ section { margin-top: 28px; }
 
 /* hero */
 .hero-card { margin-top: 20px; }
-.hero { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; margin-top: 18px; }
+.hero { margin-top: 18px; max-width: 760px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-.chart-head h3 { margin: 0; }
 .hero-fig { font-size: 64px; font-weight: 700; line-height: 1; margin: 6px 0 10px; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
 .tile .label { font-size: 13px; color: var(--ink-2); }
@@ -74,15 +72,8 @@ section { margin-top: 28px; }
 /* detail */
 .detail-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start; }
 .tag { display: inline-block; font-size: 12px; color: var(--ink-2); border: 1px solid var(--ring); border-radius: 999px; padding: 1px 8px; margin-right: 6px; }
-.seg { display: inline-flex; border: 1px solid var(--ring); border-radius: 8px; overflow: hidden; }
-.seg button { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); border: 0; padding: 5px 10px; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
-.controls { display: flex; gap: 8px; flex-wrap: wrap; }
 .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin: 14px 0 4px; }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-.chart { position: relative; width: 100%; }
-.chart svg { display: block; width: 100%; overflow: visible; }
-.chart text { font: 12px var(--font); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
 .two { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; margin-top: 18px; }
 
 /* tooltip */
@@ -111,17 +102,11 @@ tbody tr.sel { background: var(--wash); box-shadow: inset 3px 0 0 var(--s1); }
 .tablewrap { overflow-x: auto; }
 .more { margin-top: 12px; }
 
-/* movers */
-.movers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.mover { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--grid); cursor: pointer; font-variant-numeric: tabular-nums; }
-.mover:hover { background: var(--wash); }
-
-details summary { cursor: pointer; color: var(--ink-2); font-size: 13px; margin-top: 12px; }
 footer { margin-top: 40px; font-size: 13px; color: var(--ink-2); }
 footer p { margin: 6px 0; }
 
 @media (max-width: 900px) {
-  .hero, .two, .movers, .tiles { grid-template-columns: 1fr; }
+  .two, .tiles { grid-template-columns: 1fr; }
   .groups { grid-template-columns: repeat(2, 1fr); }
   .search { margin-left: 0; width: 100%; }
 }
@@ -149,23 +134,12 @@ footer p { margin: 6px 0; }
         <div class="tall" id="hero-bar"></div>
         <div class="legend" id="hero-legend" style="margin-top:8px"></div>
       </div>
-      <div>
-        <div class="chart-head">
-          <h3 id="h-chart-title">Solana's share per day</h3>
-          <div class="controls">
-            <div class="seg" id="h-range" aria-label="Time range"></div>
-          </div>
-        </div>
-        <div class="legend" id="h-legend" style="margin:4px 0 2px"></div>
-        <div class="chart" id="c-sector" aria-label="Solana vs other chains' DEX volume over time for the selected sector"></div>
-        <p class="muted small" id="h-note" style="margin:8px 0 0"></p>
-      </div>
     </div>
   </div>
   <div class="tiles">
     <div class="card tile"><div class="label">Solana DEX volume, all tracked tokens, last 24h</div><div class="value" id="t-soldex">–</div></div>
     <div class="card tile"><div class="label">Tokens where Solana DEXes out-trade all CEXes combined, last 24h</div><div class="value" id="t-beatcex">–</div></div>
-    <div class="card tile"><div class="label">Tokens where Solana is the top DEX chain, 30 days</div><div class="value" id="t-top">–</div></div>
+    <div class="card tile"><div class="label">Tokens where Solana is the top DEX chain, last 24h</div><div class="value" id="t-top">–</div></div>
   </div>
 
   <section>
@@ -183,10 +157,6 @@ footer p { margin: 6px 0; }
         <h2 id="d-title">–</h2>
         <div id="d-tags"></div>
       </div>
-      <div class="controls">
-        <div class="seg" id="d-range" aria-label="Time range"></div>
-        <div class="seg" id="d-mode" aria-label="Chart mode"></div>
-      </div>
     </div>
     <div class="two" style="margin-top:14px">
       <div>
@@ -200,43 +170,19 @@ footer p { margin: 6px 0; }
         <div class="tablewrap"><table id="d-cex"></table></div>
       </div>
     </div>
-    <h3 style="margin-top:24px">DEX volume over time, Solana vs other chains</h3>
-    <div class="legend" id="d-legend" style="margin-top:4px"></div>
-    <div class="chart" id="c-venues" aria-label="DEX volume by chain over time"></div>
-    <div class="two">
-      <div>
-        <h3>Solana's share of DEX volume</h3>
-        <div class="chart" id="c-share" aria-label="Solana share of DEX volume over time"></div>
-      </div>
-      <div>
-        <h3>DEX volume by chain, 30 days</h3>
-        <div class="tablewrap"><table id="d-chains"></table></div>
-      </div>
-    </div>
-    <details>
-      <summary>Show as a table</summary>
-      <div class="tablewrap"><table id="d-table"></table></div>
-    </details>
+    <h3 style="margin-top:24px">DEX volume by chain, last 24h</h3>
+    <div class="tablewrap" style="max-width:640px"><table id="d-chains"></table></div>
   </section>
 
   <section>
     <h2>Leaderboard</h2>
-    <p class="muted small" style="margin:0 0 12px">Last 24h, all venues. The bar splits each token's volume into Solana DEX, other chains' DEX and CEX. Click a token to chart it, or a header to sort.</p>
+    <p class="muted small" style="margin:0 0 12px">Last 24h, all venues. The bar splits each token's volume into Solana DEX, other chains' DEX and CEX. Click a token for details, or a header to sort.</p>
     <div class="card tablewrap" style="padding:8px 12px"><table id="board"></table></div>
     <button class="chip more" id="more">Show all</button>
   </section>
 
-  <section>
-    <h2>Moving to and away from Solana DEXes</h2>
-    <p class="muted small" style="margin:0 0 12px">Change in Solana's share of DEX volume, last 30 days vs the 30 days before. Tokens with at least $2M DEX volume in both periods.</p>
-    <div class="movers">
-      <div class="card"><h3>Gaining on Solana</h3><div id="m-up"></div></div>
-      <div class="card"><h3>Losing on Solana</h3><div id="m-down"></div></div>
-    </div>
-  </section>
-
   <footer>
-    <p><b>Method.</b> Every number is measured, none is derived. Last 24h: DEX volume is GeckoTerminal's 24h volume across all pools of the token on each chain. CEX volume is the sum of CoinGecko's tickers on centralized exchanges, leaving out tickers CoinGecko flags as stale or anomalous. Both are taken in one daily snapshot just after 00:00 UTC. CoinGecko keeps no per-token CEX history, so the CEX history on this site starts with our first snapshot and grows one day at a time. DEX history: daily candles from GeckoTerminal for the top pools per token on each chain (top 10 by volume and top 5 by liquidity, kept once tracked), so it slightly undercounts small pools. Volume is raw, with no wash trading filter. Tokens are on Solana plus at least one other chain and in the top 1,000 by market cap, plus every Sunrise listing. Groups use CoinGecko categories.</p>
+    <p><b>Method.</b> Every number is measured, none is derived. Last 24h: DEX volume is GeckoTerminal's 24h volume across all pools of the token on each chain. CEX volume is the sum of CoinGecko's tickers on centralized exchanges, leaving out tickers CoinGecko flags as stale or anomalous. Both are taken in one daily snapshot just after 00:00 UTC. CoinGecko keeps no per-token CEX history, so this site shows the latest 24h only. History will be added once our daily snapshots have built it up. Volume is raw, with no wash trading filter. Tokens are on Solana plus at least one other chain and in the top 1,000 by market cap, plus every Sunrise listing. Groups use CoinGecko categories.</p>
     <p id="f-status"></p>
     <p>Data provided by <a href="https://www.coingecko.com/en/api?utm_source=solana-vs-the-world&utm_medium=referral">CoinGecko</a>. On-chain data provided by <a href="https://www.geckoterminal.com/?utm_source=solana-vs-the-world&utm_medium=referral">GeckoTerminal</a>. Built by <a href="https://hanyon.app">Hanyon Analytics</a>.</p>
   </footer>
@@ -252,8 +198,6 @@ const el = (tag, attrs = {}, text) => {
   if (text != null) e.textContent = text;
   return e;
 };
-const SVGNS = "http://www.w3.org/2000/svg";
-const sv = (tag, attrs = {}) => { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
 
 const usd = n => {
   if (n == null || isNaN(n)) return "–";
@@ -265,9 +209,7 @@ const usd = n => {
   return "$" + n.toFixed(0);
 };
 const pct = (n, d = 1) => n == null || isNaN(n) ? "–" : (n * 100).toFixed(d) + "%";
-const pp = n => n == null || isNaN(n) ? "–" : (n >= 0 ? "+" : "−") + Math.abs(n * 100).toFixed(1) + " pts";
 const sym = t => (t.symbol || t.coingecko_id).toUpperCase();
-const dexVol = t => (t.solana_dex_30d || 0) + (t.other_dex_30d || 0);
 
 const VENUES = [
   { key: "sol", name: "Solana DEX", color: "var(--s1)" },
@@ -277,8 +219,8 @@ const VENUES = [
 const GROUPS = ["All", "Tokenized stocks", "Crypto", "Stablecoins", "Other RWA", "Sunrise listings"];
 const inGroup = (t, g) => g === "All" || (g === "Sunrise listings" ? t.is_sunrise_listing : t.token_group === g);
 
-const state = { sector: "Tokenized stocks", hRange: "1Y", group: "All", query: "", sort: "soldex", dir: -1, showAll: false, token: null, range: "1Y", mode: "share" };
-let TOKENS = [], CHAINS = {}, CEX = {}, META = {}, SECTORS = null, SERIES_CACHE = {}, VERSION = "";
+const state = { sector: "Tokenized stocks", group: "All", query: "", sort: "soldex", dir: -1, showAll: false, token: null };
+let TOKENS = [], CHAINS = {}, CEX = {}, META = {}, SECTORS = null, VERSION = "";
 
 /* ---------- tooltip ---------- */
 const tip = $("tip");
@@ -315,12 +257,12 @@ async function load() {
   TOKENS = tokens; CHAINS = chains; CEX = cex; META = meta; SECTORS = sectors;
   const s = status ? ` Last pipeline run: ${status.ok ? "ok" : "failed"}, ${status.finished_at.slice(0, 16).replace("T", " ")} UTC.` : "";
   const now = Object.values(sectors.now || {})[0];
-  $("f-status").textContent = `Latest 24h snapshot taken ${now ? fmtTs(now.window_end_at) : "–"}. DEX history through ${meta.latest_day} (UTC days). Exported ${fmtTs(meta.exported_at)}.${s}`;
+  $("f-status").textContent = `Latest 24h snapshot taken ${now ? fmtTs(now.window_end_at) : "–"}. Exported ${fmtTs(meta.exported_at)}.${s}`;
   const fromHash = new URLSearchParams(location.hash.slice(1)).get("token");
-  const stocks = TOKENS.filter(t => t.token_group === "Tokenized stocks" && dexVol(t) > 0)
+  const stocks = TOKENS.filter(t => t.token_group === "Tokenized stocks" && (t.total_24h || 0) > 0)
     .sort((a, b) => (b.sol_24h || 0) - (a.sol_24h || 0));
   state.token = (fromHash && TOKENS.find(t => t.coingecko_id === fromHash)) ? fromHash : (stocks[0] || TOKENS[0]).coingecko_id;
-  renderHero(); renderGroups(); renderFilters(); renderBoard(); renderMovers(); renderDetail();
+  renderHero(); renderGroups(); renderFilters(); renderBoard(); renderDetail();
 }
 
 function sumBy(list, f) { return list.reduce((a, t) => a + (f(t) || 0), 0); }
@@ -376,35 +318,12 @@ function renderHero() {
   );
   tallBar($("hero-bar"), v, `${g}, last 24h`);
   legendInto("hero-legend");
-  renderSectorChart();
 
   $("t-soldex").textContent = usd(sumBy(TOKENS, t => t.sol_24h));
   const traded = TOKENS.filter(t => (t.total_24h || 0) > 0);
   $("t-beatcex").textContent = `${traded.filter(t => (t.sol_24h || 0) > (t.cex_24h || 0)).length} of ${traded.length}`;
   const top = TOKENS.filter(t => (CHAINS[t.coingecko_id] || [])[0]?.network_id === "solana").length;
   $("t-top").textContent = `${top} of ${TOKENS.filter(t => CHAINS[t.coingecko_id]).length}`;
-}
-
-function renderSectorChart() {
-  segControl("h-range", [["90D", "90D"], ["1Y", "1Y"], ["All", "All"]], state.hRange, x => { state.hRange = x; renderSectorChart(); });
-  const unit = { "90D": "day", "1Y": "week", "All": "month" }[state.hRange];
-  const keys = ["sol", "oth"];
-  $("h-chart-title").textContent = `Solana vs other chains' DEXes, ${{ day: "daily", week: "weekly", month: "monthly" }[unit]}`;
-  $("h-note").textContent = `DEX only. CoinGecko keeps no per-token CEX history, so CEX history starts with our first daily snapshot (${META.first_snapshot_date || "–"}) and builds from there.`;
-  const lg = $("h-legend"); lg.replaceChildren();
-  for (const q of VENUES.filter(q => keys.includes(q.key))) { const sp = el("span"), i = el("i"); i.style.background = q.color; sp.append(i, document.createTextNode(q.name)); lg.append(sp); }
-  const cols = SECTORS.columns, idx = n => cols.indexOf(n);
-  const all = SECTORS.sectors[state.sector] || [];
-  const days = { "90D": 90, "1Y": 365, "All": 1e5 }[state.hRange];
-  const last = all.length ? all[all.length - 1][0] : null;
-  const cutoff = last ? new Date(new Date(last + "T00:00:00Z").getTime() - (days - 1) * 864e5).toISOString().slice(0, 10) : "";
-  const rows = all.filter(r => r[0] >= cutoff).map(r => ({
-    day: r[0], solana_dex_volume_usd: r[idx("solana_dex_volume_usd")], other_dex_volume_usd: r[idx("other_dex_volume_usd")],
-  }));
-  const span = rows.length ? Math.round((new Date(rows[rows.length - 1].day) - new Date(rows[0].day)) / 864e5) + 1 : 0;
-  const { buckets } = bucketize(rows, span, unit);
-  drawStacked($("c-sector"), buckets.filter(b => keys.some(k => b[k] > 0)), unit, span,
-    { share: true, keys, height: 260, empty: "No volume for this sector in this range." });
 }
 
 function thinBar(v) {
@@ -442,7 +361,7 @@ function renderFilters() {
   box.append(s);
 }
 
-function setGroup(g) { state.group = g; state.showAll = false; renderGroups(); renderFilters(); renderBoard(); renderMovers(); }
+function setGroup(g) { state.group = g; state.showAll = false; renderGroups(); renderFilters(); renderBoard(); }
 
 /* ---------- leaderboard ---------- */
 const COLS = [
@@ -489,7 +408,7 @@ function renderBoard() {
     const cexTd = el("td", { title: `${t.cex_exchanges || 0} centralized exchanges` }, usd(t.cex_24h));
     const top = (CHAINS[t.coingecko_id] || [])[0];
     tr.append(el("td", { class: "muted" }, String(i + 1)), name, el("td", {}, usd(t.total_24h)), el("td", {}, usd(t.sol_24h)), all, cexTd,
-      el("td", {}, pct(t.solana_share_of_dex_24h)), el("td", { class: "l" }, top ? `${top.network_name || top.network_id} ${pct(top.share_of_dex_30d, 0)}` : "–"));
+      el("td", {}, pct(t.solana_share_of_dex_24h)), el("td", { class: "l" }, top ? `${top.network_name || top.network_id} ${pct(top.share_of_dex, 0)}` : "–"));
     const pick = () => selectToken(t.coingecko_id);
     tr.onclick = pick; tr.onkeydown = e => { if (e.key === "Enter") pick(); };
     tb.append(tr);
@@ -501,29 +420,6 @@ function renderBoard() {
   more.onclick = () => { state.showAll = !state.showAll; renderBoard(); };
 }
 
-/* ---------- movers ---------- */
-function renderMovers() {
-  const ok = TOKENS.filter(t => inGroup(t, state.group) && dexVol(t) >= 2e6 &&
-    (t.solana_dex_prior_30d || 0) + (t.other_dex_prior_30d || 0) >= 2e6 && t.solana_share_of_dex_change != null);
-  const fill = (id, list) => {
-    const box = $(id); box.replaceChildren();
-    if (!list.length) { box.append(el("div", { class: "muted small" }, "No tokens in this group pass the volume filter.")); return; }
-    for (const t of list) {
-      const row = el("div", { class: "mover", tabindex: "0" });
-      const n = el("span"); n.append(el("b", {}, sym(t)), document.createTextNode(" "), el("span", { class: "muted small" }, t.token_group));
-      const c = t.solana_share_of_dex_change;
-      row.append(n, el("span", { class: "muted" }, `${pct(t.solana_share_of_dex_prior_30d, 0)} → ${pct(t.solana_share_of_dex_30d, 0)}`),
-        el("span", { class: c > 0 ? "up" : "down" }, (c > 0 ? "▲ " : "▼ ") + pp(c)));
-      row.onclick = () => selectToken(t.coingecko_id);
-      row.onkeydown = e => { if (e.key === "Enter") selectToken(t.coingecko_id); };
-      box.append(row);
-    }
-  };
-  const sorted = ok.slice().sort((a, b) => b.solana_share_of_dex_change - a.solana_share_of_dex_change);
-  fill("m-up", sorted.filter(t => t.solana_share_of_dex_change > 0.001).slice(0, 6));
-  fill("m-down", sorted.filter(t => t.solana_share_of_dex_change < -0.001).reverse().slice(0, 6));
-}
-
 /* ---------- detail ---------- */
 function selectToken(id) {
   state.token = id;
@@ -532,88 +428,15 @@ function selectToken(id) {
   $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-async function getSeries(id) {
-  if (!SERIES_CACHE[id]) SERIES_CACHE[id] = fetch(`/data/series/${encodeURIComponent(id)}.json?v=${VERSION}`).then(r => r.ok ? r.json() : []);
-  return SERIES_CACHE[id];
-}
-
-const RANGES = [["90D", 90], ["6M", 182], ["1Y", 365], ["All", 1e5]];
-function segControl(id, options, current, onPick) {
-  const box = $(id); box.replaceChildren();
-  for (const [value, label] of options) {
-    const b = el("button", { "aria-pressed": String(current === value) }, label);
-    b.onclick = () => onPick(value);
-    box.append(b);
-  }
-}
-
-function bucketize(rows, days, forceUnit) {
-  // Weekly buckets (Monday start, UTC) up to a year; monthly beyond that. forceUnit can pick day, week or month.
-  const unit = forceUnit || (days > 400 ? "month" : "week");
-  const monthly = unit === "month";
-  const map = new Map();
-  for (const r of rows) {
-    const d = new Date(r.day + "T00:00:00Z");
-    let k;
-    if (monthly) k = r.day.slice(0, 7) + "-01";
-    else if (unit === "day") k = r.day;
-    else { const dow = (d.getUTCDay() + 6) % 7; k = new Date(d.getTime() - dow * 864e5).toISOString().slice(0, 10); }
-    const b = map.get(k) || { start: k, sol: 0, oth: 0, days: 0 };
-    b.sol += r.solana_dex_volume_usd; b.oth += r.other_dex_volume_usd; b.days += 1;
-    map.set(k, b);
-  }
-  const out = [...map.values()].sort((a, b) => a.start < b.start ? -1 : 1);
-  for (const b of out) { b.total = b.sol + b.oth; b.partial = unit === "week" ? b.days < 7 : false; }
-  if (monthly && out.length) {
-    const last = out[out.length - 1], lastDay = rows[rows.length - 1].day;
-    const end = new Date(Date.UTC(+last.start.slice(0, 4), +last.start.slice(5, 7), 0)).toISOString().slice(0, 10);
-    last.partial = lastDay < end;
-  }
-  return { buckets: out, unit };
-}
-
-const fmtStart = (s, unit) => {
-  const d = new Date(s + "T00:00:00Z");
-  if (unit === "day") return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-  return unit === "month" ? d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
-    : "Week of " + d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-};
-const axisDate = (s, unit, spanDays) => {
-  const d = new Date(s + "T00:00:00Z");
-  return d.toLocaleDateString("en-US", spanDays > 300 ? { month: "short", year: "2-digit", timeZone: "UTC" } : { month: "short", day: "numeric", timeZone: "UTC" });
-};
-
-function niceMax(v) {
-  if (v <= 0) return 1;
-  const p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p;
-  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
-}
-
-async function renderDetail() {
+function renderDetail() {
   const t = TOKENS.find(x => x.coingecko_id === state.token);
   if (!t) return;
   $("d-title").textContent = `${sym(t)} · ${t.coin_name || t.coingecko_id}`;
   const tags = $("d-tags"); tags.replaceChildren(el("span", { class: "tag" }, t.token_group));
   if (t.is_sunrise_listing) tags.append(el("span", { class: "tag" }, `Sunrise listing ${t.sunrise_listing_date || ""} · from ${t.sunrise_origin_chain || "?"}`));
   tags.append(el("span", { class: "tag" }, `Last 24h: Solana ${pct(t.solana_share_24h)} of all volume, ${pct(t.solana_share_of_dex_24h)} of DEX volume`));
-  segControl("d-range", RANGES.map(([k]) => [k, k]), state.range, v => { state.range = v; renderDetail(); });
-  segControl("d-mode", [["share", "Share"], ["volume", "Volume"]], state.mode, v => { state.mode = v; renderDetail(); });
-  const lg = $("d-legend"); lg.replaceChildren();
-  for (const v of VENUES.slice(0, 2)) { const s = el("span"), i = el("i"); i.style.background = v.color; s.append(i, document.createTextNode(v.name)); lg.append(s); }
   renderChainTable(t);
   renderNow(t);
-
-  const all = await getSeries(t.coingecko_id);
-  if (state.token !== t.coingecko_id) return;
-  const days = RANGES.find(r => r[0] === state.range)[1];
-  const last = all.length ? all[all.length - 1].day : null;
-  const cutoff = last ? new Date(new Date(last + "T00:00:00Z").getTime() - (days - 1) * 864e5).toISOString().slice(0, 10) : null;
-  const rows = all.filter(r => r.day >= cutoff);
-  const span = rows.length ? Math.round((new Date(rows[rows.length - 1].day) - new Date(rows[0].day)) / 864e5) + 1 : 0;
-  const { buckets, unit } = bucketize(rows, span);
-  drawVenues($("c-venues"), buckets, unit, span, t);
-  drawShare($("c-share"), buckets, unit, span, t);
-  renderDetailTable(buckets, unit);
 }
 
 function renderChainTable(t) {
@@ -625,13 +448,13 @@ function renderChainTable(t) {
   for (const c of list.slice(0, 8)) {
     const tr = el("tr"); tr.style.cursor = "default";
     const s = el("td"), bc = el("span", { class: "barcell" }), mb = el("span", { class: "minibar" }), f = el("span");
-    f.style.width = (c.share_of_dex_30d * 100) + "%"; f.style.background = c.network_id === "solana" ? "var(--s1)" : "var(--s2)";
-    mb.append(f); bc.append(mb, el("span", {}, pct(c.share_of_dex_30d))); s.append(bc);
-    tr.append(el("td", { class: "l" }, c.network_name || c.network_id), el("td", {}, usd(c.dex_volume_30d)), s);
+    f.style.width = (c.share_of_dex * 100) + "%"; f.style.background = c.network_id === "solana" ? "var(--s1)" : "var(--s2)";
+    mb.append(f); bc.append(mb, el("span", {}, pct(c.share_of_dex))); s.append(bc);
+    tr.append(el("td", { class: "l" }, c.network_name || c.network_id), el("td", {}, usd(c.dex_volume_usd)), s);
     tb.append(tr);
   }
   if (list.length > 8) { const tr = el("tr"); tr.append(el("td", { class: "l muted", colspan: "3" }, `+ ${list.length - 8} more chains`)); tb.append(tr); }
-  if (!list.length) { const tr = el("tr"); tr.append(el("td", { class: "l muted", colspan: "3" }, "No tracked DEX volume in the last 30 days.")); tb.append(tr); }
+  if (!list.length) { const tr = el("tr"); tr.append(el("td", { class: "l muted", colspan: "3" }, "No DEX volume in the latest snapshot.")); tb.append(tr); }
   table.append(tb);
 }
 
@@ -656,157 +479,8 @@ function renderNow(t) {
   table.append(tb);
 }
 
-function renderDetailTable(buckets, unit) {
-  const table = $("d-table"); table.replaceChildren();
-  const h = el("tr");
-  for (const c of [unit === "month" ? "Month" : "Week", "Solana DEX", "Other chains' DEX", "Solana share of DEX"]) h.append(el("th", {}, c));
-  const th = el("thead"); th.append(h); table.append(th);
-  const tb = el("tbody");
-  for (const b of buckets.slice().reverse()) {
-    const tr = el("tr"); tr.style.cursor = "default";
-    tr.append(el("td", {}, b.start + (b.partial ? " (partial)" : "")), el("td", {}, usd(b.sol)), el("td", {}, usd(b.oth)),
-      el("td", {}, b.sol + b.oth > 0 ? pct(b.sol / (b.sol + b.oth)) : "–"));
-    tb.append(tr);
-  }
-  table.append(tb);
-}
-
-/* ---------- charts (hand-built SVG) ---------- */
-function frame(container, height) {
-  container.replaceChildren();
-  const W = Math.max(280, container.clientWidth), H = height;
-  const m = { t: 8, r: 8, b: 26, l: 52 };
-  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" });
-  container.append(svg);
-  return { svg, W, H, m, iw: W - m.l - m.r, ih: H - m.t - m.b };
-}
-
-function niceTicks(max) {
-  const m = max / Math.pow(10, Math.floor(Math.log10(max)));
-  return Math.abs(m - 2) < 1e-9 ? 4 : 5;
-}
-
-function yAxis(f, max, fmt, ticks = niceTicks(max)) {
-  for (let i = 0; i <= ticks; i++) {
-    const v = max * i / ticks, y = f.m.t + f.ih - f.ih * i / ticks;
-    f.svg.append(sv("line", { x1: f.m.l, x2: f.W - f.m.r, y1: y, y2: y, stroke: i === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }));
-    const tx = sv("text", { x: f.m.l - 8, y: y + 4, "text-anchor": "end" }); tx.textContent = fmt(v); f.svg.append(tx);
-  }
-}
-
-function xLabels(f, buckets, unit, span, xOf) {
-  const n = buckets.length, want = Math.max(2, Math.floor(f.iw / 90)), step = Math.max(1, Math.ceil(n / want));
-  for (let i = 0; i < n; i += step) {
-    const tx = sv("text", { x: xOf(i), y: f.H - 6, "text-anchor": "middle" });
-    tx.textContent = axisDate(buckets[i].start, unit, span); f.svg.append(tx);
-  }
-}
-
-function emptyNote(container, text) { container.replaceChildren(el("div", { class: "muted small", style: "padding:40px 0;text-align:center" }, text)); }
-
-function drawVenues(container, buckets, unit, span, t) {
-  drawStacked(container, buckets, unit, span, { share: state.mode === "share", keys: ["sol", "oth"], height: 280, empty: "No DEX volume history for this token yet." });
-}
-
-function drawStacked(container, buckets, unit, span, opts) {
-  if (!buckets.length) return emptyNote(container, opts.empty);
-  const keys = opts.keys, share = opts.share;
-  const sumOf = b => keys.reduce((a, k) => a + b[k], 0);
-  const f = frame(container, opts.height);
-  const n = buckets.length, slot = f.iw / n, bw = Math.min(24, Math.max(1, slot - (slot > 6 ? 2 : 0)));
-  const max = share ? 1 : niceMax(Math.max(...buckets.map(sumOf)));
-  yAxis(f, max, share ? v => Math.round(v * 100) + "%" : usd);
-  const xOf = i => f.m.l + slot * i + slot / 2;
-  const yOf = v => f.m.t + f.ih - (v / max) * f.ih;
-  const gap = bw >= 4 ? 2 : 0;
-  buckets.forEach((b, i) => {
-    const denom = share ? sumOf(b) || 1 : 1;
-    let base = 0;
-    const parts = keys.map(k => [k, b[k]]).filter(([, v]) => v > 0);
-    parts.forEach(([key, v], j) => {
-      const val = v / denom, y0 = yOf(base), y1 = yOf(base + val);
-      let h = y0 - y1 - (j > 0 ? gap : 0);
-      if (h > 0.2) {
-        const isTop = j === parts.length - 1, r = isTop ? Math.min(4, bw / 2, h) : 0;
-        const x = xOf(i) - bw / 2, yTop = y1, yBot = y0 - (j > 0 ? gap : 0);
-        const d = r > 0
-          ? `M${x},${yBot} V${yTop + r} Q${x},${yTop} ${x + r},${yTop} H${x + bw - r} Q${x + bw},${yTop} ${x + bw},${yTop + r} V${yBot} Z`
-          : `M${x},${yBot} V${yTop} H${x + bw} V${yBot} Z`;
-        f.svg.append(sv("path", { d, fill: VENUES.find(q => q.key === key).color, opacity: b.partial ? 0.55 : 1 }));
-      }
-      base += val;
-    });
-  });
-  xLabels(f, buckets, unit, span, xOf);
-  // hit areas: the whole column slot, bigger than the mark
-  const hover = sv("rect", { x: 0, y: f.m.t, width: Math.max(slot, 1), height: f.ih, fill: "var(--wash)", visibility: "hidden" });
-  f.svg.append(hover);
-  const hit = sv("rect", { x: f.m.l, y: f.m.t, width: f.iw, height: f.ih, fill: "transparent" });
-  f.svg.append(hit);
-  hit.addEventListener("pointermove", e => {
-    const rect = f.svg.getBoundingClientRect(), px = (e.clientX - rect.left) * (f.W / rect.width);
-    const i = Math.min(n - 1, Math.max(0, Math.floor((px - f.m.l) / slot)));
-    const b = buckets[i];
-    hover.setAttribute("x", f.m.l + slot * i); hover.setAttribute("visibility", "visible");
-    const tot = sumOf(b);
-    showTip(e, fmtStart(b.start, unit) + (b.partial ? " (partial)" : ""), [
-      ...VENUES.filter(q => keys.includes(q.key)).map(q => ({ label: q.name, value: `${usd(b[q.key])} · ${pct(b[q.key] / (tot || 1))}`, color: q.color })),
-      { label: keys.includes("cex") ? "All venues" : "All DEXes", value: usd(tot) },
-    ]);
-  });
-  hit.addEventListener("pointerleave", () => { hover.setAttribute("visibility", "hidden"); hideTip(); });
-}
-
-function drawShare(container, buckets, unit, span, t) {
-  const pts = buckets.map((b, i) => ({ i, b, v: b.sol + b.oth > 0 ? b.sol / (b.sol + b.oth) : null }));
-  if (!pts.some(p => p.v != null)) return emptyNote(container, "No DEX volume in this range.");
-  const f = frame(container, 220), n = buckets.length;
-  yAxis(f, 1, v => Math.round(v * 100) + "%");
-  const xOf = i => n === 1 ? f.m.l + f.iw / 2 : f.m.l + (f.iw * i) / (n - 1);
-  const yOf = v => f.m.t + f.ih - v * f.ih;
-  // Sunrise listing marker
-  if (t.is_sunrise_listing && t.sunrise_listing_date && buckets.length > 1) {
-    const ld = t.sunrise_listing_date;
-    const idx = buckets.findIndex((b, i) => ld >= b.start && (i === n - 1 || ld < buckets[i + 1].start));
-    if (idx >= 0) {
-      const x = xOf(idx);
-      f.svg.append(sv("line", { x1: x, x2: x, y1: f.m.t, y2: f.m.t + f.ih, stroke: "var(--ink-2)", "stroke-width": 1 }));
-      const tx = sv("text", { x: x + 4, y: f.m.t + 12 }); tx.textContent = "Sunrise listing"; f.svg.append(tx);
-    }
-  }
-  let d = "", pen = false;
-  for (const p of pts) {
-    if (p.v == null) { pen = false; continue; }
-    d += (pen ? "L" : "M") + xOf(p.i).toFixed(1) + "," + yOf(p.v).toFixed(1) + " ";
-    pen = true;
-  }
-  f.svg.append(sv("path", { d, fill: "none", stroke: "var(--s1)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-  const lastP = [...pts].reverse().find(p => p.v != null);
-  f.svg.append(sv("circle", { cx: xOf(lastP.i), cy: yOf(lastP.v), r: 4, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2 }));
-  const lbl = sv("text", { x: Math.min(xOf(lastP.i), f.W - f.m.r) - 6, y: yOf(lastP.v) - 10, "text-anchor": "end", style: "fill:var(--ink)" });
-  lbl.textContent = pct(lastP.v, 0); f.svg.append(lbl);
-  xLabels(f, buckets, unit, span, xOf);
-  const cross = sv("line", { y1: f.m.t, y2: f.m.t + f.ih, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" });
-  const dot = sv("circle", { r: 4, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden" });
-  f.svg.append(cross, dot);
-  const hit = sv("rect", { x: f.m.l, y: f.m.t, width: f.iw, height: f.ih, fill: "transparent" });
-  f.svg.append(hit);
-  hit.addEventListener("pointermove", e => {
-    const rect = f.svg.getBoundingClientRect(), px = (e.clientX - rect.left) * (f.W / rect.width);
-    const i = n === 1 ? 0 : Math.min(n - 1, Math.max(0, Math.round((px - f.m.l) / (f.iw / (n - 1)))));
-    const p = pts[i], x = xOf(i);
-    cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
-    if (p.v != null) { dot.setAttribute("cx", x); dot.setAttribute("cy", yOf(p.v)); dot.setAttribute("visibility", "visible"); } else dot.setAttribute("visibility", "hidden");
-    showTip(e, fmtStart(p.b.start, unit) + (p.b.partial ? " (partial)" : ""), [
-      { label: "Solana share of DEX", value: p.v == null ? "–" : pct(p.v), color: "var(--s1)" },
-      { label: "Solana DEX", value: usd(p.b.sol) }, { label: "Other chains' DEX", value: usd(p.b.oth) },
-    ]);
-  });
-  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); hideTip(); });
-}
-
 let resizeTimer;
-addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderSectorChart(); renderDetail(); }, 150); });
+addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderHero(); renderDetail(); }, 150); });
 addEventListener("hashchange", () => {
   const id = new URLSearchParams(location.hash.slice(1)).get("token");
   if (id && id !== state.token && TOKENS.find(t => t.coingecko_id === id)) { state.token = id; renderBoard(); renderDetail(); }
