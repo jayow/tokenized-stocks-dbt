@@ -31,11 +31,15 @@ Added to `warehouse/seeds/issuer_token_addresses.csv`: every official address Ge
 a CoinGecko RWA id (3,001 rows from 9 issuers, plus the 25 Backpack tokens). When the same address belongs to a
 CoinGecko coin on another chain it is attached to that coin, so ticker data is kept.
 
-Still not counted (about $6M a day, under 0.5% of volume):
-1. Wrapped xStocks (ERC-4626 vault shares, for example wANTx on Monad and X Layer, $3.6M; wEWYx $0.85M). Not in xStocks' product list.
-2. "Few Wrapped" Ondo tokens on Ethereum (third-party wrappers, about $0.6M+).
-3. PreStocks private companies with no listed stock (Zipline, Higgsfield: $1.13M).
-4. Lookalike tokens with stock names at addresses no issuer publishes (left out on purpose).
+Wrappers (added in a third pass): wrapped xStocks (ERC-4626, `asset()`) and Few Wrapped tokens (`token()`) were found by
+GeckoTerminal search on 11 chains, and each one's underlying was read onchain. 109 wrap a tracked stock token and were added:
+88 wrapped xStocks ($17.4M on 3 Dec, led by wANTx on Monad and X Layer), 10 Few Wrapped Ondo, 11 Few Wrapped bStocks.
+115 lookalikes whose `asset()` call reverts (about $3 of volume) and Few Wrapped crypto tokens were left out.
+
+Still not counted (about $1.16M a day, under 0.1% of volume):
+1. PreStocks private companies with no listed stock (Zipline, Higgsfield: $1.13M).
+2. ST0x tokens with no CoinGecko stock to map to ($17k) and a few xStocks non-US names ($6k).
+3. Lookalike tokens at addresses no issuer publishes (left out on purpose).
 
 Also folded: CoinGecko's separate pre-IPO groups into the listed stock (Anthropic, SpaceX).
 
