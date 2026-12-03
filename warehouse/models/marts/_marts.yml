@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: dim_token
+    description: One row per tracked coin, with Sunrise listing details where they exist.
+    columns:
+      - name: coingecko_id
+        tests: [unique, not_null]
+
+  - name: fct_token_chain_volume_daily
+    description: DEX volume per coin, network and day over tracked pools. A floor, not a full count.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, network_id, day]
+    columns:
+      - name: coingecko_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_token')
+                field: coingecko_id
+      - name: dex_volume_usd
+        tests: [not_null, non_negative]
+
+  - name: fct_token_venue_share_daily
+    description: Share of each coin's daily volume by venue group. Shares add up to 1.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, day]
+      - shares_sum_to_one
+    columns:
+      - name: solana_share
+        tests: [not_null, non_negative]
+      - name: cex_and_other_volume_usd
+        tests: [non_negative]

@@ -1,0 +1,4 @@
+coingecko_id,network_id,token_address,note
+avalanche-2,avax,0xb31f66aa3c1e785363f0875a1b74e27b85fd66c7,WAVAX: native gas token trades on DEXes as its wrapped form
+monad,monad,0x3bd359c1119da7da1d913d1c4d2b7c461115433a,WMON: native gas token trades on DEXes as its wrapped form
+hyperliquid,hyperevm,0x5555555555555555555555555555555555555555,WHYPE: native gas token trades on DEXes as its wrapped form

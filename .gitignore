@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+data/
+.venv/
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+logs/

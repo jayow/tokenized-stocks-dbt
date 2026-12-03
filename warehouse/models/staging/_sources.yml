@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Untouched CoinGecko API responses, loaded by pipeline/extract.py.
+    loaded_at_field: fetched_at
+    freshness:
+      warn_after: {count: 36, period: hour}
+      error_after: {count: 72, period: hour}
+    tables:
+      - name: coins_list
+        description: /coins/list?include_platform=true
+      - name: coins_markets
+        description: /coins/markets, top 1000 by market cap, one row per day and page
+      - name: onchain_networks
+        description: /onchain/networks
+      - name: token_pools
+        description: /onchain/networks/{net}/tokens/{addr}/pools, one row per day, token and page
+      - name: pool_ohlcv_day
+        description: /onchain/networks/{net}/pools/{pool}/ohlcv/day, one row per pool and before_timestamp page
+      - name: coin_market_chart
+        description: /coins/{id}/market_chart days=max, latest snapshot per coin

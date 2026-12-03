@@ -1,0 +1,24 @@
+symbol,coingecko_id,origin_chain,bridge_route,solana_mint,listing_date
+MON,monad,Monad,Wormhole NTT,CrAr4RRJMBVwRsZtT62pEhfA9H5utymC2mVx8e7FreP2,2025-11-24
+LIT,lighter,Ethereum,Wormhole NTT,EicWvteVi2fWepEzS3FYWsnuPoP6caZfjnKqNvydLjCH,2026-01-15
+HYPE,hyperliquid,HyperEVM,Wormhole NTT,98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g,2026-01-29
+INX,infinex-2,Ethereum,Wormhole NTT,inxKXw9V2NDZE7hDijzpJaKKUb97NEPJDTCEEiYg4yY,2026-01-30
+AVAX,avalanche-2,Avalanche,Wormhole NTT,avaxGHCq3T7hoxd73oY2KY9hJSTaeMibXvHy5KNzh5D,2026-03-12
+DIME,paradex,Ethereum,Hyperlane,3ywtR9qQH4BuA7LSfLvEuW1gh6ha7EK18XwLbHvhryPZ,2026-03-18
+BP,backpack,Solana,,BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy,2026-03-23
+SUI,sui,Sui,Wormhole NTT,suifhC9gU1VbJAPYPTBkHJyyyStKGLLYPVDTmPoqbvA,2026-04-01
+CHIP,chip-2,Arbitrum,Wormhole NTT,chipCAT7vi5CZtbZsn9z7iMPXvFwyAnKz3QFu8XVuHm,2026-04-23
+BLEND,fluent-network,Ethereum,Hyperlane,BWsnyEa1XtsNRdgPaDoA1WVUonF7BBGZTd2zc72NQsWT,2026-04-24
+AAVE,aave,Ethereum,Wormhole NTT,AavE1kKKnesPw4MuRJmJ9jZs9QzEE8CPxQ3ViczUDfc1,2026-04-27
+CHZ,chiliz,Ethereum,LayerZero,6eftxVbSAunVEoxUWdGhPdxg5UdsJ8Wkwy5w5YFuxouw,2026-04-28
+MEGA,megaeth,MegaETH,Wormhole NTT,megaA5QDK1qLXtjpvg9oCFMvxT9d5BCMrVTBddnM5kV,2026-04-30
+DMC,delorean,Sui,Wormhole NTT,DmcqxT7WXgXhq2LHURQ2h8GA5PeCBuMTLeyaj6MXhf3p,2026-05-04
+TAO,bittensor,Bittensor EVM,LayerZero,taoC6xyv2v8tDLcev4uaGUgV4vdQsWJrGft2kcBRrBY,2026-05-05
+ENA,ethena,Ethereum,LayerZero,72QvBVwpxqmheEPfaCwWSWqEFsUy3rhWt6JhQBMNTwD1,2026-05-14
+UNI,uniswap,Ethereum,Wormhole NTT,uniHfuPhEQSrtpzXpJZDCSq53yaejKKpNhFUiKoHKHV,2026-05-21
+BILL,billions-network,Ethereum,Wormhole NTT,Bi11Je4MH3PpyCNiuTAepRbsA5U6DK3DJy79ZFthddX,2026-05-22
+AFC,arsenal-fan-token,Base,LayerZero,Dst93spXQEXxFzwYbFrQRnFYBYpw7AzB2QyALEeP4NGQ,2026-05-26
+PSG,paris-saint-germain-fan-token,Base,LayerZero,5eyib4qghYGHNh7VvxSFGYLFJSanjq9hug9fR52kksnm,2026-05-26
+DEUS,xmaquina,Base,LayerZero,7JoGUTeaXkjcMGa6xJP2idYNYiLreto1WnsACHnpw3Gd,2026-05-27
+SV151,,Solana,,SV151D5pjygAKA8aJJcKzm4wFnRX5G92Fye94jQJk7g,2026-06-04
+SPCX,spacex-backpack-securities,Solana,,SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb,2026-06-12

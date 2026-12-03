@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_token_chain_addresses
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, network_id, token_address]
+    columns:
+      - name: network_id
+        tests: [not_null]
+
+  - name: int_universe
+    columns:
+      - name: coingecko_id
+        tests: [unique, not_null]
+
+  - name: int_tracked_pools
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, network_id, pool_address]

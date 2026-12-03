@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_coins__platforms
+    description: One row per coin and chain contract address.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, platform_id]
+    columns:
+      - name: coingecko_id
+        tests: [not_null]
+      - name: platform_id
+        tests: [not_null]
+      - name: token_address
+        tests: [not_null]
+
+  - name: stg_coins__markets
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, coingecko_id]
+    columns:
+      - name: coingecko_id
+        tests: [not_null]
+      - name: snapshot_date
+        tests: [not_null]
+
+  - name: stg_onchain__networks
+    columns:
+      - name: network_id
+        tests: [unique, not_null]
+
+  - name: stg_onchain__token_pools
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, network_id, token_address, pool_address]
+    columns:
+      - name: pool_address
+        tests: [not_null]
+      - name: network_id
+        tests: [not_null]
+      - name: reserve_usd
+        tests:
+          - non_negative
+
+  - name: stg_onchain__pool_ohlcv_day
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [network_id, pool_address, day]
+    columns:
+      - name: day
+        tests: [not_null]
+      - name: volume_usd
+        tests:
+          - non_negative
+
+  - name: stg_coins__market_chart
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, day]
+    columns:
+      - name: day
+        tests: [not_null]
+      - name: total_volume_usd
+        tests:
+          - non_negative
