@@ -1,0 +1,778 @@
+issuer,symbol,solana_address,on_coingecko,in_site,solana_dex_vol_24h_usd_if_missing
+Backpack Securities,ANT,ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe,False,True,55570651
+Backpack Securities,SPCX,,True,True,
+Backpack Securities,MU,,True,True,
+Backpack Securities,SNDK,,True,True,
+Backpack Securities,TTWO,,True,True,
+Backpack Securities,SKHY,,True,True,
+Backpack Securities,NVDA,,True,True,
+Backpack Securities,DJT,,True,True,
+Backpack Securities,MSTR,,True,True,
+Backpack Securities,COST,,True,True,
+Backpack Securities,QUBT,,True,True,
+Backpack Securities,BABA,,True,True,
+Backpack Securities,IBM,,True,True,
+Backpack Securities,CYPH,,True,True,
+Backpack Securities,META,,True,True,
+Backpack Securities,DKNG,,True,True,
+Backpack Securities,TSLA,,True,True,
+Backpack Securities,AMZN,,True,True,
+Backpack Securities,AMC,,True,True,
+Backpack Securities,BOT,,True,True,
+Backpack Securities,SQQQ,SQQQAa3gUxgnqcEsdjPA4RQNQBgB97TnG2hJhk2WaGE,False,True,282346
+Backpack Securities,HOOD,,True,True,
+Backpack Securities,SPY,,True,True,
+Backpack Securities,AMD,,True,True,
+Backpack Securities,BLK,BLKKYfF41c6xRPrtX1rdYbxLE1xxEdZUnxQsB5hcZ8Nf,False,True,200031
+Backpack Securities,DRAM,,True,True,
+Backpack Securities,INTC,,True,True,
+Backpack Securities,HIMS,,True,True,
+Backpack Securities,GOOGL,,True,True,
+Backpack Securities,QQQ,,True,True,
+Backpack Securities,RDDT,,True,True,
+Backpack Securities,MRVL,,True,True,
+Backpack Securities,NBIS,,True,True,
+Backpack Securities,LLY,,True,True,
+Backpack Securities,IONQ,NQ5hSuXQZrbnrwcDVk2qN73njjd3E3v3badYHnj5thF,False,True,87272
+Backpack Securities,PUSA,PUSAG1stksTcAoK9MjinEHUwAYRJsbovywYCk37m6hy,False,False,85160
+Backpack Securities,RBLX,,True,True,
+Backpack Securities,UPS,,True,True,
+Backpack Securities,NFLX,NFLX7qV57zuVxCoHy3s1jiGZyALraLNwttbxdvmYJLJ,False,True,53068
+Backpack Securities,MSFT,MSFThX899B1DddH5jkyMpdArWXzP85VXLYDrbGGcRJM,False,True,48945
+Backpack Securities,SHOP,,True,True,
+Backpack Securities,SNAP,,True,True,
+Backpack Securities,CBRS,CBRSFBbQPpp77NpMcwbTN6fhBHmZM94oFLJvruytw4Fi,False,True,40902
+Backpack Securities,OPNW,oPNWKYTYJyEs2RbpjUXfCTxrNtiTjTcz3ipvUvBBAH2,False,False,37185
+Backpack Securities,MRNA,,True,True,
+Backpack Securities,BE,BEBVfXZ8uCxRBuunEbW9wcq9r7W9ySNo14oJBJkDgpZx,False,True,32527
+Backpack Securities,AAPL,,True,True,
+Backpack Securities,RACE,RACEyWiM2ztEZcJx2AHXU2eWjhxU57x3vXn92b39dLD,False,True,28623
+Backpack Securities,CRWV,CRWVJeR2yEZuDUKYfGuKCHvLz8ywn4LGvovHfy5WiFmi,False,True,27515
+Backpack Securities,RIOT,RUKx7nBgm94pwRPbVm99xYVdcTDTUyGs8Cw3VSYQXHf,False,True,27756
+Backpack Securities,FWDI,,True,True,
+Backpack Securities,WEN,,True,True,
+Backpack Securities,UVXY,UVXY4ojmAMTaPwUmrRmcuxWHjMHCbz3BxX2RBMzjYKx,False,True,20576
+Backpack Securities,NKE,,True,True,
+Backpack Securities,WULF,,True,True,
+Backpack Securities,IREN,RENzhrJQgmAnfcLhU1U5XwAMc6TC15UA6jCbPBaasnj,False,True,19357
+Backpack Securities,AVGO,,True,True,
+Backpack Securities,GPRO,,True,True,
+Backpack Securities,URA,,True,True,
+Backpack Securities,DELL,,True,True,
+Backpack Securities,RUM,,True,True,
+Backpack Securities,MNST,MNSTy46haEN7sEaeXAWBXG6zHaRikCvqf3krAEDzxr2,False,True,12350
+Backpack Securities,RKLB,,True,True,
+Backpack Securities,MGM,,True,True,
+Backpack Securities,HTZ,,True,True,
+Backpack Securities,USO,,True,True,
+Backpack Securities,FLWS,,True,True,
+Backpack Securities,GRND,,True,True,
+Backpack Securities,RIVN,,True,True,
+Backpack Securities,BA,,True,True,
+Backpack Securities,EWY,EWY4owSJYMpwN33qGDu5gGxpkQkpMJu8ZUsQJaNZG5dv,False,True,7024
+Backpack Securities,ARM,ARMbSB1MBRQrY6PNMao1HdQ431VafC6JRJCsGZ2Yv3iJ,False,True,6821
+Backpack Securities,LULU,,True,True,
+Backpack Securities,COPX,,True,True,
+Backpack Securities,LMT,,True,True,
+Backpack Securities,PFE,,True,True,
+Backpack Securities,PTN,,True,True,
+Backpack Securities,ICE,CEQnejxG1FPzMS6UiLbcxNiMKrZM3x6GTZucpJoSeByy,False,True,4175
+Backpack Securities,BB,,True,True,
+Backpack Securities,SPHR,,True,True,
+Backpack Securities,TSM,TSM2Hiuf7Z9REcwZFQvsBEekBYCYziWBABfFnj6V6gQ,False,True,3527
+Backpack Securities,EWZ,EWZzCki1igp2y73UyUM4RCG4QUVMQAtnrQUVNaDHzDxJ,False,True,3164
+Backpack Securities,NOK,N7Q5fYX7YRnDQksfdBKnoUb3awm92n7QNAD35X3Rq1X,False,True,3074
+Backpack Securities,CMG,CMGi497VQA9RiHVWpQi5B847vN8RLaEwcMhB5kEUhkAQ,False,True,3066
+Backpack Securities,TKO,TKVC45Wshi9sjunhyTAyg7xHRVCSHoSe4AebGiFDkDC,False,True,2842
+Backpack Securities,BROS,BRVaZKg6J9iF2BEsdpsxJ9NyvN9PPxPZuoQUX2v8qqkk,False,True,1994
+Backpack Securities,ABNB,ABNB56TteaTZG1S3DY2W8VMncQmHMvNCGaZgAba49CLP,False,True,1739
+Backpack Securities,BULL,,True,True,
+Backpack Securities,DNUT,,True,True,
+Backpack Securities,SCHH,,True,True,
+Backpack Securities,LUV,,True,True,
+Backpack Securities,JNJ,,True,True,
+Backpack Securities,CHWY,CHWYHz2zfKajomqPV9it26n7vu7AgZZfqGHXCWtGWuJg,False,True,475
+Backpack Securities,FLY,,True,True,
+xStocks,FLWSx,XsAss8V7MYP9Y36ELHHjHMKcxZBDcGwRaFb4X6VhBCb,False,False,0
+xStocks,AOSx,XscjvXEYWWaC82tYyJBuC7n6V1smXM783KgkocujVeG,False,False,0
+xStocks,AAONx,XsvFzSYaLgkoB2iHQiSMhf6e5bVcRThJZvRPiySbhjq,False,False,0
+xStocks,ABDNx,XsubSc7YfpRsK6PbLVnK3XCZRJkQEkkiRhvG9f2JQan,False,False,0
+xStocks,ABNx,XsnSHjstf65gXzCjiGWaURcphNkxApTSBjsVvfxb2aj,False,False,0
+xStocks,ACS.ESx,Xs7R3jaM82u5LX176h2HpW1UpFay5TmktZLkghi7LvW,False,False,0
+xStocks,AYIx,Xs9QXjNBvN1fahbG5yF2WAFTk56cfpijbG4i5CZTtHX,False,False,0
+xStocks,ADSx,XsbDDj6DhcEGQNT8gVbMcXRJ6NiHUrNjpuzMMt67GbF,False,False,0
+xStocks,ADM.GBx,Xssa8PW8vfp3DbCEBY1LbV6sXpFd1foqBdfk5VPLNgV,False,False,0
+xStocks,ADTx,XsS5AVn1okkChsV6por4o4bNck5zVfdn3Gt2E4DXdAF,False,False,0
+xStocks,ADYENx,XsBL4Qn9rWswvZ13k6Zt7rSKoQXfqfQ6iXX1VKEwdBm,False,False,0
+xStocks,ACMx,XssarKB8ahSVAexNm3dNnyY6NuJvEwTvajSiwuuGvXJ,False,False,0
+xStocks,AEHRx,Xs8kHDEs5w8ERuTmefBXsJy66G5mh836VgDFfgpuRej,False,False,0
+xStocks,AENAx,XsaEVkK2dKSBmJKee4uWkwqviTxng7cp76LHFbLF3u1,False,False,0
+xStocks,AVAVx,XsBBTUAnNsSfXLAF9bte8S3947fyf4z5SFBqBGHxR5K,False,False,0
+xStocks,AMGx,Xsr15NngsustwnX5HQM328UAJkJbyBgEzT497Dh1tjz,False,False,0
+xStocks,AGCOx,Xsm1hzi4P7XehWBnG9CLKG7eWC1ssJjobd3hnYXuREK,False,False,0
+xStocks,ADCx,XsBhE7XXLouCZ4FPESGHjZnJ2wsZEQY1tAf4iFTncUm,False,False,0
+xStocks,A5Gx,XsszLiKRejZjtQmo2rMp3by4obgGvSVWGgFxYqU7dVu,False,False,0
+xStocks,AI.FRx,XsYmcuPsjC55LFnDGmD8S72VvZEc21UiLNUWR7uKdnR,False,False,0
+xStocks,AIR.FRx,XsH7p2FDK2cF5AWZ6Mp9y6kbaNTQHvSYS49C22fDZpG,False,False,0
+xStocks,AAFx,XskX5tputmVo1uUb7uSg27iuEpyQ1SFn53y9YR3Y6WX,False,False,0
+xStocks,AJBx,XsKU1nPbnBTpVegUrMaapscL7thNmQTq365eLYidPZa,False,False,0
+xStocks,ALKx,XsJ8inhc3J9kSWv436iEpfjiXUqULAP4oLMHzitGaz9,False,False,0
+xStocks,ACIx,XskLGW9tMrGCeubcptv4iSP7dQRqS7VHPiW6TWhdeBk,False,False,0
+xStocks,AREx,XsZiynuHS7pnCUYa2SfixhkML8KFanh2PYAT25arr7W,False,False,0
+xStocks,BABAx,XsJBX1kSf58ymLVKFSm2MkbLtsPiVRMWTvkvF7TSiVT,False,False,0
+xStocks,ALLEx,Xs8oye9cvsGBCLRdGsKXK4RhaPT6oAqrsUqvBiGw2rG,False,False,0
+xStocks,ALGMx,XsMsmWgZ5TXmLDRyEg4y5ozYoDPSM6HNHD8H4HPbXFL,False,False,0
+xStocks,ALV.DEx,XsXsieF8EQQj5jNR4MjocLv49DYE8QbRmdjE2DKvR6W,False,False,0
+xStocks,ALMx,Xs84nJtD9xbChybJEVrwvFu8wYEPvexXKpDNjmutq3g,False,False,0
+xStocks,AMS.ESx,Xswno7eKuDGK8Gc71BMequFBSzuafBqce5bU7gw3fqW,False,False,0
+xStocks,AMBAx,XsP9JkJPYsrMKazFJVhYfYUx3hUdfSeh9qHKLXq6bbU,False,False,0
+xStocks,AMCx,XsEkwEYVKnvqVF3sxsimXVEEB17jdT9pVA6SP3NBEYe,False,False,0
+xStocks,AMCRx,XsuDF3uVgT3SMSvX6kssq9FmChHZRBaK7TFdEapnxk5,False,False,0
+xStocks,DOXx,XsxP9VhqwwMviT9AR4csPnXqhXnuw6TpkRA11pt4PFx,False,False,0
+xStocks,AMTMx,XsnvWraWAJXEDF7cMAjsQfSb5QJ5RovnCPHx9p3P5Pc,False,False,0
+xStocks,ASx,XsoxUeZzk47VGpqwE9wLi3DM9xuHSSmnsfXmvZH2bxw,False,False,0
+xStocks,AALx,XsrisVGB3qU1p3KGR7fg4JuxHkeCpdPtByJpYLB4pbH,False,False,0
+xStocks,AEOx,XsnNNkJDJz4T9t6KtFUXCwhD7ST39Yeizi3vncwLqih,False,False,0
+xStocks,COLDx,XsVgQcixJQLJcS9aXmiFh14NfXEgVYnsMR3epVkBzwu,False,False,0
+xStocks,AUx,Xs61MkDiQRGDTskN6farB7Ehnj3KayM3PnuRjaWFHWi,False,False,0
+xStocks,ABI.BEx,XsmwWanrBkCk1HB9QCBWbjDnanvmW5v8JuzEGKAU67X,False,False,0
+xStocks,ANTOx,Xs1HiAY2BitDiQVebt2EJ6TFueRLia5ujSGqnh3vp3w,False,False,0
+xStocks,AONx,XsLd6TthuyfbYSP89Ze7DJRw1ZJmPSfFwaSZ1bP9Ejb,False,False,0
+xStocks,APPFx,XsjK8kemu9BnVjdG2VPZohznVA7e28AgFpXccnTBskb,False,False,0
+xStocks,ATRx,XsM9Fx4hgF9u1o8xJMPB1trBJBEikGAv5TUzicGxtFk,False,False,0
+xStocks,APTVx,XsiKaTXpReUM51cT42hZFo8HQLjaN4vPxxGbUcdTRfe,False,False,0
+xStocks,MTx,XsGqdhKkM7DNppdwtDsrjodypzPvGbchyfE3NiuW5vv,False,False,0
+xStocks,ACGLx,Xs7Dude9fBWENN3Vi25cwQmAF5BXR2zXrFMgPjKWmSS,False,False,0
+xStocks,ARKFx,XsrtCHwWrGxm9F9jx5AXbTnUR6YonBL3Tff8XgG1Za4,False,False,0
+xStocks,AWIx,XsQH2fpYKipspmDukBtjbgP5yTvc9SYrv6JSVdpAEcA,False,False,0
+xStocks,ARQQx,Xsq3YJ62Kyyqj92w8jwoQLiUzPwFGBfibffe12dJ3Vg,False,False,0
+xStocks,SPRYx,XsH46vXkMK1Ds8WuHDNduY55FjYgz9vk5uxBuxya64v,False,False,0
+xStocks,ASNDx,XsDL8hahSL6GyK2rKREXXt5USsZKqqriuPDL5co4MUi,False,False,0
+xStocks,ASM.NLx,XsAta4RNGomBAoo5k68MkQNXiwa6azEQJFQ5e7hwhs5,False,False,0
+xStocks,ABFx,XsWsRPQPNCtZj5G5k8bWRdAfd1x55Ct7qkHUiSzXZNH,False,False,0
+xStocks,AGOx,XspEw6meTqAfD3N44f4Z9A43XVTDpjrtn6A4qtH3fXw,False,False,0
+xStocks,AUGOx,XsH3seQgiPtDejogLVe85Uzy5FbztLyj21CURASU3Hu,False,False,0
+xStocks,AUTO.GBx,Xsuq2i3pPWHHM8o8i2jgvD9uAU6Kkzosi335iKRa1my,False,False,0
+xStocks,ANx,XsUMEvLD9Bo7iwYdsVqkxcAmXpYFVnjGgZjPKnYMv4y,False,False,0
+xStocks,AVTRx,Xs5DtgsS6w7Ya6ESzKBoSC6EW9fEvtuensctD2w795p,False,False,0
+xStocks,CARx,Xs1KurTeKA8Y6iYwqiEkc9uKLWyAUYMZWsE7wFJ6z4p,False,False,0
+xStocks,AV.GBx,XsRUVKNpti3iMz5pU7nUTrfGHLVuLUKuh3qxXSsE9wZ,False,False,0
+xStocks,AVTx,XsYoafiHJnG7Rmj6fmW5R2XXF7axj7YxUtTN7cQiJaD,False,False,0
+xStocks,CSx,XsPsxxEWjRBX2tbdBNdPt9qxBBvHJvnahzeYPjNeBXL,False,False,0
+xStocks,AXTAx,XsnfK89SvEgTym2JGHYW52Ex4Pr4WDX48vFDG1g2vco,False,False,0
+xStocks,AXSx,XsjLUCBxgCJkX1Bg1YX95oBAWqAh3ARAecGBQeQhH2m,False,False,0
+xStocks,BAB.GBx,XsPJ7qgHgLGn78JVNuoMGsCXQsThJQmxcp3yGK86X5X,False,False,0
+xStocks,BA.GBx,XsnpBvWb5ZUcVb9MhDUt8Jir8RyaFADjVujpF3REcME,False,False,0
+xStocks,BIDUx,XsnStpqwfPD5mC1KRVrJ3w6kxEYVkUQivDHBSEr4uxf,False,False,0
+xStocks,BBY.GBx,Xs6aBbsUaqRPpA1dCW5VTr3nytceSMFqf126ZixvFPk,False,False,0
+xStocks,BBVAx,XsP7v4TvM1BUpufG8deESLCQxsVNTpptc6u7VKoQ6Lw,False,False,0
+xStocks,BAMIx,XsvrdpTRckZCkSVzFji1KYzZvVMbgnC7ceAQQWJf5sz,False,False,0
+xStocks,SAN.ESx,XsqjAGRW7CfWhG8gRh5z7qmHLfnjbxwZsEC821q2Bqh,False,False,0
+xStocks,OZKx,Xs23jx3Sk1zRcoaEk2iDiVXhWPGDx9rbr8DCGnx1Sez,False,False,0
+xStocks,BAOSx,XsTfCgVbjc2w7gKaUHL2oedbXruf3JVqmfZn4nipoua,False,False,0
+xStocks,BARCx,Xsj83vfdGZqBQ6pTHJ7PRqWQBnm9UgUzWqT2fUztwme,False,False,0
+xStocks,BTRWx,Xs7Lv15gA3Rjf5W7jVjcLAnjce7LKHSknMRHBVAyNzT,False,False,0
+xStocks,BASx,Xs3cFpw3ZtrhCzjuoNKM72EC2Bb4P3nGc8ECK4VMS6t,False,False,0
+xStocks,BBWIx,XsVQMv19bMSJTtVSdR8kN2RqDxdSw1RDWmEdwiijh4w,False,False,0
+xStocks,BAYNx,XsrC2CvvnrZa2A3F8coDpviJymiDmTjYiUWtaKE6G1u,False,False,0
+xStocks,BMWx,Xss3w6AXstRPA696R5CsefzHPMvmTY1ZTbEG4m8eccx,False,False,0
+xStocks,BEZ.GBx,Xs4gTbX4XBcHxQq5qFSn56zhuoe6NKwsSqKk3LoX226,False,False,0
+xStocks,BEIx,XsfhCNp1soH7UaKwWCTiBiAa51n73XGY1pNLJDVrFNc,False,False,0
+xStocks,BWYx,Xs8NtGgTwwHAjdDvdhjcDBDYbEoF39ggi5QKKAwWu97,False,False,0
+xStocks,BKG.GBx,XseXMu35TstUhDHfyQZJjt8Gk3k1Ki7sNgJ7zyr5CNA,False,False,0
+xStocks,BILIx,Xsgu2ZZPVjVdjf2HN9F2weJNSyyireZBfu8MYJBBH1S,False,False,0
+xStocks,BILLx,XsA3FU5yrgyoFiGhMVtApk71s4dQHpkSeC3n7iPhNhs,False,False,0
+xStocks,BIOx,Xs9u6B8BVbLs4fEs5NWw5cAiGSTyUtxKgBf93hG5FZz,False,False,0
+xStocks,TECHx,XsSpodaDttBxkeGEwTv49GEvD5BVJtbKUTYDxxbfgaY,False,False,0
+xStocks,BIRKx,XsXAQ3fSoEJyEGRUUXypYor5bYW4hDYPJb3zSuShi93,False,False,0
+xStocks,BTDRx,XsqgvqTs3e14JWGKCbLae3gvjxrVqnz5WmeVD9dodkx,False,False,0
+xStocks,BBx,XsBPCyiRanUFCw5zd3m9EUGWMZZRhtpavZ5SWPdTWM6,False,False,0
+xStocks,BNPx,XsofkoeXZcCrkaoLfv8Ew26rCxiR2csFf13BWJxm7C3,False,False,0
+xStocks,BOKFx,Xs5vVE5Btppjq4SxzivSiywf4EjBoL6aRJMAarjaJ2N,False,False,0
+xStocks,BAHx,XstjwNncMAuuXPK839aSHajhf86mvoivQ7Gq6k49ZWu,False,False,0
+xStocks,ENx,XsJeQnnpJMhVYy1jYdpWHiypozekUWxcJBPo7dpNhWS,False,False,0
+xStocks,BXBLx,XsYKw8tSMPRNNJZyWV68MCEFbVkYRqhtbgqLFtUyRgq,False,False,0
+xStocks,BYDx,XsiAD92p2UdtNxmZi5piyhsLarB8exRdKtCtWxv5XQd,False,False,0
+xStocks,BPx,Xsdj6kUSZo4jUq1bpJ5bh9z4deR1fVY6Fn8e2ySvrkJ,False,False,0
+xStocks,BPEx,XsBN1ma4t5qXn5Pwkv36ySQsZ8DnhA9HiU9NXRXffBK,False,False,0
+xStocks,BWETx,XsRwmoXhovBAdH98UJUhzDtymh5HLA4sQj3SeEVuSch,False,False,0
+xStocks,BNR.DEx,XsWbP9zRLF5i3N7oMvh9unjTGJ2BHkFAvef1ZbPca23,False,False,0
+xStocks,BFAMx,XsevdMC3CeFkPNGCpTLXhoKKRkWYSzmUxS6bB9XDK1z,False,False,0
+xStocks,BHFx,XsogfUyM4TYHP3RrwMeHqDDpjYo8EqPowYhsfDEPgA5,False,False,0
+xStocks,BATSx,XsnHFPDQiWVbmZobbRvneRpvY5BL7AGKcJ9kMJGvUgk,False,False,0
+xStocks,BRXx,XsUHRLCeyjXj1hxD24opbhvNaPkCjCzTktTodU61bnL,False,False,0
+xStocks,BEPCx,XsAgT37m4kpTnh73GfssVeceqAR667oCe5Sr5yGgwZt,False,False,0
+xStocks,BF.Bx,XsMvpMjFAeVu18NwWd6y1gjqAdzdGyUQRqFF77sUibr,False,False,0
+xStocks,BRKRx,XsUn9LE75xoGx3TzJpuhDMnAUpEFDyxXSwCyQdXK6uq,False,False,0
+xStocks,BCx,Xsdgad56V6hBBgvwUhcw9wi67bfTozYqhkoPnWQGm25,False,False,0
+xStocks,BT.Ax,XskY8Q5ZHvhVJuBBor4iVjCbztSfBV4hsmEtoa9vPnT,False,False,0
+xStocks,BLDRx,Xs15osmjEQrq49CkPigXhrRQ6kHkX2cjAPGvpkQFyY8,False,False,0
+xStocks,BGx,XsTk9BmLSTUVGWA8snhsKvfAiJTZwqv4HjLwg5XosTg,False,False,0
+xStocks,BNZLx,XsV7rBpwfAQVkKK1NmNTCMzJQvsVwXYxFciVYXeA9nV,False,False,0
+xStocks,BRBYx,XsijAxbQkBewsynCHDdEgHWavY3pwuRkJfGi8jNdAnL,False,False,0
+xStocks,CZRx,XsH2Wp6y922aQqAjvM8FFLSzvLqVDHry6dqgvCSFM29,False,False,0
+xStocks,CABKx,XsW6ZU3ZmzHTQbnh9DPQYNP63TvyynftkxNeaaqPpFt,False,False,0
+xStocks,CSIQx,XsvzDrJM62B8yPx8HWuXm6HBxa5XJNKYLb4AHK6sh7Z,False,False,0
+xStocks,CAPRx,XsypxSHtYDVoj6NygnrFpeXwH3JbMNcjyfTx9Zyn4mw,False,False,0
+xStocks,CAIx,Xs6bQ33TshWbmqGNp1BUei6SqzZrNWmPwLh4jbfXLm4,False,False,0
+xStocks,KMXx,XsJYYovKpBRE59f75VroGQRbqywMv58A9qaxg5Bi8q6,False,False,0
+xStocks,CCLx,XsDPeNLGkVzqoCwWD6cPyAtdBu2yZa8j1u9JYS7oNri,False,False,0
+xStocks,CAVAx,XsPMh6LbBkmy9i8cCDDpHAku6XkeNdDTWF1Pnair5VK,False,False,0
+xStocks,CCCx,Xs5x4S6ANPtwkZnxKKxXKcL3sZaFrqi7raA2E6Ywhqx,False,False,0
+xStocks,CEx,XstdymLmDXbrTetmLTb5Vp3CVFqskVa5mRnZdpPnVTA,False,False,0
+xStocks,CELHx,Xs6jmX6ggZVqEjdPy2eEi6pE27qrtrBMSni91KiXyk3,False,False,0
+xStocks,CBCx,XsYbuxKx6mnmqLvdhytF7C1jGCAsoxuJ44d2d1jWc6o,False,False,0
+xStocks,CNA.GBx,XsNZhxqPhitSup6kZr8NUZZnhGzZy4JiYsPwJUCwuCu,False,False,0
+xStocks,CRLx,XsyKMtfhAFsSEj67TJpcs2qFp6v9UEhM78bWWhHeXxB,False,False,0
+xStocks,CHEx,Xso4JpBFSzQe6cpGR4yCqgi9x1dkC8BNyJ2gyMe2B5C,False,False,0
+xStocks,CHWYx,XsQPrqFMbPDp3fa36oU9PT61DiQPJaGwEmox3CsXTqB,False,False,0
+xStocks,PLCEx,Xsfns5JK4u7mXjqPfRW8EjXhRLvbCJseXYNVBj7h71g,False,False,0
+xStocks,CHYMx,Xsim8883PnGBHyFMFYPqQQ1c9YxoRkiRrdEpe5HR1ND,False,False,0
+xStocks,CHHx,XsS5VmutsZcSSZzq5G38oABNt1qUJgsZdrEpgLaQ7MS,False,False,0
+xStocks,CHRDx,XsPMAKTg3shFYc1svXasdkmCJJdobvegcZgA9yKrtWN,False,False,0
+xStocks,CBx,XsyXzuvyKkuWWJvm9ciFAzScF7e3sAHPgpT3CEbrAb4,False,False,0
+xStocks,CHDNx,XsaSdNN42h4zVSuhYiWzYDFWfHHQhFcymAZRxjPXZqh,False,False,0
+xStocks,CRUSx,Xs3ZWbe6L4nUo39psVrSaaDBqq9sZF1EgdzWswyEqka,False,False,0
+xStocks,CWENx,XsrghaUHRttcx5gCB3amjyd4K1HJgYR9mE4VXskeB3n,False,False,0
+xStocks,CLFx,XsXzwQgoZ1iyfyTh8ZhHGbrdSLsCkFNKQ6e8DWPWtyh,False,False,0
+xStocks,CNHx,XszuEWDcqPz5xvXGJ1sGZd86GX8BrUrfKtt6eFEKB5U,False,False,0
+xStocks,COKEx,XsjFmYJCZnfMEVYwPt13fjZNmtFXqSKNd3PXz3pEBeK,False,False,0
+xStocks,CGNXx,Xsf68mBJ5DKypfp2eBy2R2PTusXrQR9b5vfa2SRn896,False,False,0
+xStocks,COLBx,XsQXTfrY4PZxcSZmX4ESvJr7JDK615K1cvJZdYCQGdv,False,False,0
+xStocks,COLMx,XsETNn8Yy2C7mUtSuDaqB76c6x5wdGpA6uQ7LaRAhne,False,False,0
+xStocks,CBSHx,XsR9hVB5M5oF5L5sMH5HvpLKyatAhKAkz5yqmf1qcdE,False,False,0
+xStocks,CBK.DEx,XsVB6LVx2CNYn45pGLz1QFmGtp57QmkNGUrRCzK2MMV,False,False,0
+xStocks,SGOx,XswnXbpoUmw671Qwf5H2231rHdJXBQEz5GrQqVsPzVS,False,False,0
+xStocks,CCC.GBx,Xsox8WPr1nuUYChxKKzXbwAdAUdtD3B62RBQHrwB2ws,False,False,0
+xStocks,CAGx,XspahpqdDTxoL1XKPysDSyeMKVaKerguZQeBPqtmFjM,False,False,0
+xStocks,CON.DEx,XsHLQwsoerK6E5QHXgbpbCBtEXKhe9sYkY4FEnxYPgd,False,False,0
+xStocks,CTEC.GBx,Xsftt2xCow4ZccztK3ai3tV8qjfNvMbiUMYmQUknLNV,False,False,0
+xStocks,CNMx,XsKtGMgrVNWVRTRGP2kVGKFTippX6cWVknDv588Emf8,False,False,0
+xStocks,CORZx,XsBGEXxbBcuu8Nrokj14G8v4ezT3JYWWLneTzXK8t6Z,False,False,0
+xStocks,CUZx,XsswWwztT1v1EJX7Dyh5GuY1ZLNWf9agv8d4RSMKQxZ,False,False,0
+xStocks,CWK.GBx,XsESJA8L13skRorjkG6pMxKk2cPLthCeXoDsThiLhzc,False,False,0
+xStocks,CACCx,XsyJm49SDdnZnFvnduxo7kAx3CGxqdfryYqPqDGcYm2,False,False,0
+xStocks,ACA.FRx,XsLnfjBZ8Sfu3bXRgimm6au1cWJhJYK9piFaQXgxXSS,False,False,0
+xStocks,CRDOx,XsPZqWN9qCGwwasxuo3zSEnM6vQbBJ9imktKjUeBMyF,False,False,0
+xStocks,CRHx,XsSFnM7Nt2A6cBHWL4wvLDqQKECuodcBjRarpcicGLj,False,False,0
+xStocks,CRMLx,XscX2qU1DJKPBpQsQ62tHPzgJ3ktogCnFoW1eXPtyKM,False,False,0
+xStocks,CROXx,XswuznKVzdZLDHqsPHx9LdgHqjDQa4d1Eb1LRaFTMyf,False,False,0
+xStocks,CRDAx,XshoX6qy11Q4HHcaJKU6h7JVmVqXiAXPLACiGLqLTxZ,False,False,0
+xStocks,CUBEx,XsdRFrSZWbS5bsUrcgDpHCfj5qVx5SbRXTx2iwB1b3h,False,False,0
+xStocks,CFRx,XshqzpQNhZoRBqp9Tj4EDLasQYouHyo5RdgDTC4Cbaj,False,False,0
+xStocks,CURRx,XspmHq9PDp2vBYfPqWCWXy8ZAwbYTjSBXgBNStyXpyS,False,False,0
+xStocks,CURYx,XsmG4XcqGRyjuk6j6mAwT7QeVPom76GbXipBZ5TkirK,False,False,0
+xStocks,CYPHx,XsiiNuNGVxvdpGqsSRLQYNdLkARwLBBRFLDLqCFck8y,False,False,0
+xStocks,DTG.DEx,XsGkGQJY428VKyC3keq8uScFhpNfGAuqf4nhnUSweaz,False,False,0
+xStocks,BN.FRx,XsWKvozUT6KwSS3n8jFPb9gHi8WfScwo9bKcTwy1VGT,False,False,0
+xStocks,DARx,XsFDH7DAPJ9q2KrU8itMbb4bWWSH5zm3Yu1aoWgjDH5,False,False,0
+xStocks,DSY.FRx,XsZcamAGFscRJ7K3R4DVm3gZ3u2HwTJCiqWuCPJ7i43,False,False,0
+xStocks,DDCx,XsKyt2VSppe3PVYAweR32kczY2UuWBzReX593grHYMC,False,False,0
+xStocks,CHADx,Xsg8azkTEAmBz4Qbs8iYYhgRkLKSqNo85vcJL68aLMH,False,False,4231
+xStocks,DBKx,XsJtYDk8eG2qf3ATqYypkA1PM58KR9m4bXfZSx7eyAm,False,False,0
+xStocks,DB1x,XswCrDp1WgEuNg6RmNsv3U3anukLKnbXxgiWn5pPAwz,False,False,0
+xStocks,DHLx,XsxaG2ebJjFE9iJgZX6oLUnk6pbVs1fbDgKbDmunVE4,False,False,0
+xStocks,DTE.DEx,Xs1tsA9oB9dMu1H2qXcL21ejvRQ7r2rCe1a4NdMY4SH,False,False,0
+xStocks,DGEx,Xskk9MXXX59dgwbj8hSZZUCc6RCyVVE2jLk7AsAQhyw,False,False,0
+xStocks,DDSx,XsUqoLRQuF1kmMpXbyWmTqC5jQ8uuQLoqLCzw3qUSxr,False,False,0
+xStocks,DPLMx,XsF4YQ8jUR5rRPoGdwSCEmJ9xrfJ2vorWoMxyzFCJp2,False,False,0
+xStocks,TMFx,XsNZ125wJDfhqhdSuGMeVCWgP26pYsY5ZRtiAfKtU2d,False,False,0
+xStocks,TSLLx,XsWfu1svxj6DPqQZFAinCvtDa1EvgAZGx5qocUkrrA6,False,False,0
+xStocks,DLBx,XsxCjnJxHdpDYZVQBz9GtgbkMrLFA8S2Pn1eR3hMxxj,False,False,0
+xStocks,DOCSx,Xs1h3Cyg8R4UvRuSG8XueWJ12J4JDSNLbtWL7oK3SPH,False,False,0
+xStocks,DRXx,XsTf4WyqGhigiQC8mg3RHresyrwT5M9hmWKnvrnZ7wm,False,False,0
+xStocks,DBXx,XsvL76J7hHiDTihktuhLNdLXNVhZkba7VvRNfCUMfT7,False,False,0
+xStocks,DTMx,XsQASnxBwD5bETPvfQ1GXqNUDCct4RLoHQUovVe8psK,False,False,0
+xStocks,BROSx,XsBugUzyEvG9tNCV82U3nA6R13LbfV9LzEsXe7ckhCz,False,False,0
+xStocks,ELFx,XsJcqhpVRGtL7EbFdLKv8q6AgYRqutoHwK126Dk9psS,False,False,0
+xStocks,EOANx,Xst5eEMX3MBuph8Sn5y7YhDiU6LxHmp5hE2E7rf3azn,False,False,0
+xStocks,EXPx,XsGUXmg1urKUGms6jy5eNWQ6ffzx4ipWBd63fDPHBj9,False,False,0
+xStocks,EMNx,XsZv8AqbYCeK1Di8aetMUjhZgNUu4JxSRqeqn3M3UMQ,False,False,0
+xStocks,ETNx,Xs8S5L4HkJpeBWF1J4oyUX6rVwGHmG7GZ7PiChPt7nY,False,False,0
+xStocks,ECHOx,XspHFLpsP4d85zJP4nkQ157Tz7TcQkmx2zLyLubrkqh,False,False,0
+xStocks,EDPx,XsixUHqqDoX4mrfFTt7rB96xmbfC9T28WfpnJDkwEK5,False,False,0
+xStocks,ESTCx,XsM7wvqnJ8BDG6UWDoWnTWiwUoTwg1EgaHfr17aD7oK,False,False,0
+xStocks,ESIx,XsC1G5XmzrxsAPwY1ScoJfggRmVJL6buaCsJtCHijDK,False,False,0
+xStocks,EDV.GBx,Xs3qTSWcLp9WP4BH8ihLcFsRLzv8CRw2tWHymhEfyTx,False,False,0
+xStocks,ELE.ESx,Xs9a4pqLkmAw8yw1qJ6Pti61v7vnZbJ7wH14FYAvNrU,False,False,0
+xStocks,ENELx,Xs9JAHryA5XqRdFun661HpisAte6o2pLD9NHGXrCzbP,False,False,0
+xStocks,ENGIx,XsAoaKGj4moP8NEy5TLaAx6xGkDeotR88NKs2MJhEhj,False,False,0
+xStocks,ENIx,XsfLFzBuLUxzfFVZ3p5XAnfskhZSj1V8rVqfguotJ8w,False,False,0
+xStocks,ENPHx,XsfkWgfFJJmVZQr1GzRUXtaCvfEcP7PhPeLFrhJFpuS,False,False,0
+xStocks,ENSGx,Xsw6qFK7h7pQVrw7jEpGms675Kc5iAhJnfP719iKora,False,False,0
+xStocks,ENTx,XsSZgwA3SCj5n6TEtkpfUweKXUuZWFgAJtn7SmkBBMV,False,False,0
+xStocks,NVSTx,XsMDoecDLb3nNwX54HdXX1bSZ4KEctq6vJiaupEfJVB,False,False,0
+xStocks,EPAMx,Xs4q7KSys674dRgCRCX1ttBKEGTobCKRSiFq95KuxS4,False,False,0
+xStocks,EPRx,XsmpyiwfQej6VmbdqtSEYyH1ouB5pE8LDahJqJEozjM,False,False,0
+xStocks,EBS.ATx,XsqDAfKb9ayWsqgLXL7jJWq9ghWmD58JjJARQZ5ujgr,False,False,0
+xStocks,ESABx,Xsh21qkz1PH1hiJxyLUgEqxMJfQ9uw6SmQSnGzgFwsb,False,False,0
+xStocks,EL.FRx,Xsx8oMRhZrWSjPYLfwzYD7Y2JGZSNZkYnQdD7hqW3cr,False,False,0
+xStocks,ETSYx,XsXarMSoXHF1zMcWM6e37h1S1JezEHizbn7XwNcM7Zh,False,False,0
+xStocks,EEFTx,Xshg7pLZnNDPZgLSa5J5khqSxEVsAgeJdYCfwQNWuDR,False,False,0
+xStocks,ECGx,XskTVxSdQAqbLssgRfnpueuqW7kUwjZKeZiBkm55xoy,False,False,0
+xStocks,EXLSx,XsdLo91ag9cwQQSmqjXhx6dyRvNsdum5wVpDq7jNm2L,False,False,0
+xStocks,EXPNx,XscBXwj1Xq7g5ayDwJCFUGF3UDxxsVVCnZuwpxMxSQ6,False,False,0
+xStocks,FNBx,XsdEDb1wYXVvMMVLWNmZZbKkW7GNBHWJW4mTE26C6Gv,False,False,0
+xStocks,FRTx,XsC9pEmm4AiJgrtMKpvc7WGbaeEgXnSiC2csF8zWuYh,False,False,0
+xStocks,FRMIx,Xs4KECvTSDsSoW181UGpUN1yC5aZCASEQaHzXj5DiwP,False,False,0
+xStocks,RACEx,XsefS5bmqC24xdsZMhuHVQKPExckM3kpwJWy4pJQitA,False,False,0
+xStocks,FIGRx,XsvVsjMoBRwH3AaRaZu6YMuEdSWSbCdpxPFCrfMXQfk,False,False,0
+xStocks,FLYx,XsA5xNUbsqxyz22XSFnNeALLv5XsmBgq3SCaK6xFR5R,False,False,0
+xStocks,FAFx,XsB3S1PMhuhucSmzQgovuaUapTLF4Jo2L9tfqaNv5dM,False,False,0
+xStocks,FHBx,XsQajMANxqebWutXYNgLCV7hcRfvKNUoSkH3FFXwyo7,False,False,0
+xStocks,FRx,XsFBTajwjnbUML9uZYCkWZtzyRnWJRqud2N5pv2HrKX,False,False,0
+xStocks,FLEXx,XsFYbD5dUBjCYxwF9oP2QTeJbPBt1mJybme62LGSyyF,False,False,0
+xStocks,FNDx,Xsjp2ZcEBoo6fGyTrt8BB95d4nhBybNzb7vK9Ha7StA,False,False,0
+xStocks,FLSx,Xs9L3oiA7VxA6STG9RNhRFtDo6G1aubRHJNsDR8PBf7,False,False,0
+xStocks,FLUTx,XsfVkV6AtVAeR2hcpg5Bwwekq2LG3Thcds3oh4woMit,False,False,0
+xStocks,FPSx,XsvH4G2oumrBsL73QvVvc3pAw8KYWQJaACWsLtWrR9G,False,False,0
+xStocks,FORMx,XsweEBLf9yJz58So3Z1WsJAzYFsbTQSdE4FeW7nQBH2,False,False,0
+xStocks,FBINx,XsVDgWoDPQEsE4VzyVbwy23CxNykkaQcYTdot7MMSeC,False,False,0
+xStocks,FWDIx,XsQTDfyyWUBRbLnikwDoSqrcn3YKLG2EDRLHCoQ9e3a,False,False,0
+xStocks,FOXAx,Xs1fK3nQZurNve1sivRHEBPFTrrZiUn5R2XxYcWBEZa,False,False,0
+xStocks,FMEx,XsesxTsqWLzkSW4vPsRwyQQnKjB7Y1ZCP1F2KS5FbPL,False,False,0
+xStocks,FRE.DEx,XsNSTSEzdqCoBvKgNT2EMt73owjLRygThZmWp9K5dTF,False,False,0
+xStocks,FRPTx,XsvsCiR7mKWKuQjxRwPPL2sEG1dkohuuG4tyWCVmFWd,False,False,0
+xStocks,FRESx,XsLQMGy9R2u9nHvh3G7qbtRyREEXvXpUfjjmdLaxGcd,False,False,0
+xStocks,FCNx,XssEWd8L5iNGgiBFaMnUZaas3QW4xajcwEL4VCa9bgw,False,False,0
+xStocks,GAWx,XsmZTCZ66HMRvK87zwbicJ9sthjqvu5GVbRV57mgTpc,False,False,0
+xStocks,GAPx,XsTqdbD9ghH3oAqqGQEkRXhNt2F9CGbnWE1ohiQf79Q,False,False,0
+xStocks,GRMNx,XsWa1TvdA54zbHmNiiCrxJimWhuTXQLjCM64Nc6T68A,False,False,0
+xStocks,GTESx,XsuwPNMDGHqeHwu4Hv9YXC8MsfSQCmt8Dy7GdkyXfac,False,False,0
+xStocks,G1Ax,XsVujV4pTUpKppz44vC9GCafMxDManKz43E7bsXHmQB,False,False,0
+xStocks,WGSx,XsmPveq9vFqqCBfhBfDyfACu1W7bLVABkqaL3u8uFyy,False,False,0
+xStocks,G.ITx,XsR8kfp3Lcb1Aqr2FqhXh2ZwjxuV6BDVJGiGvF8tmhd,False,False,0
+xStocks,Gx,XsMuVrYrQsLvbvrSHPAc9xHFYdFbHpt9jDgQDsSxEgY,False,False,0
+xStocks,GNTXx,XspHCVeWJncDMBJRTLEWiSiTfVDoZdPREH7DajaL8Jv,False,False,0
+xStocks,GNS.GBx,XsXXe4iwbJv1PkEgKzGL1oSrVtWT6QDD1qtuahFTfs7,False,False,0
+xStocks,GTLBx,XsCkPFPzDHLXF7Mxksy1eDcVdYyMVPmwWNR7V7TE4Z6,False,False,0
+xStocks,GLENx,Xsz31C1hLJRXCxcaw84pMhkUHdF54B5MSFdTWYLZ4Rh,False,False,0
+xStocks,SHLDx,XsAzGv2quxQWSUphAKcmFeFyJqTgDkcetgp3DmAFVj4,False,False,0
+xStocks,QYLDx,XsyGzGhqwnbfqeN6TQWK4SHnVJYgbxRdp4aH5L6RwEZ,False,False,0
+xStocks,GPROx,Xs3N3dcHdWXaJ5dv2ysjMA8DS33vixYYzAgVzkG6L3T,False,False,0
+xStocks,GRABx,XsZnP124pNTunJrXoyT7TGLgN7VfRMAqAREroM5UbXL,False,False,0
+xStocks,LOPEx,XsXjmtsVGdjVYALHtF1qJP4Kty4ZJbch7jLbecBNvtJ,False,False,0
+xStocks,NVDLx,XsrH4d2jVBUbZx5YJ3CyPsiN84ugZQGKCbJAoDn9qEd,False,False,0
+xStocks,SKUUx,XstZ31nh6HKMkkNgEcXqAJuF2CFmexYkM4tGaNtUVWK,False,False,0
+xStocks,SKDDx,XsxtnDUJzTMjqmzajufokv9xrG868kvkp5KNuNNsU4d,False,False,0
+xStocks,GPKx,Xsho9i16eqqritJGsKX6RZ5wec9DBZz8ybxz78MRh9p,False,False,0
+xStocks,GRG.GBx,Xs1D8Yx8LY1gvRSXQZgyoapZDE6Yt8uM5QZDtunbQ4F,False,False,0
+xStocks,GRNDx,XsZs72XGLgc7jzsT1SLntWcSS855Rir4Pd4SWAQsokR,False,False,0
+xStocks,GRPNx,Xsfat447D2awMh2D8JCPk7sd3SRQw2nqs288nenxXCK,False,False,0
+xStocks,GSKx,XsyE4s6Q9qdmAcRAMETHQsSXRBXL8yEov9AuXbfHrVW,False,False,0
+xStocks,GHx,XsJwJiZkwUTaZE1q2J1hX6YTGv3xRdZGtqan9a2VsYW,False,False,0
+xStocks,GXOx,XsNV3k54UhqbcDhanj4oxnm9hyx3ksg6tGRNx8bFH3S,False,False,0
+xStocks,HRBx,Xs8zdSA9ne1TZr1hNQEcbxvzaNp41n1aq4FQnusY9pm,False,False,0
+xStocks,HLNx,XsYEEhCgtTKiVyZFBNKGLG4st4Ken7anB6Upv9cb7ih,False,False,0
+xStocks,HLMAx,XsaX2uNTuVMLS9suc8XfPmUqgjtatcJKgdfRtnXJ4pf,False,False,0
+xStocks,HLNEx,XsZ8SKcEBnJ7TWJmMnMfpFL1UfRYuEgxb8DbqsQaxCr,False,False,0
+xStocks,HNR1x,XsHs3iYBnRi6odd4oLBnNfym6YmXQktgMMhdUh5NbW7,False,False,0
+xStocks,HBR.GBx,XsCb3TJrQb5f84KcDPsJSFf27aXfZkjK13J7v2T5zXG,False,False,0
+xStocks,HOGx,XsR1381yatMKF6oUcBuk9rQEvsoipiZ7G19z9kCQmGb,False,False,0
+xStocks,HAYWx,XszXkgFymbpWeeVvbYzgdYzuhJp1LGjTfQJLfger21c,False,False,0
+xStocks,HRx,XsdpjC7aNEteevrzUXdvRX2Kaz67siejxWhx7Qwmatx,False,False,0
+xStocks,HEI.DEx,Xs2Q1yVnE9759fKeP5p8du8X3yWq41bvN6AQ9pjwXGv,False,False,0
+xStocks,HEIAx,XsCGaZoU9DkWDtbc9HYDrMHpvFwmUWbPwoNvTvymY1A,False,False,0
+xStocks,HEN3x,XsHB8frhDWW3RJKWqdNVEbeoeb4GTb2NdNKxDy7mecm,False,False,0
+xStocks,HSICx,Xs6GaCP5pV3cBkCX1w1mZ8zLZ7khW8ZRkZN3x1esBD6,False,False,0
+xStocks,RMSx,XskuQqtFnkwRXvFTPTuVcHgNV34XnqNM2ZkY4Pf9tWV,False,False,0
+xStocks,HTZx,XsV4wp56vcokXjRWaeBxhf5PrYLtGtNxWDa9KddWGcx,False,False,0
+xStocks,HXLx,XsNUEqrq6PwwhbGN7XsvxkuhfAcjJjYMi2AUNmvoweC,False,False,0
+xStocks,HPKx,XsUSfUoezue9Y8bhVbAhTcvQyGuqGo8wvt3aa41mhfY,False,False,0
+xStocks,HIK.GBx,XsFWXQ48hsQxeYdoJg1tGsfANfFHPs8kbJZL8kkFgj6,False,False,0
+xStocks,HILSx,XsNdESrkPBsGBunmPxvjkwfxLmBHn2yFukbLQpNzDBx,False,False,0
+xStocks,HSXx,XspeLbZhQF4oGcAPPJXhtfAToSMh273TBFSh77B47dv,False,False,0
+xStocks,HOTx,XsKsPamfryA5LSE9u8LHdwUwTY13W7sF42xz6soQR7w,False,False,0
+xStocks,HONAx,XsEEgXJqki6B3E6iZ42WEqJpF27ySj4qKHPYx2ykM7H,False,False,0
+xStocks,HQx,Xs7EC8sC1EFT3j6QAwT4wLRsnTePsa5HLHjeKHQukeY,False,False,0
+xStocks,HLIx,Xspg1EH7rQNGRQ9nKW6gDSfpekZq1zm5j1MTcVZSwUj,False,False,0
+xStocks,HHHx,XscJH521zGq6Cso8qn1UgtygJi12agWr6XWDwCrQgQp,False,False,0
+xStocks,HWDNx,XsderJhLTce957LZDcv8xkuRmjSU3AoaSbAWmf8BYHw,False,False,0
+xStocks,HSBAx,XsiABbf6PQ8oPyZhqWg9LFTh8K3xMbZWp3ybjhyhE9d,False,False,0
+xStocks,HUTx,XsG5QyZTQnVSpsXRpD92K5ZGoxXjsmfTyx7fW7r18DV,False,False,0
+xStocks,PURRx,XscLQvx6mzoarzvLF6CntvUPFa6ukUkFCvqzLxiihmw,False,False,0
+xStocks,IBEx,XsWdPzfskUXR6dX5CPqssrkkTFV12Dc88M6QfFMMnz1,False,False,0
+xStocks,IBTAx,XsjKyCPnHy36c6osde9eTjjgG4DW7Ucs8x21SLFgx9x,False,False,0
+xStocks,ICG.GBx,XsWbh78UsRczCGeJz2xAojo918D13ks9dst83AbscyS,False,False,0
+xStocks,IDAx,XsqgB2jeVP27dZYxN5VbCq7hLJAQ6wznb6gccpvApUt,False,False,0
+xStocks,IGGx,Xs5Fz9gcBsdz4NnLeTfcMNtE3qgFeXWugY1NctAmEGh,False,False,0
+xStocks,IMAXx,XsvjomvQRsCAXR3bTNAPNQEZNs8NY88Aakcyejyq3CF,False,False,0
+xStocks,IMIx,Xsyi8wDoaaArbZKnyFAVz9LJhed9iLeNxT586QwPwR6,False,False,0
+xStocks,IBRXx,XsRZVEBuuhuBU8NTztFVZGVz15Fumfo4UVWNbr3X6Po,False,False,0
+xStocks,IMBx,XsQCHobH4od9Yx67dDShF2YG34XYqApCeHVuvj9kchM,False,False,0
+xStocks,INCHx,XsdWpVSHxm4AZShvAkLBRa5PCaJq3LCdaamJGxgJLrd,False,False,0
+xStocks,ITX.ESx,XsneYR4U4FLeLrbg7vW8Ak2SL2moZQJsnTKUurqNFhc,False,False,0
+xStocks,IFXx,XsPcwkrPjBP73DGatGG9Hxbac1u8HJjo8jZ9S3RwUfR,False,False,0
+xStocks,INFQx,XsXw4uaUyz6fHfK6qcet55Cg8b5rnf4D1TCJ96FUJqe,False,False,0
+xStocks,INF.GBx,XsM8Hrm1jMh4yAH3DpoVR66YNDV1a4xf5k2mmHv6Wqk,False,False,0
+xStocks,INGAx,Xs9faakxis3fMLrycgTtXQngHMZZC2cnfYCeCUjMvMN,False,False,0
+xStocks,INGMx,XsCCh59moy5C7vXFTXQ72TUq2i2z4w6UTQq1Gd6dBhr,False,False,0
+xStocks,INGRx,XsXxsQLJmCeYf4DPiJV9f9Z7d9p6cbuCVmQq2bVxbhR,False,False,0
+xStocks,PODDx,XshQUKnnPmz7DS8kUR6uXTZVYoa85GFVDAksXLzB9ud,False,False,0
+xStocks,NTLAx,XsEbjDo2taUKh2Nf3fM4babptYiwn5fQamCWXtFuAb1,False,False,0
+xStocks,IAG.GBx,Xs1Y89cAPbtcPfkwmKY5E4EaET1SsLxwQ63pa6MR2YZ,False,False,0
+xStocks,ISPx,XssboQ4BReUAcaDjs1nRFHiKxY8VNyXMpS4KQw29DHz,False,False,0
+xStocks,LUNRx,XsBHq5npA7gUemYgFkzHvpWznPvybEUmyuz3o3Dim11,False,False,0
+xStocks,INVPx,Xs2Ejy1fMZtHrC4yb9nM4XzsVHVKnJEENi9PZmPqo1L,False,False,0
+xStocks,IONSx,XsudbKCJV12yMBrDUtfvTJ6HRjVKjThzi5383oyzD3s,False,False,0
+xStocks,IPGPx,XsKVNqorK1eHpKxHTBd98EqdNxzJ6Qm2oqxVpZAbNM2,False,False,0
+xStocks,IRDMx,Xs5jambBqEK8FK2FpxFTLBCQ3uR6q8CBpwCMmQri8TG,False,False,0
+xStocks,TLTx,XsqD2nwDfGHYNUisQiPWmhQo2xAPLJY51tC2wyxDV4v,False,False,0
+xStocks,FLOTx,Xs5RukRX4CKq3UfMuxEMC9ghnEZyzh65NYvGKE8tAYa,False,False,0
+xStocks,EWZx,XsvsSHRUz5dAmUGH9jvVnkEZRcLkgo7uJf1VWhSuVLk,False,False,0
+xStocks,EWJx,XsaXKP7GaPDA3bLwtuFoZ2oGsaukfeS1v2U1xUeqwrp,False,False,0
+xStocks,EWTx,XsM8hCeX916xAiVLCeFwxmVpTNYq14rjM8h8Ha2UiTe,False,False,0
+xStocks,TFLOx,XsSaptSTDrk4rdAwBFQS8i4MctBo8e4SwE9aXqawnuz,False,False,0
+xStocks,JACKx,XswZA2QB7YQBXTHBWoVBGk29pYNSvmqjwSJ7ojnQzJb,False,False,0
+xStocks,JHXx,Xsr46VvfXrJXVV54SGLLNibGEvPnDA18tmvaH2nicUB,False,False,0
+xStocks,JBBBx,XssHjggTJhn6qfZJpnteggVaTTkrSEFmL7T6BS3ovEN,False,False,0
+xStocks,JANx,XsdYADxCGzWungLTsTEHKYrmgEp8ZCTjy9SgDsAcng3,False,False,0
+xStocks,JAZZx,Xs3vKvZf5Rn9pMVM7ctBh1jb4EEH2fAVVmCBB4XDiEf,False,False,0
+xStocks,JBSx,Xs7jTcWYd7bviuWKa77EDiWsEDtjqXvfqv356nyv5fQ,False,False,0
+xStocks,JD.GBx,Xsm81A6dr8mgCUBWPXSV47M2m8BkzFkkcq81vTMGqCL,False,False,0
+xStocks,JDx,XstnmTaJXkobEbbs7AgmGLBsBeWyHTSJAFcJ6BF6ycs,False,False,0
+xStocks,JCIx,XsJjKxPyPx1oyqVoyekbphLCLEwEzszsYbZQXsGPDdE,False,False,0
+xStocks,KRMNx,XsSXWwzGGZB1LyCFnWrHGfTVn6T7SXPycAXtTaA738o,False,False,0
+xStocks,KPTIx,XshV1DWJ1vw348WiTsZPPDUKPkkLTcywBK73NB7Cbgu,False,False,0
+xStocks,KBCx,XspWMbBUhgPE8GiARimRhFao6xAtk65qkbN7yz7pVv3,False,False,0
+xStocks,KBRx,XsJ7ezpZCjWD4iNzEVfG2RxJW9efWiCfuhn6U12dxD1,False,False,0
+xStocks,KERx,Xs6aNo7u55poct2Xximmqxx7yCRBqAfMpywgVF2mvPq,False,False,0
+xStocks,KRCx,XsAksL4pSnN5eSuF1xmkkLwBfizVtcBjm2QftyhDjje,False,False,0
+xStocks,KGFx,XsN6LCaYcQq8Gn1awaCdMge96gHyGaqFBmHmv8Zj2FW,False,False,0
+xStocks,KNSLx,XsqaGwXHt2D7x845CqUdTmXkMGL5VwC7FkQDGanjFi7,False,False,0
+xStocks,KEXx,XsjwqTzG3x3WNBtc4awyMjCoYdixo2H3aYf8SiGT42w,False,False,0
+xStocks,KVYOx,XsRbXdtjkCdkzekhRvcSYWq4nvJPh6S5SRVdDvukdss,False,False,0
+xStocks,KNEBVx,Xsyv3e3WaVQ57Kcjum3ofoEk1iTGw4xWMLyfnmceiCA,False,False,0
+xStocks,AD.NLx,XsRvuD1mwpmu88JkSpgGa96dEabrWLsv49uAZXXpBMe,False,False,0
+xStocks,PHIAx,XsbXgdyGd1uFridzLBSRPfVbNfayY9e6t9s8MsHjfFw,False,False,0
+xStocks,KSTRx,Xsenfrquzo3JUxBhXzo4qybdGpu8Qf1xsr6ezZBxh9o,False,False,0
+xStocks,KRAQx,XsAiRejKuvLAdq9KtedrMSrabz7SWdzKoVK6Qgac1Ki,False,False,0
+xStocks,DNUTx,XsbXYrWioEcvy1wAjkzuV4QdN9vGNgyKFd5AzD5tpea,False,False,0
+xStocks,KDx,Xs6g8ASFhmEhurUWYmLd3NSeE3VY4pzMaEeAAmNVrn8,False,False,0
+xStocks,OR.FRx,XsdyddHRL1XLxwgFuCPjvzTJKjYmuKySz3wgaSuW424,False,False,0
+xStocks,LHx,XsRBJZuMRvdAAFZesRqhnAQe3bQbjHT9JSJQ8PhPq2q,False,False,0
+xStocks,LWx,XsNyNn21HTJJQ4cPnmUmwYXayZgDXnjAV1JqVX9DYKn,False,False,0
+xStocks,LSTRx,XsBtrn7noWgtXQcXoKv7oz3iZrNoQzhx9ErHwiGB3vq,False,False,0
+xStocks,LASEx,Xs4Gzh8ZLhujFUZUcF1zaTc2dc9AZCEeWjiLb6XwYHd,False,False,0
+xStocks,LAZx,XsNjsv4Y6FviewTYKcqYVFTVjg5Skn6LMPNbJebTH68,False,False,0
+xStocks,LEAx,XstrRAJ6RwAJfqqq2MsVwGYjYy9ipJ42TJ8FeoSejf5,False,False,0
+xStocks,LGENx,Xs15uYmUhCJzemqtBvfVEfMW5KTPsuKMZg2MDL1rwxm,False,False,0
+xStocks,LRx,Xsq9AE4EeEZMVegGhh2CzduBYN7iAxUMyHD72QHR2P9,False,False,0
+xStocks,LENZx,XsBwGTUmfnZQTgzkVCitnaSv3mscvRgqWF7Wdi49hgt,False,False,0
+xStocks,LDOx,XsB9eVfHme1ZNE7yA6Mj5EdeC3KesmyYBuFH5zCsSLD,False,False,0
+xStocks,SPCHx,Xst9jAZk2vxXtsttJdDh5pKvwfmDUPHAPqt3dxFi64G,False,False,0
+xStocks,LBTYAx,Xs7SdeQw87wNbA3VwmZEUJ68fHCqdP61zPshDRdS8tw,False,False,0
+xStocks,LLYVKx,Xspy37kNF9i6dwNTUZp7dMGiQgbbS4SMuTSW2deo5ps,False,False,0
+xStocks,LNCx,XsahEE3wXMm3X9QSKc2Xfkem7ZuARkc8hp3dZkuSEkS,False,False,0
+xStocks,LINEx,XsCJ4T6wJMKaUBqQhxzB7QxGT96AQo7ukQfFLDRBQHQ,False,False,0
+xStocks,BGEOx,XsbAuLnxt5JVLzcLC3nCo4h3jnRiFqxXzauVe4bHvDp,False,False,0
+xStocks,LADx,XsqGToMk34zBnhPFKgqJBsEWu4oxLxcre98eB141CvM,False,False,0
+xStocks,LFUSx,Xs7k7y4xBEYZkHFCJfQvMiQBoVtqyujfumqUKhsTGTx,False,False,0
+xStocks,LKQx,XsAW6v5zx2FfsK5TvTUHrF3F2H4D5YvBtsqJ6Cvnhq4,False,False,0
+xStocks,LLOYx,XskhwomYHra5YRCmeH3PtiCZY9Lx9QprrxvREdk1YEQ,False,False,0
+xStocks,LOARx,XsYWckiQKsdKPoXMaq4oNfjupVtppVC7cNDs8LzV3Uj,False,False,0
+xStocks,LSEGx,Xsgqwc7TpDNsYD8j4MLTzwqJuECdAcvW4jB9S62FDfX,False,False,0
+xStocks,LPXx,XsqzzgtDcBGrRQGasUDMTNXxFxBwxnDUvipe73maWoV,False,False,0
+xStocks,LCIDx,XsUYGUHeMwmhVnLTEKi1xUwGRqMQoDPnoM6jQsX5ogz,False,False,0
+xStocks,MC.FRx,Xsqqd3jgJH5K1GfLZ26mSG4DP3d6g5xje7zutrVqzs4,False,False,0
+xStocks,LYFTx,Xs4EhDN7X1ZjuUqUwfQALufYZbnaGoZT5ibv8L8fsHp,False,False,0
+xStocks,LYBx,Xsir2zEBi9NoWA8r1oSdxS3RHzb38JuuAWWt3xqFW8w,False,False,0
+xStocks,MNGx,XsBdWEWbrhQn3JUJA9UtmfatyQfWHtsczb6kaCFbPAF,False,False,0
+xStocks,Mx,XsVh5cyAi8zXbSBPR6JPeD1vtN9g76ZzSQM8AswHUvG,False,False,0
+xStocks,MSGSx,XsTBgHm23t7FUnpFqupiQ28hvVgioZnnXXJY8uLG49u,False,False,0
+xStocks,EMGx,XshcRvneh6GUWeFNREY6bKRGHZvPK7C44TQyykaoaTf,False,False,0
+xStocks,CARTx,XsXHPcqnuwVsccWY4pWukAVEuoe5N3axrpX2NwaSLT1,False,False,0
+xStocks,MKTXx,Xsw4X1XLVthVk8HUD3eqyVTVj2QAvMwmuTXRwXvWcU2,False,False,0
+xStocks,MKS.GBx,XsGy52e7g5whVEwDxXoN7JNxyfffh4Rr8QYvsXRgyNU,False,False,0
+xStocks,MTDRx,XsYwhnE7zpS9AWtvv3tCpYqE6bum5JPwUfcfaRhQ7Q5,False,False,0
+xStocks,MTCHx,XsBkc7DDv6LLhNWMtCQ54ETfC2BEGJR6vFc4koZskkz,False,False,0
+xStocks,MATx,Xs18eq8fxiwpJ8ufGz9ZSMKqxc4EFRjbuvUzcSC9Em4,False,False,0
+xStocks,MDUx,XsZLZdFAgS2tyeyifki2fLiPYDA4yW1Y6kTTcBUAf2u,False,False,0
+xStocks,MPTx,Xs8Bh2GQ564EXMxkFSGEEqFwJpQhy3PU6xfreRy865R,False,False,0
+xStocks,MROx,Xs8gEF9vKesfaRWz47hTQdiwi6DP55cQwbmZhmF5mYa,False,False,0
+xStocks,MELIx,Xs6aWU8Wgqk3V6XttKYdV2nJRwsK8XZoUpZDPWSA4oh,False,False,0
+xStocks,MBGx,XscYuBxzm8MrpZdAnfo5D5UTQdgQJirs45mB12bpLh6,False,False,0
+xStocks,MRK.DEx,XscHDFHM4D3es53tvaKiQZd5jxcrQ21HJTDmbN8iM7S,False,False,0
+xStocks,MRLNx,Xs7jno4d5S9phS3o1iV4UPySfT5bZG6hqeeKxVVyfw1,False,False,0
+xStocks,MTGx,Xs9SHF5KdxgWUpVtVW7gMeNHcSVyZi43PPjY2dYwwZf,False,False,0
+xStocks,MLx,XssHXVZ9kS8BHYtiNSpJkJbwKHYLtFEWffxdVkb5jjB,False,False,0
+xStocks,MFPx,XsqCwhPzDBwxF7HcqcbYDoLCFLxRTBqrNnFzRq1bmaB,False,False,0
+xStocks,TIGOx,Xsxo2yLRBpw8uPFTqYE4BeiDvzsscpNpNYVMtfBj4Vm,False,False,0
+xStocks,MRPx,XsrNGY9WNBVqCeoRvuNe66itJDeGsVer1j6rsw9iyMj,False,False,0
+xStocks,MINIMAXx,XsqWKBgLG6KbEFfpUJLbsKz2ZqYfhiPX2gRFLopFAaw,False,False,0
+xStocks,MBGLx,Xs4f5WDx1EECdjJMXja4BJXUcZyHGdtLLWj9KSJxDYe,False,False,0
+xStocks,MODx,XsaiHwUCnDSFoBSZAuuQEWVnyjnzMAWdcbSBFYS2tkX,False,False,0
+xStocks,MHKx,Xs23qgF56tQ5Yjym3WS8wLkkoNVaeo9cPdYTn2GnAwH,False,False,0
+xStocks,MOHx,Xst1iLxrQ74L6Ai19KHJWGGmDYWpvjqWW6yQFCiPhnf,False,False,0
+xStocks,TAPx,XsjnZsnta154poqgmRNecPg8MDtkoviqF5v3cU486Ny,False,False,0
+xStocks,MNDIx,XswrDgJ2NABYfT7TZzvkVG3XqSFRDkq2weMxeCURFxh,False,False,0
+xStocks,MORNx,XsaA8DuUXy5XHGRCHjE5Z1YnmagxYv83MhGKCrEpbBE,False,False,0
+xStocks,MSAx,Xs1U17KN2ddEgLKgd1YaSK3xFeu4uaHZc8Q5SnpsJZe,False,False,0
+xStocks,MSMx,XsJ9n2GiDKrmVxfthsnCRRHtxKt8pWmzSqb3ZCvdg16,False,False,0
+xStocks,MTX.DEx,XsQjhmAtvidv654AAcbagbRiPnhibNpdmpirHyefKch,False,False,0
+xStocks,MUV2x,XsZcmxHJ9hwHirqXKGPR9Kr1pSQrr6amfNVkyrfer5Y,False,False,0
+xStocks,MUSAx,XsxetxdredFJuPSRtp8s7zy4gC94a7Z1FDdtUbNJYQa,False,False,0
+xStocks,NNEx,XsWMMVGbNpxehYdonLXW2DuEtK4gXdC8Y1CNgKe5uuc,False,False,0
+xStocks,NFGx,XsEcrQmyJcwrP4LdMcThckeft9WRR6arQL3hm81dUqK,False,False,0
+xStocks,NG.GBx,Xsa4x5GF2utijLC8uY1DmPYKRpeHk9BT2QXkQD2ZRyz,False,False,0
+xStocks,NESTEx,Xsf3EXVHiVJv5YqaPLLT1rgdyuyacDyWEsn3HqkZfXn,False,False,0
+xStocks,NTESx,Xss5mnWWwgwVc6d7dibSqcb43fbmjXAnuRaJ6ZF2iXQ,False,False,0
+xStocks,NUAIx,Xsr2YkEPGdQsbxKNPo2vBNCsTEaJnDDwLzyfujrztNy,False,False,0
+xStocks,NEGGx,XsNPcWehxQHb99Q4jByEmJ6uWUSyUhEonb7nLwnndtC,False,False,0
+xStocks,NEUx,XsFqDtALd4rKggk9VWzyGdRd2EYg7ZWtumw8wrhpTXe,False,False,0
+xStocks,NXSTx,Xs58V9uHW4S41yS3Q4erke4iL5d5jZ39mdcs2ZResJK,False,False,0
+xStocks,NXT.GBx,Xs6MKSza8obeoELdtqLfdr68QerhhQsYkEaqe56Wzez,False,False,0
+xStocks,NXTx,XsMHaqEVV3ZekoRp1c3vARffHjJZCqk8FsciXHNghpj,False,False,0
+xStocks,NIQx,XsLpBnXxSy99fL54j3h76gvbJD6c2tjPTUHUvnwhvMA,False,False,0
+xStocks,NN.NLx,Xso9NBGGLwX39AHfBUj42BkSTkaa9ZELUuHgwxj5qUW,False,False,0
+xStocks,NNNx,Xs9CzAnDPsBBovnpxPJxa1bd7TXrBXcYD628QHcW5YH,False,False,0
+xStocks,NOKIAx,XsFfsZoECWgKedfemP3CutNG65XYCbP1qiuwMmaNMZ6,False,False,0
+xStocks,NDA.FIx,XsQsUer4SgQ5yzd1R8hPyLmX7PLsgxgYnnnfLsni6h1,False,False,0
+xStocks,NCLHx,XsWSgzrjyVsQJZKTv82uCcvVPxHWTzbxo8C4u2uRTzm,False,False,0
+xStocks,NOVx,Xsi7n9Y7K7HEJJch8dQEX9Z7qrL6FPjkv39auW5gVE4,False,False,0
+xStocks,NUx,Xstn27LaCPFZashxd1eEn6NV4fVfuye1AM3MMsbuB97,False,False,0
+xStocks,NVTx,XsVYCx1KtJEVZaHdQtQuPRRr6E7HTr9yfNbbuNaaBze,False,False,0
+xStocks,OGEx,Xsx5V7oTpqhV4umRHUmaS8PmBXsM4QtEzRchDXbs4mv,False,False,0
+xStocks,ORIx,Xsmvwpih3UPQPMvhXSgWbSjwk6uGg49W8oc8ccX3MKu,False,False,0
+xStocks,OLNx,XsswCSFKMfrraZ5zgEEBDC33uziURA5MHBLGhH1towv,False,False,0
+xStocks,OLLIx,XsDtmwTfM9Y9bCkjLyYQNsFJjsSXSh94LReZF6rkHty,False,False,0
+xStocks,ONONx,XsQN2eDuuwQk3tuELtTeZ69jR4hpCUDPcjrK6RLACC3,False,False,0
+xStocks,OMFx,XsEMvo3VmdRg6NYg3qvvNMSZrAjcVV8SJSvsVRtLDmm,False,False,0
+xStocks,ORA.FRx,XszNb4o75FjBUXnjaBGiCpRynxNCG9CC13SAenBar4Y,False,False,0
+xStocks,OGNx,Xsp5fZxJ7QVkJ7EyLzcQUDVmcTP26ncWMJmAUfNKayH,False,False,0
+xStocks,OSCRx,Xsj1NnCroe64taUVsrxwWSzd1VgPnLtTD1K7W8MLXmd,False,False,0
+xStocks,OSKx,XsWctcpuR2Eq1sSMLdFSeUEpb88dGw48VQwHrqbgYDE,False,False,0
+xStocks,OUSTx,XsUsHYstgit1UE4anT2thfJvTByEHmrgx4V1FS8EQu8,False,False,0
+xStocks,PSNx,Xs4uc8WWvSGeDybBbtCELeAsQTbjArmqDL3GmTQxJ9c,False,False,0
+xStocks,PAYCx,XsnHPnzymnDc3D7DWYD84cPt8cVSSAJ4XNoLc9kfJET,False,False,0
+xStocks,PCTYx,Xs42zmFFZccbQpdQLe65WHRUesydnzsThjS5QSW4VHL,False,False,0
+xStocks,PDDx,XsSdwPGhuiTBir2bpJTiJkEhfMEn5bG75XevuePua1q,False,False,0
+xStocks,PSONx,Xsama45PWCDWjND9x92h7C7uNLbqX76VubnyvYBvku1,False,False,0
+xStocks,PEGAx,Xs41bptCjfAmp6SRjwbNY83okWsEKgTcVdtNhakoCCm,False,False,0
+xStocks,PENGx,XsNKpPnrpzt3MRF7dA9EtAxWyrdivwN5xyvHUi2iweV,False,False,0
+xStocks,PNRx,XsjtAXkyNt9px9ayydwZq86shcRfK9bWy9q9PRhaPN2,False,False,0
+xStocks,PPLIx,XsdcTfhNhqyZa7aGm8LexV7bHbGDXAMarvdtVZEFTP2,False,False,0
+xStocks,PSN.GBx,XsJJviVjnT7MjnkPierCHLBTUHrhG7yj8Drscvb5x4Z,False,False,0
+xStocks,PAAAx,XsGv3VN35su1Bm2enMyWTcR5hY74sYetReks3dgPTLr,False,False,0
+xStocks,PPCx,Xsrrbg1gmgKL8BvmmjidrMoT5q76YYh1XZRs7jJfxW3,False,False,0
+xStocks,PLNTx,XshTj6rVdjUWgw6YkvC1S7LyymqLJx2Wov7nqbtPfTK,False,False,0
+xStocks,PLx,XsMJtFbb8BwzQtck3oRXyAfs7SAPRuTXnSEDNd7BAVz,False,False,0
+xStocks,POETx,XszWcNSHsYTXqxDbgK5GzNPxNfxSAKJBCkr2YtsjuPT,False,False,0
+xStocks,POOLx,XsWf5CCxXJVJK8esDTLxEpw8KFfZuF8Ckwc2tek5DRZ,False,False,0
+xStocks,POSTx,XsYN3tyxoyxRKmykHda2Fe1iHfguTcuWgEPWtnayBeQ,False,False,0
+xStocks,PST.ITx,Xst2TpX5NUku9V5hTgfviVJyaNDpoXHiGvLb4QHqEVT,False,False,0
+xStocks,POWLx,XsqmkcmiAXxUmRf6bckJJtnVSynPYgjWFzUo8agEoq8,False,False,0
+xStocks,PRIx,XsMPKeJmiMCAxhuvDsYjhPrB1wXPwrBEH9zsWyr8k9C,False,False,0
+xStocks,PRMBx,XsTfps8qNmh6xuSxDNaN34JXokGdh5uLdqF9AQk8H4s,False,False,0
+xStocks,PRIMx,XsmWUJ5i951LNPSBDZkXzrZd7icvQQ2nnrhJGQ1fgKi,False,False,0
+xStocks,PCORx,XssG7rUj3yZXHNntt3H4N777fVH7eDU1xEGXhaZhVgf,False,False,0
+xStocks,PROKx,XsyR1wBZ9H9msYJnrqdAvCQmcaNym3iL6g9YxtZLk3J,False,False,0
+xStocks,UVXYx,Xsb9Hu9KkxJxMNoaogz7UYsNS3VHvLCqwT9S1mRyVGE,False,False,0
+xStocks,SQQQx,XsSPkcE4GbHiBacr8awTTHpwFBuznazcwEKgdvBCkoz,False,False,0
+xStocks,PBx,XsEQBApgA2VFWJZ1Rr9xh8MWBMBV2nTzzQXoL36M2xx,False,False,0
+xStocks,PRU.GBx,Xs5CavUKFk1UFDwp9BYRFWso8s8mv9Z2ZQ5kZausrMM,False,False,0
+xStocks,PRYx,XsMYP6ZyZTk2AqKbRRVRuDjBKYajB8sQw91SEsgBpNt,False,False,0
+xStocks,PUB.FRx,XsvXmQavXeU6yofhbaSezn67KPcuZWFyLobZhzdTtSv,False,False,0
+xStocks,PHMx,XsNcipuq5a8j8A79VDZZpPWuTpSj62Mm1NuPWzUJkhg,False,False,0
+xStocks,PVHx,XsAq7bZXpKcqPf2pdkUyX3bEXnsHcVrLJebMdZjFnrS,False,False,0
+xStocks,QIA.DEx,XsnH7ygRhCXD5fHcXNarwXpVYyrSfypg5w67neevWf7,False,False,0
+xStocks,QQ.GBx,XsTzDSVHNfFRcbXY8LVnkDgg54FGrpDGzgR1exVf9Cu,False,False,0
+xStocks,QRVOx,XsMa4WMzAvmgiK39y64BCc9rYmeBoty4aF7E43r6Sw1,False,False,0
+xStocks,QNTx,XsGRoyBwemr8giBu8mgShoRGXHYbip7yWHDsaAueMvA,False,False,0
+xStocks,QSx,XswDDLmyGPYTUtvxBhDMkpGR3qzEWsH5pw5iJPTfa8i,False,False,0
+xStocks,QXOx,Xs3SstoaYf2Atbkfs8xvcoksUEaBT3q1RB2AbgPBdyH,False,False,0
+xStocks,RXTx,Xsm17DtqbHJnVmoEyDQwVmYRatZh4DjCE9csa766REy,False,False,0
+xStocks,RALx,XsbVsekLe6wWGRxqcjATMc8ddgtmFRRa3FLDFmcxRMY,False,False,0
+xStocks,RMBSx,Xs3VjsfwrH9mnKLo1z3TJqwtPjAEsHYBNsuzuZj76i5,False,False,0
+xStocks,RRCx,XsPU3oqujCZ2GFGkCyVMVMAsG215VQgSyh3hGHXv7FY,False,False,0
+xStocks,RYNx,XsHhZ79c5RJu5VyFZzSPfNY4fihDzQDDh9PfSLwqFQe,False,False,0
+xStocks,RBCx,XsZBSMXWT7D5TEKeM4pS4gY3Dc2MqebCuC3TaZCTQVz,False,False,0
+xStocks,RKT.GBx,Xs9NjN5ksSXMmjRhZkUG6JfQhMTTE1X8hNH5mVbnQ6v,False,False,0
+xStocks,RXRXx,XszWSGNpLFc6mvEipzspjBx9CJjvAHGgoRgbmNMce9c,False,False,0
+xStocks,RDWx,Xs8LesEYZb7SZJrW85hMrrVzyeoyxKrCNVnpEURLzZp,False,False,0
+xStocks,REL.GBx,XsBs8gVk5onjugkDigC45ixK3FadqH5kAxjGHEvfSdE,False,False,0
+xStocks,RTOx,XswGtwn9kLnkHMih5HCmDg1Z2yYEfdP3YbFzwNKNY1Y,False,False,0
+xStocks,RGENx,XshcqEG5DHAg728FcfJVfmfYDaJ5CCnZDQipxoMYrAB,False,False,0
+xStocks,REPx,XseXh4XjLGztZEe85Bo5UxqQYDYjMArD82mzuiUzAaF,False,False,0
+xStocks,REXRx,XsyhJmtPtUEuWNz24bDGArYHfXUimBCwZmpoqWFJSm6,False,False,0
+xStocks,REYNx,XsPFn5fNmLqMtScP6tQjYCo8jUrnWHwLtxjYeQVi8RP,False,False,0
+xStocks,RHx,Xs82teACSWxcvGDbVJhREu5Q7cbKZpD3hFtkP8u623L,False,False,0
+xStocks,RHMx,Xs9NwEoMq2ComFFdeLpL86C4JskQrCbypuZAR3DKwTU,False,False,0
+xStocks,RMVx,Xsm7Xcc4TtVQKdgEs7KBUVMimkWpMhqMwjaJ24G2sdn,False,False,0
+xStocks,RNGx,XsnnFmUYP7JrJaczdzgd1BNm8Q2BduBGyBBAb8w9Htn,False,False,0
+xStocks,RIO.GBx,Xsoxnt9fu9WTdk6US17DzAoQxFTQAzFT3dC3eYfDLnN,False,False,0
+xStocks,RITMx,XsvrkK99NoobWFr3Rgfgs4gsnqhoU2KhBDAjL9rR6M9,False,False,0
+xStocks,RLIx,Xsc8ZmLQT6Snb8iNAUY8jSsQJQjmTigm7NNq1s6djFf,False,False,0
+xStocks,RHIx,Xsaf8Zm1eVCqduXDZxsx6jj6iBvT9r3PTh2zYZqB2Jx,False,False,0
+xStocks,RKTx,XsmcgXdcTCXpPJwXPSs67ELi7iRkBzDZF1qcgEuUvTK,False,False,0
+xStocks,RR.GBx,XsAUxvbWEvvdgVnXs1LRbk17Bgjfv2Y6cskPTGu6zrU,False,False,0
+xStocks,LYTEx,Xs5xCbQ7r3tJrR1huRmNrAKLyDZQM4MadU1rkmrh8hX,False,False,0
+xStocks,RAMx,XsZRN32fxqsvU9VmL254K1yLyYVkL3RXcBRJpTsRYWc,False,False,0
+xStocks,RCLx,XsHDarKydU1cD6MWMGUgN1cSbWPNUoZHM3GE6YaC7A7,False,False,0
+xStocks,RPRXx,XsHkjFmgE1UtuNJXffYmTGMaF1rDU14BYBJbEGR4DVc,False,False,0
+xStocks,RS1.GBx,XsTkvkzwuaCi712NQXeHB2xMQYwVTX8F7bFPVD2ZEcA,False,False,0
+xStocks,RWEx,XsAv5TYiejADCrzWF9b6Q3sKb1s93ZsH4c1V1A7Wjk2,False,False,0
+xStocks,Rx,XspMG9qksW5u9NQX2tkoGhQ1N5vBArvbTWHdP8KPwP7,False,False,0
+xStocks,IJRx,XsyZcb97BzETAqi9BoP2C9D196MiMNBisGMVNje2Thz,False,False,0
+xStocks,SAFx,XsrXR43rBXVF3iKbS8HUaySjScL4tudbtmkyW4vvTPF,False,False,0
+xStocks,SGE.GBx,XsnVJZpyWBoxhzVAqNgXdaqDuyBCUffdoPrUgrfaT9S,False,False,0
+xStocks,SBRYx,Xsy7nzWTjrfA9NBHBBPL6Hs3mQfKWXX6fk2mUPQEjpR,False,False,0
+xStocks,SAMPOx,XsxogkVSDPuFq7UndyiB5gseSMJktQA2JKevAk6bNAk,False,False,0
+xStocks,SANMx,Xsk7NHyfTja9tK9bYfJxEtfPhVrvMiweB36rf9xK25F,False,False,0
+xStocks,SAN.FRx,Xs8955XxQAPAY6H1meuDTQeXWGZVcu2iRGMY9fRFppP,False,False,0
+xStocks,SAPx,XsPk9EwjFtnjhsqjwLpEw3igFjtoTGciePmo5JoxMgJ,False,False,0
+xStocks,SVRAx,Xs9F6gJ3H1gp3dcNiZGNQMuWBkaHLVuR7fUaCVrPU1u,False,False,0
+xStocks,SU.FRx,XsnThvBoftiwiVhQyD4Lh6kS5AjoLLPSzSKjJU8Nx9d,False,False,0
+xStocks,SNDRx,XsTuM2zGDihYmVmFa6NPUwqZ4oD9s2nRw4ntDomkz86,False,False,0
+xStocks,SAICx,XsQiH2cq3Vfu2dxVsiNutngZHyrYZrGWBubP1Xgsj8g,False,False,0
+xStocks,G24x,XscWTDicuJBVAEdH2EFsdMuWHdXRtWc5bhGydcpMQDr,False,False,0
+xStocks,SEBx,XsbRSRuzWa2EwAsZWAQH6Xx3RGmM7AQq6GbSLPNZ4DP,False,False,0
+xStocks,SECZx,XsDa2gxAwzix7mppKAG2KmnG6wwaxxJaR8iM4Q6Qy38,False,False,0
+xStocks,STx,XsaoeXAssRPJKGjgxrDb3vJfVtzeJeW6S6ZFWjXidFV,False,False,0
+xStocks,Sx,XswCAWbHUvFTCMDU8ToocjTqnGSD9BBK4PmSCXPFeqJ,False,False,0
+xStocks,SERVx,XsWhQnfiEPtK8ebLiwf8eSKGcd5eucGZ5ktsYrTbA7u,False,False,0
+xStocks,SVTx,Xs1V7BHojsDUQiNhsSm8TKpEyYrmox2gCzFUJ7b4t4q,False,False,0
+xStocks,SNx,Xs6Bdc9N4LM1ksoDuQigXwr8kc4Tt6fAJU2LZ71yFbK,False,False,0
+xStocks,SHELx,XsZY1Ta5ubY2ohQT94HNDNADiHUvyeSQX1RkTV8omx8,False,False,0
+xStocks,FOURx,Xs73U8XLrpGFbYRuu7kfWKwdS6Mb5JAL8vrWAPjgq6w,False,False,0
+xStocks,SHOEx,XsW3j1wpNatuFdvkJVcSNsTzaDTDcSK4ytoAefKVWji,False,False,0
+xStocks,SHOPx,XsRN7n3AZDs577pgQSGbrbgznY5T9xERcjr4dK6vHnX,False,False,0
+xStocks,ENR.DEx,XsBhqaPj2vtFEo6QRRTZLdSK7eQNwpir9MMwGYugebL,False,False,0
+xStocks,SHLx,Xsfajego8zcJJb8hW6UEKEGKajpgfSiAGgviXdqmxSn,False,False,0
+xStocks,SIEx,XsVBR2tUvSevnDpwctEEGbnLD1XuXFEkCHDzqAL5dBE,False,False,0
+xStocks,SLGNx,Xsf6vSMm9KvwGvWS3EoKHrzKU46sM64b3msNA3nzjKR,False,False,0
+xStocks,SIMOx,XsC6bBzDDABjHhKmUAxx7THK4jF5zbJgPA3kVox5okM,False,False,0
+xStocks,SSDx,Xsk6RCQbYdzpTwyWLuNGS5yd3Fs5eGHqfeyCLzyoYmm,False,False,0
+xStocks,SIRIx,Xs7AiyofP8HwH83zegyMBDMrkFFFM3nfAjF2Ge1rZMu,False,False,0
+xStocks,SITEx,XsCgPc6bPsxdqQGGVLHMJ5MM3X32r7VjR6ZsCi1PvzW,False,False,0
+xStocks,SITMx,XsRuL9oMSNpHehUVP1DQCphXVeQ5gRr1oiRo2cRKbz7,False,False,0
+xStocks,SWKSx,Xs6nGsox15dEqC77pSRsBUHhSoTuG4M9o5rK92GyHhM,False,False,0
+xStocks,SLBx,Xssse6ey1U1D1NNbJHvep6MpvL16D4dqigsguvLGQqF,False,False,0
+xStocks,SLMx,Xs98dU7JuRDQXH3ywh8eNEFKMEEwNc1NSTf8Bc7R5z6,False,False,0
+xStocks,SN.GBx,XsWYNagePVR7FDVei6E5xirRMKnRCxhUvKzDYwVzPzM,False,False,0
+xStocks,SFDx,XsRduxXoGwvv3TLbfTNW4scDMum99BxFQTRcuASdnn6,False,False,0
+xStocks,SMIN.GBx,XspAgeHZ7DAtDP9Y3t56sTpuhCFY1GafqstYjcu13f7,False,False,0
+xStocks,SWx,Xs2p9MnR8wGJHUwtFu86KBHCzDcZJHufCCALZQfU7ty,False,False,0
+xStocks,SRG.ITx,XsMDVr6KCH4EFoBnwPFUibztsVeNWLZHjaLkJrMpt3Y,False,False,0
+xStocks,SNAPx,XsSE8X3ZCzVi4r6nebtfT5xHAcpwTqwXNzXRSDYjynX,False,False,0
+xStocks,GLE.FRx,XsufreT4h5jMjPU5urLyujgmAGcnwaQFjaRkPv8QEwY,False,False,0
+xStocks,SCT.GBx,Xsb8yBrDit2zkPSgWQtddBZPJz5Mzi4fWqjd1k6Vhq5,False,False,0
+xStocks,MWHx,XsuHF4oEB9BJvgkV5XW9vCbE9tUUkkjFEzzG8n3gYjP,False,False,0
+xStocks,SOLVx,XsKRpHRUmJ6Lmfyov4sJ5KdEPBgiT2jVt2Qk9eaTaTc,False,False,0
+xStocks,SONx,XsDUktmePB9gzbZF2gNa2HDyLnv16HcrJX4SiEc5mDg,False,False,0
+xStocks,SONYx,XsEKTjrrYD3Yni2CEPZUn1H4wKsSXpZc8hBQLFy54TR,False,False,0
+xStocks,SHCx,Xs8gbrZZgq9mu7gkBhziWsUxzK4NxLbjUr4MbG24Khq,False,False,0
+xStocks,SOUNx,XswM1GWRLNrUQWCXrcJDpwzpTFnzgB5U1NNpLGzTm1s,False,False,0
+xStocks,SSBx,XsTTM11UJQyneyFFY4jcwxqp7PjqEZU33N3FPDemKuT,False,False,0
+xStocks,SPHRx,XsRyxhErkd36CqMefXAqcFgcR2q4rPtrxXV72yJMg51,False,False,0
+xStocks,SPX.GBx,XsiMJ43LZ4dLS1G6SSdeW7aDQnoECuKBQkobnheRrdV,False,False,0
+xStocks,SPOTx,Xss3SfGpiR5nhJYsJ7gdd1qiNGxcsr5NX78rmGBDtND,False,False,0
+xStocks,URNMx,Xst3tzrmqjzvGXZz2eE2h8CWWWxy4wzp6mXvTuG5Tqt,False,False,0
+xStocks,SFMx,Xs4UYArNzo632wX8KUChpmS2PLU9fHskMyEpR8KC4Wp,False,False,0
+xStocks,SPXCx,XsMnix8kbE6B6q6VDNTDizLCCP2WpYPj4vtFpumqFFG,False,False,0
+xStocks,SSEx,XshHCWPTRVkNuNc7bqfdw9PzBZzrted9u8YQwdkw49e,False,False,0
+xStocks,STJ.GBx,XsfTAA7bScmYWJS3eCJ7exrDqUNtD9TjtZkKXWWSyZK,False,False,0
+xStocks,STAGx,Xs96AnSiL4zTcT6VSU95NNvr1SuaD8kaKCeUkxZ2GaX,False,False,0
+xStocks,STANx,Xs48goZtbChFs5wZtcypPZQHh9WmTRqzkqante4qSB5,False,False,0
+xStocks,SAROx,XsScSiWdZBvumincHmN2Prz9TFHgwojNh8g7BTWV2AR,False,False,0
+xStocks,STWDx,XsWvqdKgQpgcqg79bWxNz2m2tFzSfH65kgXRbvQajA5,False,False,0
+xStocks,SRLNx,Xs1egmUB8TwkbLYcCiBL4jW2fkiXJWsc1w5VQCicN8K,False,False,0
+xStocks,XLVx,XsoRzfxCbygPoqB1D8pBqo95VpcP9fwMo7cLHkTuHnV,False,False,0
+xStocks,XBIx,XsNG7S8TMR3Xqa86GHjgtM8gj6Jkt8f62EvtG29B5yc,False,False,0
+xStocks,STEx,Xs2HTHR5KBVGz9HS1iMakbTs1zXZVRuaLDMApPbabwW,False,False,0
+xStocks,STMMIx,XsWFsv79eytB6eVGK97kSKSrTuWzcpDnTibn9H8N9Fb,False,False,0
+xStocks,STRKx,XsaQGz41BEQkS9xAB44uvUtuXcdLJAXEU1dogEzWMZ8,False,False,0
+xStocks,SMMTx,XsTHNHk6EWxKHz8dJA2fjJobc9HT16kn4bkFTR27Wfg,False,False,0
+xStocks,SUNBx,Xs1WLANCNaqzUa3Rtwh9nMA9Z1DKu8NhYokm9Av4wrR,False,False,0
+xStocks,SY1x,XsBDbxRzdmvAxVQjPwxw3BmfFK1LomaWrWFtfhNFs5o,False,False,0
+xStocks,TMUSx,XswCi2U1G6Ppbw1QhG45yKb8UKuR1FKLJrquv2FZSD4,False,False,0
+xStocks,MSTUx,XsiSfpU85Ee2YzXrprD6eNpdp8oo4eQMd7zPbqbAXSS,False,False,0
+xStocks,TNGXx,XsMD39vkTVERi6vDmdr6VatnA8sruyVY6YdrfFz3p1c,False,False,0
+xStocks,TW.GBx,XsJAv8xheV7udiAeM8DNduVAe4bg1s1SLp3uzJsCCvG,False,False,0
+xStocks,FTIx,XsoPv7MccAc4Zf1irRh3NLCSP59XMTaudu8ucRQR7S8,False,False,0
+xStocks,TFXx,XsEyZwvpA2zc4k1Ny9hpWx8BS5pMuHvxQEx7xejNNS2,False,False,0
+xStocks,TEFx,Xszk5DEpbPsFaqHJKR7ScBye5HwxxyxV9kmmVUvhTmD,False,False,0
+xStocks,TRN.ITx,XsufpvQoakVbm1ZNJEQzsw8uoSJvmC1b5S1ddysxbEH,False,False,0
+xStocks,TSCO.GBx,XsuvquK96tF2uby3f6KaTCcAVTZtv6MUkdbzhPYQ1Zr,False,False,0
+xStocks,TTEKx,XsTfmEKfTedkMBNHacwmSutBG6dU8xGf5ycZemMNVf9,False,False,0
+xStocks,TFSLx,XspCw9L4DYcvE47p2NdNnpkkcPVwPRLZFXJWKrREDhQ,False,False,0
+xStocks,HOx,XsJS9S85GVheT49XJ44PDiL2N2mUL6Sn9P1HgNePavP,False,False,0
+xStocks,AESx,XsEbV5ZDQvZP2Vifccymr8iaULJkJVZCPuQxnEFxvTh,False,False,0
+xStocks,CPBx,XsCd1pXsmVgiacWR4oVuEghamgHPisFZmA5RdNs2NLM,False,False,0
+xStocks,THGx,XsdYFuC7QG4Daz8DAGzaQ9SXn1jt17Cwzm2vy7dKxty,False,False,0
+xStocks,MIDDx,XsKAtVVG5FaoF9kvphYgy19V6GTeHcisC92u6fJPZKW,False,False,0
+xStocks,MOSx,XsPti6oM1EuvpHdSxab8hTbiAtdye8ic7Zxobua3cdo,False,False,0
+xStocks,SMGx,XsC3fctdzN39quJqAbzTEw4ws9PktfuAisfci6orzPG,False,False,0
+xStocks,TKRx,Xsxaxh59eNA2Rx87bKr7RCXEdbNVt6XrUK7ytPJ1g92,False,False,0
+xStocks,TTCx,XsMH6kZHMnxM8UGvHzwyqwhAfARRFecitV81gyd7sDR,False,False,0
+xStocks,TTDx,XsMheFQzTi63hVQDGnGeyrspB5Fn3mjJyXygaJCkMo9,False,False,0
+xStocks,WUx,Xst6ibTWSE6QtMBFKs9M3DT9yK7m81i7FNauAtZy9GZ,False,False,0
+xStocks,THOx,XsEbxUtW2ync8xuZKpWskCqs64iEY8tBRP2ehrHaCdf,False,False,0
+xStocks,TKOx,XsTSUDFMukRGiSzCg79RNWXQbmCbBNZisW4GcDXhboo,False,False,0
+xStocks,TTEx,XscDu6syCEq5cJ3mYL9hUMUct7YsWjmy8nddGNXmVtS,False,False,0
+xStocks,TSEMx,XsCMQxyd94mNDqb9uXoxLh6hNFFcBygdBYerEKp2LZy,False,False,0
+xStocks,TCAPx,XsreDw9sQZQzvMUbgAkdGvk9JD1A4q8Sbfb1pq8Zxcr,False,False,0
+xStocks,TPGx,XsFV5inndQLJnS5EMmjVMh7bJsqJgTYHY2pJGBC9ceo,False,False,0
+xStocks,TTx,XszyRH55GaDt8vYFw8p7KaLT8pedveg4B1QWcxy6VBV,False,False,0
+xStocks,TNLx,XsznTdii8W2dPYRdHS9FoLiTT2knkty4CfkBLxRfWiA,False,False,0
+xStocks,TREXx,XsKkwEmc69VUFMAGPQ8eoxK5d6qyTESzTXjccS6Mpyi,False,False,0
+xStocks,TBCHx,XsShxBQRsF9JD2RoUbdDbKp2ZL36VfZaepGts9zLxti,False,False,0
+xStocks,UCB.BEx,XswnUJwf8urHMQ9qBJdtjwz95MkKZB3cBancY6JoXVZ,False,False,0
+xStocks,UGIx,Xs4N372jzRFLH5cUatRnbnyFEPC7KpEjZQQtyUsuzTe,False,False,0
+xStocks,PATHx,Xs2Gj37vGmjQKW82m7GiuHmZwcY21xyFNCdCqC9n8pQ,False,False,0
+xStocks,UCGx,XsoXAufDfjU96wcWwS5oRsdz7rfpBPgC1wiuEcLjNVY,False,False,0
+xStocks,ULVRx,XsNrNxXBab5oRAUnN9u2YzJzhJjLCo6YeJVcCEttL7V,False,False,0
+xStocks,UMCx,XsGoX8SRNVheDm4jUCYRxzxQeEtSMsEy9GkCV9uuSEX,False,False,0
+xStocks,USOx,XsXJBom7kFSxA6hc2ArzUwe6o6zyRU1AdHTfvev1HkG,False,False,41
+xStocks,UU.GBx,XsSZEaqC9B6ac1aAYnNSXWUS1moV2MCYQMTFo6Cv7s9,False,False,0
+xStocks,OLEDx,XsWLRfBDFbLNoyJVWqAZxxXBW6dwfWEqFUkrSwjFsWh,False,False,0
+xStocks,UHSx,XssEbaN7CVuJer4MUaM1wXF8Skfq3tttrWarfyNSpT8,False,False,0
+xStocks,UMGx,XsmGK6MDigvFPVnWoPVXf1oABuz5V5HjSHdS5BCtmmo,False,False,0
+xStocks,UWMCx,XsnxBb5gE5FL1onApUD67qSC1QyNd2uk5A9QEEnSB5S,False,False,0
+xStocks,MTNx,XsWUZviERcPDRqs1DTAdeo26HRKZaZXPSBVz7t3euzR,False,False,0
+xStocks,VMIx,XsqLi5srcYHqduXPGpxp59kUYW56qYiwpLTMWp3qDiQ,False,False,0
+xStocks,VVVx,Xs8JXKkkpa58n71WSVhgrHAS9Ei3nEHBZxA9EEep88P,False,False,0
+xStocks,VELOx,XsGgFuo6ViEe9GT4QZJCkoGtu9skbti7HiDd4LBSzk2,False,False,0
+xStocks,VIEx,XsXz8umAQbhjWtBfKy6Ci1sDbPdgaaxtp55VkSy7p81,False,False,0
+xStocks,VSNTx,XsRVouvzBYxDrduqZehLAtQNpd3bwNm4VRDKNC5jXS2,False,False,0
+xStocks,VFCx,XshMhwvtaybMH4LyRjwMCWhkjvj3EVmQ7QtNCEzHHc5,False,False,0
+xStocks,VIAVx,Xsy8kJEvQN3B29UhEo1LXQdYCTo7egp5cayp1cnBWmf,False,False,0
+xStocks,VICRx,XsrdBxdbyFTuZzQLs6isMzWAFiLVHdAzBA3mx5zVoyN,False,False,0
+xStocks,VKTXx,XsmcdVTUYurvhedtfTjum1rRz879G8fJS9Yf2ekW7PL,False,False,0
+xStocks,DG.FRx,Xs1wXKkamrcVCAhf3V9nej43Ew278Szc55zKUxJHYvN,False,False,0
+xStocks,VIRTx,XsvgYWJ7rPaTq2YLULnFUuTPwvdGiAUwjpsEZ2tXzWD,False,False,0
+xStocks,VODx,XsPfiLnSyYwDLytKxdp5N8PsEPV3jV6GCPuhacgz5it,False,False,0
+xStocks,VOW3x,XsLuVRftATQL3DgdBDYLqTAym468XKgrn27KUQdjbwT,False,False,0
+xStocks,VNAx,XsjE52BSDy41aqcfSaAy7Cy6dgqvmdpJY1cBgLVtdFh,False,False,0
+xStocks,VNTx,XsiyAZHVdeAqUTKwuq8M13JXDuGhkVatqM2F15YPkib,False,False,0
+xStocks,VNOx,Xs6TckdNSnYR3wD9bksu5rJFaA6VZi2LKtdE9k8WVuk,False,False,0
+xStocks,VOYAx,XshWbRxDTh2F3eKm7AMS8Zc5A6jArvAB4kWwvsWMZG8,False,False,0
+xStocks,WBDx,XsZUSqxAXKJkEimvD4CoVvEb4WUC92TFgj5zRtBxFeL,False,False,0
+xStocks,WFRDx,XsCvB86pzRAPxG7kwaJTdvyL5TxejbuPV8ScAwfzvJr,False,False,0
+xStocks,WEIRx,XsGWxUfzgE1Qq7eXjpeQwHC2TsgKzTXo5tXcsg9KRRd,False,False,0
+xStocks,WALx,XsinBeptgdcLzGnrtH7s4gXjCJFK5HXdZA34oZgTHpm,False,False,0
+xStocks,WLKx,XsCxYs2GRRooPAQW45bwpz1eKoeC98WGjM1cbVA7LZv,False,False,0
+xStocks,WEXx,XsaPZwhrfPmZSv1QaTav8UXWGxpQeYVNBRg1hKE5qNx,False,False,0
+xStocks,WHRx,Xs5MNHrDqSfAJCzcZrPZSp3eR3yYrpCSGQcYyHRWUQE,False,False,0
+xStocks,WTBx,XsPrcE2hM5cZP97YfxxEbtwHSyFGNtA8QmDCoiYsBNL,False,False,0
+xStocks,WTMx,XsRZKupieoZKNjma6PekhfD49rTr8Jb9pfqWF1SfLqC,False,False,0
+xStocks,WTWx,XsbkEG4hDnNbTAA5DNDaLG9jYPMTK9q19CuNuzhRR8b,False,False,0
+xStocks,WSCx,Xs14a6vJ4LT5imDZ8cf3Rvf7ULAKnYPmykKbnQktZgY,False,False,0
+xStocks,WINGx,XsgZpBWek5D1KENwnJjP79KEWa7jbzVhoCqMVpqY5Qz,False,False,0
+xStocks,WTFCx,Xs4X3RMBQ8GB8JQybVxsJvbJkvcH6B3tok95WNDMdfy,False,False,0
+xStocks,USFRx,Xs3vvmDWbAv1fJQrDSUSXvuTYJwVTDRPnzPDVgr9oMC,False,False,0
+xStocks,WKHSx,Xs3p154XQZvohU4WGF7hMkHhZqxTxfMvPeMbxXyNwWJ,False,False,0
+xStocks,WPPx,Xs2ZYqqYG6xgBsRBw8Rhn9rCVggLitQMnW8KFKgxAVB,False,False,0
+xStocks,WHx,Xs86jCMxhL5uDE4mVyp8dvj8ABJn6Bz1gMzp32swHow,False,False,0
+xStocks,WYNNx,XszWKJZXinLfmWfJv2LT1NtMW63RL9HAoMdXcbqxgqv,False,False,0
+xStocks,XEx,XsQ2Jtw4SLMWmSwAuTspoDvGoAiR2iFA2JQNNxh9WPQ,False,False,0
+xStocks,4GLDx,Xsi8u83ksBM5BgTDxVnF859vu9MreoaNqAnoawMVESg,False,False,0
+xStocks,XPx,Xshu7bnG9vHqcb1Mx4YCNZipqVJrBfPL9Ka6o7UGCZo,False,False,0
+xStocks,XPOFx,Xs8wJQMzTe9wnwdvZwtEVm7BrFER3NUhAm8ZxKShZAL,False,False,0
+xStocks,YETIx,XszkVkR1etQRYCTuyiojGiP8i31nphC89w5KVTp98TX,False,False,0
+xStocks,ZAL.DEx,Xs3Ua6kidjrV2EApMQMhNVnMfaumDXY7ZGWxwKfVtyP,False,False,0
+xStocks,ZBIOx,XspQTMQE2nY6FcxsvVssRsg4BFxgooe5ejFMC43RE5H,False,False,0
+xStocks,ZJINNOx,XsqTazuCbA9qVFwqEGCo3znjtgDjtrTftpHohpDG54a,False,False,0
+xStocks,Zx,XsYo1hFTUk7pU4GdYxu67sEEHcw8CvdgkPzF9dRXqyh,False,False,0
+xStocks,ZIONx,XsXLfDeVs5gvyBfJZjwXS3kX4Q45s5SEQzGr24ngA6j,False,False,0
+xStocks,GTMx,XsxSVtNag61UvojU8DaAU2SfvtGU95PiCwA2p9U5SzG,False,False,0
