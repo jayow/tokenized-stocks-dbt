@@ -2,9 +2,9 @@
 
 Steps (run in this order, with `dbt build` between them, see Makefile):
   refs          coins list, top 1000 markets, category members, onchain networks
-  pools         pools for every (coin, network) in intermediate.int_token_chain_addresses
+  pools         pools for every (coin, network) of the history set (int_universe.in_history_set)
   ohlcv         daily OHLCV for every pool in intermediate.int_tracked_pools (--backfill pages to pool creation)
-  market_chart  total volume across all venues for every coin in intermediate.int_universe
+  market_chart  total volume across all venues for every coin in the history set
   snapshot      24h snapshots that have no history in the API, saved daily so history builds up:
                 CEX and DEX tickers per coin, GeckoTerminal 24h volume per token and network (all pools),
                 and exchange details (centralized or not) for every exchange seen in the tickers
@@ -71,7 +71,8 @@ def pools(con, args):
     rows = raw.query(con, """
         select a.coingecko_id, a.network_id, a.token_address
         from intermediate.int_token_chain_addresses as a
-        inner join intermediate.int_universe as u using (coingecko_id)""")
+        inner join intermediate.int_universe as u using (coingecko_id)
+        where u.in_history_set""")
     only = coin_filter(args)
     rows = [r for r in rows if not only or r["coingecko_id"] in only]
     print(f"pools: {len(rows)} coin/network pairs")
@@ -149,7 +150,7 @@ def ohlcv(con, args):
 
 
 def market_chart(con, args):
-    coins = [r["coingecko_id"] for r in raw.query(con, "select coingecko_id from intermediate.int_universe")]
+    coins = [r["coingecko_id"] for r in raw.query(con, "select coingecko_id from intermediate.int_universe where in_history_set")]
     only = coin_filter(args)
     coins = [c for c in coins if not only or c in only]
     print(f"market_chart: {len(coins)} coins")

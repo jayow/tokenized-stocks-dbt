@@ -1,5 +1,8 @@
--- Coins we track: on Solana plus at least one other chain and in the top 1000 by market cap,
+-- Coins we track: every coin on Solana plus at least one other chain, any market cap,
 -- plus every Sunrise listing with an origin chain (Solana-native launches are left out).
+-- in_history_set marks the coins whose pool candle history we pull (top 1000 by market cap and
+-- Sunrise listings). Pulling candles for every pool of every coin would exceed the API budget;
+-- the daily 24h snapshot covers the whole universe.
 with latest_markets as (
     select *
     from {{ ref('stg_coins__markets') }}
@@ -28,9 +31,10 @@ select
     s.coingecko_id is not null as is_sunrise_listing,
     s.listing_date as sunrise_listing_date,
     s.origin_chain as sunrise_origin_chain,
-    s.bridge_route as sunrise_bridge_route
+    s.bridge_route as sunrise_bridge_route,
+    s.coingecko_id is not null or coalesce(m.market_cap_rank <= 1000, false) as in_history_set
 from chains as c
 left join latest_markets as m on m.coingecko_id = c.coingecko_id
 left join sunrise as s on s.coingecko_id = c.coingecko_id
 where s.coingecko_id is not null
-   or (c.on_solana = 1 and c.network_count >= 2 and m.market_cap_rank <= 1000)
+   or (c.on_solana = 1 and c.network_count >= 2)

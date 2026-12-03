@@ -61,7 +61,7 @@ Staging (views):
 
 Intermediate:
 1. int_token_chain_addresses: coin to (network, address), Sunrise mints override CoinGecko where missing.
-2. int_universe: coins on Solana plus at least one other chain with DEX data (top 1000 by market cap, plus all Sunrise listings).
+2. int_universe: every coin on Solana plus at least one other chain, any market cap, plus all Sunrise listings (about 1,900 coins). in_history_set (top 1000 by market cap plus Sunrise, 174 coins) limits the pool candle history pulls to what the API budget allows; the daily 24h snapshot covers the whole universe.
 3. int_tracked_pools: top pools per token and network, the list Python uses for OHLCV calls.
 
 4. int_token_group: Tokenized stocks, Stablecoins, Other RWA or Crypto, from CoinGecko categories (seed `token_group_categories.csv`) with hand-checked exceptions in `token_group_overrides.csv`.

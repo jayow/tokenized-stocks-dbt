@@ -19,7 +19,7 @@ with pools as (
     from {{ ref('stg_onchain__token_pools') }} as p
     inner join {{ ref('int_token_chain_addresses') }} as a
         on a.network_id = p.network_id and a.token_address = p.token_address
-    inner join {{ ref('int_universe') }} as u on u.coingecko_id = a.coingecko_id
+    inner join {{ ref('int_universe') }} as u on u.coingecko_id = a.coingecko_id and u.in_history_set
 )
 
 select
