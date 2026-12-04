@@ -35,3 +35,10 @@ models:
         tests: [unique, not_null]
       - name: asset_id
         tests: [not_null]
+
+  - name: int_pool_tokens
+    description: Pools holding a tracked token per snapshot day, with the real-pool and broken-pool flags.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, network_id, pool_address, coingecko_id]

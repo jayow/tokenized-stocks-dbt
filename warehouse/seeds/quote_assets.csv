@@ -1,0 +1,17 @@
+coingecko_id,kind
+usd-coin,stablecoin
+tether,stablecoin
+binance-bridged-usdt-bnb-smart-chain,stablecoin
+binance-bridged-usdc-bnb-smart-chain,stablecoin
+global-dollar,stablecoin
+usdt0,stablecoin
+usd1-wlfi,stablecoin
+jupusd,stablecoin
+wrapped-solana,native
+solana,native
+wbnb,native
+binancecoin,native
+weth,native
+ethereum,native
+robinhood-wrapped-eth-robinhood-chain,native
+binance-peg-weth,native

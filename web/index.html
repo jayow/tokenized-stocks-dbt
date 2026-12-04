@@ -68,6 +68,17 @@ h1 { font: 700 30px/1.15 var(--display); letter-spacing: -.02em; margin: 2px 0 4
 .scopes { display: flex; gap: 6px; flex-wrap: wrap; }
 .scopes .btn { margin-top: 0; padding: 5px 12px; }
 .scopes .btn.on { border-color: var(--ink); }
+.vt { display: grid; grid-template-columns: minmax(120px, 1.2fr) repeat(3, minmax(0, 1fr)); gap: 0; font-size: 14px; }
+.vt > div { padding: 9px 10px; border-bottom: 1px solid var(--grid); }
+.vt .h { font-size: 11.5px; color: var(--ink-3); letter-spacing: .04em; text-transform: uppercase; }
+.vt .r { text-align: right; }
+.vt .r b { font-weight: 600; }
+.vt .r small, .fine { display: block; font-size: 12px; color: var(--ink-3); }
+.vt i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.fine { margin: 10px 0 0; max-width: 760px; }
+.hchart { margin-top: 22px; }
+.hchart svg { width: 100%; height: 150px; display: block; }
+.hchart .ax { font-size: 11px; fill: var(--ink-3); }
 
 /* stacked venue bar */
 .tall { display: flex; gap: 2px; height: 34px; }
@@ -146,6 +157,8 @@ footer p { margin: 0; }
   .search { width: 100%; }
   .cmp { grid-template-columns: 1fr auto; }
   .cmp .tall { grid-column: 1 / -1; }
+  .vt { grid-template-columns: minmax(90px, 1fr) repeat(3, minmax(0, 1fr)); font-size: 13px; }
+  .vt > div { padding: 8px 4px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
@@ -180,10 +193,19 @@ footer p { margin: 0; }
       <div class="cmp" id="cmp"></div>
       <div class="legend" id="hero-legend"></div>
     </div>
+    <div class="card" style="margin-top:20px">
+      <p class="eyebrow">By venue · stocks on Solana, whole market below each figure</p>
+      <div class="vt num" id="venues"></div>
+      <p class="fine">Liquidity: on DEXes, the money in real pools (paired with a stablecoin, a native coin or another stock token; memecoin pools and broken pools left out). On CEXes, ±2% order book depth. Different measures, shown side by side, never converted. Holders: token holder accounts summed across tokens, so a wallet holding two issuers' tokens of one stock counts twice.</p>
+    </div>
   </section>
 
   <!-- Tier 2: who and where -->
-  <section aria-label="Issuers and chains">
+  <section aria-label="Sectors, issuers and chains">
+    <div class="card" style="margin-bottom:16px">
+      <p class="eyebrow">Sectors · stocks on Solana, all venues</p>
+      <div class="bl num" id="l-sectors"></div>
+    </div>
     <div class="pair">
       <div class="card">
         <p class="eyebrow">Issuers · whole market, all venues</p>
@@ -209,6 +231,8 @@ footer p { margin: 0; }
     <div class="chips" id="d-chips"></div>
     <div class="mini num" id="d-mini"></div>
     <div class="tall" id="d-bar"></div>
+    <div class="mini num" id="d-liq"></div>
+    <div class="hchart" id="d-holders"></div>
     <div class="three">
       <div><h3>CEXes</h3><div class="bl num" id="d-cex"></div></div>
       <div><h3>DEX chains</h3><div class="bl num" id="d-chains"></div></div>
@@ -235,6 +259,8 @@ footer p { margin: 0; }
         <li>CEX volume: CoinGecko tickers on centralized exchanges, minus stale or anomalous ones. Never total minus DEX.</li>
         <li>Grouping: CoinGecko's own /rwas data. Every issuer's token for a stock counts toward it.</li>
         <li>Scope: stocks with at least one issuer's token on Solana. Every other stock and ETF in CoinGecko's /rwas is tracked too, as the whole market to compare against. One snapshot daily, just after 00:00 UTC.</li>
+        <li>Liquidity: DEX reserves in real pools (GeckoTerminal pools of every token with over $1,000 in pools) and CEX ±2% depth (CoinGecko tickers). Holders: GeckoTerminal weekly holder counts since launch, for every token with DEX volume or reserves.</li>
+        <li>Sectors: CoinGecko's own types (Stock, ETF, Pre-IPO).</li>
         <li>Raw volume, no wash filter. Depth (CEX ±2%) and pool reserves (DEX) are different measures, shown side by side.</li>
       </ul>
     </details>
@@ -275,7 +301,14 @@ const VENUES = [
 ];
 
 const state = { query: "", scope: "solana", sort: "total", dir: -1, showAll: false, token: null };
-let TOKENS = [], CHAINS = {}, CEX = {}, WRAPPERS = {}, LEAGUE = { issuers: [], chains: [] }, META = {}, MARKET = {};
+let TOKENS = [], CHAINS = {}, CEX = {}, WRAPPERS = {}, LEAGUE = { issuers: [], chains: [] }, META = {}, MARKET = {}, BUCKETS = {}, HOLDERS = {};
+const BK = [["solana_dex", "sol"], ["other_dex", "oth"], ["cex", "cex"]];
+const B = (scope, level, key) => BUCKETS?.[scope]?.[level]?.[key] || {};
+const num = n => n == null || isNaN(n) ? "–" : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1) + "K" : String(Math.round(n));
+const holdersOf = id => { const a = B("all", "asset", id); return (a.solana_dex?.h || 0) + (a.other_dex?.h || 0); };
+const reservesOf = id => { const a = B("all", "asset", id); return (a.solana_dex?.l || 0) + (a.other_dex?.l || 0); };
+const liqRows = x => BK.map(([b, k]) => ({ label: (b === "cex" ? "CEX ±2% depth" : VENUES.find(q => q.key === k).name + " reserves"), value: usd(x[b]?.l), color: VENUES.find(q => q.key === k).color }))
+  .concat([{ label: "Holders (onchain)", value: num((x.solana_dex?.h || 0) + (x.other_dex?.h || 0)) }]);
 
 /* ---------- tooltip ---------- */
 const tip = $("tip");
@@ -346,7 +379,7 @@ function barList(box, rows, { head, limit = 8, moreLabel } = {}) {
 async function load() {
   const meta = await fetch("/data/meta.json").then(r => r.json());
   const V = encodeURIComponent(meta.exported_at);
-  const [tokens, chains, cex, wrappers, league, market, status] = await Promise.all([
+  const [tokens, chains, cex, wrappers, league, market, status, buckets, holders] = await Promise.all([
     fetch(`/data/tokens.json?v=${V}`).then(r => r.json()),
     fetch(`/data/chains.json?v=${V}`).then(r => r.json()),
     fetch(`/data/cex.json?v=${V}`).then(r => r.json()),
@@ -354,7 +387,10 @@ async function load() {
     fetch(`/data/league.json?v=${V}`).then(r => r.ok ? r.json() : { issuers: [], chains: [] }),
     fetch(`/data/market.json?v=${V}`).then(r => r.json()),
     fetch("/status.json").then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch(`/data/buckets.json?v=${V}`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+    fetch(`/data/holders.json?v=${V}`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   ]);
+  BUCKETS = buckets; HOLDERS = holders;
   TOKENS = tokens.filter(t => (t.total_24h || 0) > 0); CHAINS = chains; CEX = cex; WRAPPERS = wrappers; LEAGUE = league; META = meta; MARKET = market;
   const ts = (market.all || market).window_end_at;
   $("stamp").replaceChildren(el("i"), document.createTextNode(`Snapshot ${fmtTs(ts)}`));
@@ -408,14 +444,38 @@ function renderMarket() {
     tallBar(bar, x, `${label}, last 24h`);
   }
   legendInto($("hero-legend"));
+  renderVenues();
+}
+
+function renderVenues() {
+  const S = B("solana", "market", "all"), A = B("all", "market", "all"), box = $("venues");
+  box.replaceChildren();
+  for (const h of ["Venue", "Volume 24h", "Liquidity", "Holders"]) box.append(el("div", { class: "h" + (h === "Venue" ? "" : " r") }, h));
+  const cell = (main, sub, note) => { const d = el("div", { class: "r" }); d.append(el("b", {}, main)); if (note) d.append(el("small", {}, note)); d.append(el("small", {}, sub)); return d; };
+  for (const [b, k] of BK) {
+    const q = VENUES.find(v => v.key === k), s = S[b] || {}, a = A[b] || {};
+    const name = el("div"), i = el("i"); i.style.background = q.color; name.append(i, document.createTextNode(q.name));
+    box.append(name,
+      cell(usd(s.v), `whole market ${usd(a.v)}`),
+      cell(usd(s.l), `whole market ${usd(a.l)}`, b === "cex" ? "±2% depth" : `reserves, ${num(s.pools)} pools`),
+      b === "cex" ? cell("–", "custodial, not onchain") : cell(num(s.h), `whole market ${num(a.h)}`));
+  }
 }
 
 /* ---------- tier 2 ---------- */
 function renderLeague() {
+  const sectors = Object.keys(BUCKETS?.solana?.sector || {}).map(k => {
+    const x = BUCKETS.solana.sector[k], v = { sol: x.solana_dex?.v || 0, oth: x.other_dex?.v || 0, cex: x.cex?.v || 0 };
+    v.tot = v.sol + v.oth + v.cex;
+    return { name: k, value: v.tot, note: `${Math.max(...BK.map(([b]) => x[b]?.assets || 0))} stocks`,
+      segs: VENUES.map(q => ({ v: v[q.key], color: q.color })), tipTitle: `${k} · stocks on Solana`, tipRows: venueRows(v).concat(liqRows(x)) };
+  }).sort((a, b) => b.value - a.value);
+  barList($("l-sectors"), sectors, { limit: 5 });
+
   barList($("l-issuers"), LEAGUE.issuers.map(r => {
     const v = { sol: r.sol, oth: r.oth, cex: r.cex, tot: r.total };
     return { name: r.issuer, value: r.total, note: `${r.stocks_traded} stocks`,
-      segs: VENUES.map(q => ({ v: v[q.key], color: q.color })), tipTitle: r.issuer, tipRows: venueRows(v) };
+      segs: VENUES.map(q => ({ v: v[q.key], color: q.color })), tipTitle: r.issuer, tipRows: venueRows(v).concat(liqRows(B("all", "issuer", r.issuer))) };
   }), { limit: 8, moreLabel: rest => `+ ${rest.length} more issuers, ${usd(sumBy(rest, r => r.value))}` });
 
   barList($("l-chains"), LEAGUE.chains.map(c => ({
@@ -455,6 +515,17 @@ function renderDetail() {
   cell(usd(v.tot), "total, 24h");
   for (const q of VENUES) cell(usd(v[q.key]), q.name, q.color);
   tallBar($("d-bar"), v, `${sym(t)}, last 24h`);
+  const x = B("all", "asset", t.asset_id), liq = $("d-liq"); liq.replaceChildren();
+  const lcell = (val, label, color) => {
+    const d = el("div"), l = el("div", { class: "l" });
+    if (color) { const i = el("i"); i.style.background = color; l.append(i); }
+    l.append(document.createTextNode(label)); d.append(el("div", { class: "v" }, val), l); liq.append(d);
+  };
+  lcell(num(holdersOf(t.asset_id)), "onchain holders");
+  lcell(usd(x.solana_dex?.l), "Solana pool reserves", "var(--s1)");
+  lcell(usd(x.other_dex?.l), "Other chains' pool reserves", "var(--s2)");
+  lcell(usd(x.cex?.l), "CEX ±2% depth", "var(--s3)");
+  holdersChart($("d-holders"), HOLDERS[t.asset_id] || [], sym(t));
 
   const cexList = CEX[t.asset_id] || [];
   barList($("d-cex"), cexList.map(c => ({ name: c.exchange_name, value: c.volume_usd, note: c.depth_2pct_usd ? usd(c.depth_2pct_usd) : "–",
@@ -475,6 +546,34 @@ function renderDetail() {
   }), { head: ["Issuer", "", "Vol", "Share"], limit: 7, moreLabel: rest => `+ ${rest.length} more, ${usd(sumBy(rest, r => r.value))}` });
 }
 
+// Weekly onchain holders since launch, Solana and other chains as two lines.
+function holdersChart(box, pts, title) {
+  box.replaceChildren();
+  if (pts.length < 2) { box.append(el("p", { class: "fine" }, "No holder history for this stock yet.")); return; }
+  const W = 600, H = 150, L = 6, R = 6, T = 22, Bm = 20;
+  const max = Math.max(...pts.map(p => Math.max(p[1], p[2])), 1);
+  const X = i => L + i / (pts.length - 1) * (W - L - R), Y = v => T + (1 - v / max) * (H - T - Bm);
+  const NS = "http://www.w3.org/2000/svg", mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", role: "img",
+    "aria-label": `${title} onchain holders by week: Solana ${num(pts.at(-1)[1])}, other chains ${num(pts.at(-1)[2])}` });
+  svg.append(mk("line", { x1: L, x2: W - R, y1: H - Bm, y2: H - Bm, stroke: "var(--axis)", "stroke-width": 1, "vector-effect": "non-scaling-stroke" }));
+  for (const [idx, color] of [[1, "var(--s1)"], [2, "var(--s2)"]]) {
+    if (!pts.some(p => p[idx] > 0)) continue;
+    svg.append(mk("polyline", { points: pts.map((p, i) => `${X(i)},${Y(p[idx])}`).join(" "), fill: "none", stroke: color, "stroke-width": 2, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round" }));
+  }
+  const head = el("div", { class: "legend", style: "margin:0 0 6px" });
+  head.append(el("span", {}, `Onchain holders by week, since ${pts[0][0].slice(0, 10)}`));
+  for (const [idx, nm, c] of [[1, "Solana", "var(--s1)"], [2, "Other chains", "var(--s2)"]]) { const sp = el("span"), i = el("i"); i.style.background = c; sp.append(i, document.createTextNode(`${nm} ${num(pts.at(-1)[idx])}`)); head.append(sp); }
+  const hit = mk("rect", { x: 0, y: 0, width: W, height: H, fill: "transparent" });
+  hit.addEventListener("pointermove", e => {
+    const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(pts.length - 1, Math.round((e.clientX - r.left) / r.width * (pts.length - 1))));
+    showTip(e, `Week of ${pts[i][0].slice(0, 10)}`, [{ label: "Solana", value: num(pts[i][1]), color: "var(--s1)" }, { label: "Other chains", value: num(pts[i][2]), color: "var(--s2)" }]);
+  });
+  hit.addEventListener("pointerleave", hideTip);
+  svg.append(hit);
+  box.append(head, svg);
+}
+
 /* ---------- tier 4 ---------- */
 const COLS = [
   { key: "rank", label: "#", sort: null },
@@ -483,6 +582,8 @@ const COLS = [
   { key: "split", label: "Solana share", sort: t => t.solana_share_24h ?? -1, cls: "l" },
   { key: "soldex", label: "Solana DEX", sort: t => t.sol_24h || 0 },
   { key: "cex", label: "CEX", sort: t => t.cex_24h || 0 },
+  { key: "res", label: "Pool reserves", sort: t => reservesOf(t.asset_id) },
+  { key: "holders", label: "Holders", sort: t => holdersOf(t.asset_id) },
   { key: "top", label: "Top DEX chain", sort: t => (CHAINS[t.asset_id] || [])[0]?.network_name || "", cls: "l" },
 ];
 const rowShare = (t, k) => !t.total_24h ? 0 : ({ sol: t.sol_24h, oth: t.oth_24h, cex: t.cex_24h }[k] || 0) / t.total_24h;
@@ -516,6 +617,7 @@ function renderBoard() {
     split.addEventListener("pointerleave", hideTip);
     const top = (CHAINS[t.asset_id] || [])[0];
     tr.append(el("td", { class: "rk" }, String(i + 1)), name, el("td", {}, usd(t.total_24h)), split, el("td", {}, usd(t.sol_24h)), el("td", {}, usd(t.cex_24h)),
+      el("td", {}, usd(reservesOf(t.asset_id))), el("td", {}, num(holdersOf(t.asset_id))),
       el("td", { class: "l muted" }, top ? `${top.network_name || top.network_id} ${pct(top.share_of_dex, 0)}` : "–"));
     const pick = () => selectToken(t.asset_id);
     tr.onclick = pick; tr.onkeydown = e => { if (e.key === "Enter") pick(); };

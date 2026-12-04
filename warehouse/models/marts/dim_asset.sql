@@ -11,6 +11,8 @@ select
     max(m.underlying_ticker) as symbol,
     max(m.underlying_name) as coin_name,
     max(m.asset_type) as asset_type,
+    -- sector from CoinGecko's own types: a pre-IPO RWA group with no listed stock, an ETF, or a stock
+    case when m.asset_id like '%-pre-ipo' then 'Pre-IPO' when max(m.asset_type) = 'etf' then 'ETF' else 'Stock' end as sector,
     max(n.networks) as networks,
     count(*) as wrappers,
     string_agg(distinct m.issuer, ', ' order by m.issuer) as issuers,

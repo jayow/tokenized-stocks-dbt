@@ -28,6 +28,11 @@ sources:
         description: /exchanges/{id}, latest per exchange, refreshed weekly. Used for the centralized flag.
       - name: rwas_list
         description: /rwas/list, every stock, ETF and commodity CoinGecko tracks, replaced daily.
+      - name: token_holders_chart
+        description: /onchain/networks/{net}/tokens/{addr}/holders_chart days=max, latest per token, refreshed weekly. Weekly holder counts since launch.
+        freshness:
+          warn_after: {count: 8, period: day}
+          error_after: {count: 15, period: day}
       - name: rwa_tokens
         description: /rwas/{id}?tokens=true, one row per stock or ETF, refreshed weekly. Every issuer's token for that stock.
         freshness:

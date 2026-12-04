@@ -16,3 +16,18 @@ seeds:
         tests: [not_null]
       - name: rwa_id
         tests: [not_null]
+
+  - name: quote_assets
+    description: >
+      Counter tokens that make a pool a real market for a tokenized stock: stablecoins and each chain's native or
+      wrapped native coin (picked from the counter tokens of every tracked pool, 4 Dec 2026). A pool against one of
+      these, or against another tracked stock token, counts as real. Pools against anything else (mostly memecoins
+      launched against a stock token) do not count toward reserves.
+    columns:
+      - name: coingecko_id
+        tests: [unique, not_null]
+      - name: kind
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['stablecoin', 'native']

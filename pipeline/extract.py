@@ -4,16 +4,20 @@ Steps (run in this order, with `dbt build` between them, see Makefile):
   refs          coins list, top 1000 markets, onchain networks
   rwas          CoinGecko's own stock grouping: every stock and ETF (/rwas/list) and each one's tokens from
                 every issuer (/rwas/{id}?tokens=true), refreshed weekly
-  pools         pools for every (coin, network) of the history set (int_universe.in_history_set)
+  pools         top 60 pools of every token holding over $1,000 in pools in the latest snapshot (for real-pool
+                reserves), plus every (coin, network) of the history set (for candle history, skipped with LIGHT=1)
   ohlcv         daily OHLCV for every pool in intermediate.int_tracked_pools (--backfill pages to pool creation)
   market_chart  total volume across all venues for every coin in the history set
   snapshot      24h snapshots that have no history in the API, saved daily so history builds up:
                 CEX and DEX tickers per coin, GeckoTerminal 24h volume per token and network (all pools),
                 and exchange details (centralized or not) for every exchange seen in the tickers
+  holders       weekly holder counts back to launch (/holders_chart) for every token with DEX volume or
+                reserves in the latest snapshot, refreshed when older than 7 days
 
 Usage: python pipeline/extract.py STEP [--backfill] [--coins id1,id2]
 """
 import argparse
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -59,12 +63,29 @@ def _fetch_token_pools(net, token):
     return pages
 
 
-def pools(con, args):
-    rows = raw.query(con, """
-        select a.coingecko_id, a.network_id, a.token_address
+def _active_tokens(con, min_reserve, min_volume):
+    """Tracked (coin, network, address) whose latest GeckoTerminal snapshot shows pools above the floors."""
+    return raw.query(con, f"""
+        select distinct a.coingecko_id, a.network_id, a.token_address
         from intermediate.int_token_chain_addresses as a
         inner join intermediate.int_universe as u using (coingecko_id)
-        where u.in_history_set""")
+        inner join staging.stg_snapshot__token_info as t
+            on t.network_id = a.network_id and lower(t.token_address) = lower(a.token_address)
+        where t.snapshot_date = (select max(snapshot_date) from staging.stg_snapshot__token_info)
+          and (t.reserve_usd > {min_reserve} or t.volume_24h_usd > {min_volume})""")
+
+
+def pools(con, args):
+    # Real-pool reserves need the pool list of every token with money in pools; candle history needs the
+    # history set's pools (not fetched with LIGHT=1).
+    rows = _active_tokens(con, 1000, 1e18)
+    if os.environ.get("LIGHT") != "1":
+        rows += raw.query(con, """
+            select a.coingecko_id, a.network_id, a.token_address
+            from intermediate.int_token_chain_addresses as a
+            inner join intermediate.int_universe as u using (coingecko_id)
+            where u.in_history_set""")
+    rows = list({(r["network_id"], r["token_address"].lower()): r for r in rows}.values())
     only = coin_filter(args)
     rows = [r for r in rows if not only or r["coingecko_id"] in only]
     print(f"pools: {len(rows)} coin/network pairs")
@@ -251,7 +272,28 @@ def rwas(con, args):
         pass
 
 
-STEPS = {"refs": refs, "rwas": rwas, "pools": pools, "ohlcv": ohlcv, "market_chart": market_chart, "snapshot": snapshot}
+def holders(con, args):
+    """Weekly holder counts per token since launch. GeckoTerminal updates them weekly, so a token is refetched
+    once its last fetch is 7 days old. Tokens with no DEX volume or reserves are skipped."""
+    only = coin_filter(args)
+    fresh = {r["request_key"] for r in raw.query(con, """
+        select request_key from raw.token_holders_chart where fetched_at > current_timestamp - interval 7 day""")}
+    rows = [r for r in _active_tokens(con, 0, 0) if not only or r["coingecko_id"] in only]
+    todo = sorted({(r["network_id"], r["token_address"]) for r in rows} - {tuple(k.split(":", 1)) for k in fresh})
+    print(f"holders: {len(rows)} tokens, {len(todo)} to fetch", flush=True)
+
+    def get_chart(net, addr):
+        try:
+            return [(f"{net}:{addr}", {"network": net, "token": addr, "days": "max"},
+                     cg.get(f"/onchain/networks/{net}/tokens/{addr}/holders_chart", days="max"))]
+        except cg.NotFound:
+            return []
+    for _ in _run_threads(con, "token_holders_chart", "holders", [(get_chart, n, a) for n, a in todo]):
+        pass
+
+
+STEPS = {"refs": refs, "rwas": rwas, "pools": pools, "ohlcv": ohlcv, "market_chart": market_chart, "snapshot": snapshot,
+         "holders": holders}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

@@ -28,15 +28,17 @@ def steps(mode):
         ("extract rwas", [PY, "pipeline/extract.py", "rwas"], ROOT),
         ("dbt universe", dbt + ["build", *d, "--select", "+int_universe"], ROOT / "warehouse"),
     ]
+    # Pool lists (for real-pool reserves) and weekly holder counts run in every mode.
+    out += [("extract pools", [PY, "pipeline/extract.py", "pools"], ROOT)]
     # LIGHT=1 skips the pool candle history (the bulk of the API calls) and keeps the daily 24h snapshot.
     # Use it once the free Analyst key ends and a smaller plan is in place.
     if os.environ.get("LIGHT") != "1":
         out += [
-            ("extract pools", [PY, "pipeline/extract.py", "pools"], ROOT),
             ("dbt tracked pools", dbt + ["build", *d, "--select", "+int_tracked_pools"], ROOT / "warehouse"),
             ("extract ohlcv", [PY, "pipeline/extract.py", "ohlcv", *backfill], ROOT),
             ("extract market_chart", [PY, "pipeline/extract.py", "market_chart"], ROOT),
         ]
+    out += [("extract holders", [PY, "pipeline/extract.py", "holders"], ROOT)]
     out += [
         ("dbt source freshness", dbt + ["source", "freshness", *d], ROOT / "warehouse"),
         ("dbt build", dbt + ["build", *d], ROOT / "warehouse"),

@@ -25,6 +25,8 @@ select
     d -> 'attributes' ->> 'symbol' as symbol,
     cast(d -> 'attributes' -> 'volume_usd' ->> 'h24' as double) as volume_24h_usd,
     cast(d -> 'attributes' ->> 'total_reserve_in_usd' as double) as reserve_usd,
+    try_cast(d -> 'attributes' ->> 'fdv_usd' as double) as fdv_usd,
+    try_cast(d -> 'attributes' ->> 'market_cap_usd' as double) as market_cap_usd,
     fetched_at
 from tokens
 qualify row_number() over (

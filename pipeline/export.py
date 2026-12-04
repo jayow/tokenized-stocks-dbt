@@ -7,6 +7,9 @@ Writes to $SITE_DIR/data/:
   chains.json            per asset, DEX volume by network in the latest 24h snapshot
   cex.json               per asset, CEX volume and 2% depth by exchange in the latest 24h snapshot
   market.json            latest 24h split for two scopes: solana (stocks with a Solana token) and all (whole market)
+  buckets.json           volume, liquidity and holders per venue bucket, per scope, level (market, sector, issuer,
+                         asset) and key, latest 24h snapshot
+  holders.json           per asset, weekly holder counts on Solana and on other chains since launch
   meta.json              when this export ran and the latest day covered
 Files are written to a temp folder and swapped in, so the site never sees a half written export.
 """
@@ -102,6 +105,32 @@ def main():
         from marts.agg_market_24h where snapshot_date = date '{snap[0]}'
     """)}
     (tmp / "market.json").write_text(json.dumps(market))
+
+    # Volume, liquidity and holders per bucket: {scope: {level: {key: {bucket: {...}}}}}. Asset level only in
+    # scope 'all' (a stock is either on Solana or not, so 'all' holds every stock).
+    buckets = {}
+    for r in rows(con, f"""
+        select scope, level, key, bucket, volume_usd as v, liquidity_usd as l, holders as h, real_pools as pools,
+            tokens_traded as tokens, assets_traded as assets
+        from marts.agg_bucket_24h
+        where snapshot_date = date '{snap[0]}' and (level <> 'asset' or scope = 'all')
+    """):
+        buckets.setdefault(r.pop("scope"), {}).setdefault(r.pop("level"), {}).setdefault(r.pop("key"), {})[r.pop("bucket")] = r
+    (tmp / "buckets.json").write_text(json.dumps(buckets))
+
+    # Weekly holders per asset: {asset_id: [[week, solana, other], ...]}
+    holders = {}
+    for r in rows(con, """
+        select d.asset_id, h.week,
+            sum(h.holders) filter (where h.network_id = 'solana') as sol,
+            sum(h.holders) filter (where h.network_id <> 'solana') as oth
+        from marts.fct_token_holders_weekly as h
+        inner join marts.dim_token as d using (coingecko_id)
+        group by d.asset_id, h.week
+        order by d.asset_id, h.week
+    """):
+        holders.setdefault(r["asset_id"], []).append([r["week"], r["sol"] or 0, r["oth"] or 0])
+    (tmp / "holders.json").write_text(json.dumps(holders))
 
     (tmp / "meta.json").write_text(json.dumps({
         "exported_at": datetime.now(timezone.utc).isoformat(),

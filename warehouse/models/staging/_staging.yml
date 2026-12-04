@@ -109,3 +109,13 @@ models:
         tests: [not_null]
       - name: coingecko_id
         tests: [not_null]
+
+  - name: stg_onchain__holders_weekly
+    description: Weekly holder count per token address since launch (GeckoTerminal holders chart).
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [network_id, token_address, week]
+    columns:
+      - name: holders
+        tests: [not_null]

@@ -135,6 +135,12 @@ models:
       - name: on_solana
         description: True when at least one issuer's token of the stock is on Solana (the site's scope).
         tests: [not_null]
+      - name: sector
+        description: CoinGecko's own types. Pre-IPO (a pre-IPO RWA group with no listed stock), ETF or Stock.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Stock', 'ETF', 'Pre-IPO']
 
   - name: fct_asset_venue_24h
     description: fct_token_venue_24h summed per asset and daily snapshot.
@@ -195,3 +201,48 @@ models:
     columns:
       - name: dex_volume_usd
         tests: [not_null, non_negative]
+
+  - name: fct_token_holders_weekly
+    description: Weekly holder count per tracked token and network since launch (GeckoTerminal holders chart).
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, network_id, week]
+
+  - name: fct_token_bucket_24h
+    description: >
+      Per token, daily snapshot and venue bucket (solana_dex, other_dex, cex): 24h volume, liquidity and holders.
+      Liquidity is reserves in real pools for the DEX buckets and ±2% order book depth for CEX; the two are
+      different measures and never converted. Holders is the latest weekly count on or before the snapshot,
+      summed over the token's addresses (none for CEX).
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, coingecko_id, bucket]
+    columns:
+      - name: bucket
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['solana_dex', 'other_dex', 'cex']
+      - name: volume_usd
+        tests: [non_negative]
+      - name: liquidity_usd
+        tests: [non_negative]
+
+  - name: agg_bucket_24h
+    description: >
+      fct_token_bucket_24h rolled up per daily snapshot, scope (solana = stocks with a Solana token, all = whole
+      market), level (market, sector, issuer, asset), key and bucket. Pool reserves count each pool once per
+      group, so a QQQ / SPY pool is not counted twice in the market total. Holders are summed token holder
+      accounts: a wallet holding two tokens of the same stock counts twice.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, scope, level, key, bucket]
+    columns:
+      - name: level
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['market', 'sector', 'issuer', 'asset']
