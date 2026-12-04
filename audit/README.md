@@ -41,6 +41,12 @@ Still not counted (about $1.16M a day, under 0.1% of volume):
 2. ST0x tokens with no CoinGecko stock to map to ($17k) and a few xStocks non-US names ($6k).
 3. Lookalike tokens at addresses no issuer publishes (left out on purpose).
 
+Universe (4 Dec): the tracked set used to need a Solana token and tokens on 2+ chains. The 2+ chains rule dropped
+7 Solana-only stocks ($0.31M on 4 Dec: Neuralink, Kalshi, Polymarket, Anduril, Oura, two Backpack names), so it was
+removed. Every stock and ETF in `/rwas` is now tracked; stocks with no Solana token ($44M, 122 stocks on 4 Dec) are the
+whole market comparison, not part of the Solana scope. Zipline and Higgsfield (PreStocks, $1.13M) have no `/rwas` entry,
+so they stay out until CoinGecko groups them.
+
 Also folded: CoinGecko's separate pre-IPO groups into the listed stock (Anthropic, SpaceX).
 
 Not checked: Robinhood's ~2,000 older Arbitrum tokens (no official list; needs an explorer API key),

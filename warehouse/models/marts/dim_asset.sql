@@ -13,7 +13,9 @@ select
     max(m.asset_type) as asset_type,
     max(n.networks) as networks,
     count(*) as wrappers,
-    string_agg(distinct m.issuer, ', ' order by m.issuer) as issuers
+    string_agg(distinct m.issuer, ', ' order by m.issuer) as issuers,
+    -- the site's scope: the stock has at least one token on Solana, from any issuer
+    bool_or(m.stock_on_solana) as on_solana
 from {{ ref('int_asset_map') }} as m
 left join networks as n on n.asset_id = m.asset_id
 group by m.asset_id

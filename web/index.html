@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where Tokenized Stocks Trade</title>
-<meta name="description" content="CEX vs DEX volume for every tokenized stock, all issuers combined. Measured daily from CoinGecko and GeckoTerminal.">
+<meta name="description" content="CEX vs DEX volume for every tokenized stock on Solana, all issuers combined, against the whole market. Measured daily from CoinGecko and GeckoTerminal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -61,6 +61,13 @@ h1 { font: 700 30px/1.15 var(--display); letter-spacing: -.02em; margin: 2px 0 4
 .kpi .v { font: 650 26px/1.1 var(--display); letter-spacing: -.02em; }
 .kpi .l { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
 .split { margin-top: 24px; }
+.cmp { display: grid; grid-template-columns: minmax(110px, 150px) minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; }
+.cmp .lab { font-size: 13.5px; font-weight: 500; }
+.cmp .lab small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-3); }
+.cmp .val { font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+.scopes { display: flex; gap: 6px; flex-wrap: wrap; }
+.scopes .btn { margin-top: 0; padding: 5px 12px; }
+.scopes .btn.on { border-color: var(--ink); }
 
 /* stacked venue bar */
 .tall { display: flex; gap: 2px; height: 34px; }
@@ -137,6 +144,8 @@ footer p { margin: 0; }
   .bl { grid-template-columns: minmax(70px, 110px) minmax(40px, 1fr) auto; }
   .bl .note, .bl .h.n { display: none; }
   .search { width: 100%; }
+  .cmp { grid-template-columns: 1fr auto; }
+  .cmp .tall { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
@@ -147,18 +156,18 @@ footer p { margin: 0; }
     <div>
       <div class="brand">Hanyon Analytics</div>
       <h1>Where Tokenized Stocks Trade</h1>
-      <p class="sub">CEX vs DEX volume for every tokenized stock, all issuers combined.</p>
+      <p class="sub">CEX vs DEX volume for every tokenized stock on Solana, all issuers combined, against the whole market.</p>
     </div>
     <div class="stamp" id="stamp"><i></i>Loading…</div>
   </header>
 
   <!-- Tier 1: the market -->
   <section aria-labelledby="m-eb">
-    <p class="eyebrow" id="m-eb">Market · last 24h</p>
+    <p class="eyebrow" id="m-eb">Stocks on Solana · last 24h</p>
     <div class="market">
       <div>
         <p class="big num" id="hero-fig">–</p>
-        <p class="big-cap" id="hero-cap">traded in tokenized stocks</p>
+        <p class="big-cap" id="hero-cap">traded in tokenized stocks that have a Solana token</p>
       </div>
       <div class="kpis num">
         <div class="kpi"><div class="v" id="k-stocks">–</div><div class="l" id="k-stocks-l">stocks traded</div></div>
@@ -168,7 +177,7 @@ footer p { margin: 0; }
       </div>
     </div>
     <div class="split">
-      <div class="tall" id="hero-bar"></div>
+      <div class="cmp" id="cmp"></div>
       <div class="legend" id="hero-legend"></div>
     </div>
   </section>
@@ -177,11 +186,11 @@ footer p { margin: 0; }
   <section aria-label="Issuers and chains">
     <div class="pair">
       <div class="card">
-        <p class="eyebrow">Issuers · all venues</p>
+        <p class="eyebrow">Issuers · whole market, all venues</p>
         <div class="bl num" id="l-issuers"></div>
       </div>
       <div class="card">
-        <p class="eyebrow">Chains · DEX volume</p>
+        <p class="eyebrow">Chains · whole market, DEX volume</p>
         <div class="bl num" id="l-chains"></div>
       </div>
     </div>
@@ -210,7 +219,8 @@ footer p { margin: 0; }
   <!-- Tier 4: every stock -->
   <section aria-labelledby="b-eb">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
-      <p class="eyebrow" id="b-eb">All stocks · last 24h</p>
+      <p class="eyebrow" id="b-eb">Every stock · last 24h</p>
+      <div class="scopes" id="b-scopes" role="group" aria-label="Which stocks"></div>
       <input class="search" id="b-search" type="search" placeholder="Search" aria-label="Search stocks">
     </div>
     <div class="card tablewrap" style="padding:4px 12px"><table id="board"></table></div>
@@ -224,7 +234,7 @@ footer p { margin: 0; }
         <li>DEX volume: GeckoTerminal 24h volume across all pools of each token, per chain.</li>
         <li>CEX volume: CoinGecko tickers on centralized exchanges, minus stale or anomalous ones. Never total minus DEX.</li>
         <li>Grouping: CoinGecko's own /rwas data. Every issuer's token for a stock counts toward it.</li>
-        <li>Tracked: stocks with a Solana token and tokens on 2+ chains. One snapshot daily, just after 00:00 UTC.</li>
+        <li>Scope: stocks with at least one issuer's token on Solana. Every other stock and ETF in CoinGecko's /rwas is tracked too, as the whole market to compare against. One snapshot daily, just after 00:00 UTC.</li>
         <li>Raw volume, no wash filter. Depth (CEX ±2%) and pool reserves (DEX) are different measures, shown side by side.</li>
       </ul>
     </details>
@@ -264,7 +274,7 @@ const VENUES = [
   { key: "cex", name: "CEX", color: "var(--s3)" },
 ];
 
-const state = { query: "", sort: "total", dir: -1, showAll: false, token: null };
+const state = { query: "", scope: "solana", sort: "total", dir: -1, showAll: false, token: null };
 let TOKENS = [], CHAINS = {}, CEX = {}, WRAPPERS = {}, LEAGUE = { issuers: [], chains: [] }, META = {}, MARKET = {};
 
 /* ---------- tooltip ---------- */
@@ -346,10 +356,18 @@ async function load() {
     fetch("/status.json").then(r => r.ok ? r.json() : null).catch(() => null),
   ]);
   TOKENS = tokens.filter(t => (t.total_24h || 0) > 0); CHAINS = chains; CEX = cex; WRAPPERS = wrappers; LEAGUE = league; META = meta; MARKET = market;
-  $("stamp").replaceChildren(el("i"), document.createTextNode(`Snapshot ${fmtTs(market.window_end_at)}`));
+  const ts = (market.all || market).window_end_at;
+  $("stamp").replaceChildren(el("i"), document.createTextNode(`Snapshot ${fmtTs(ts)}`));
   const s = status ? ` Last pipeline run ${status.ok ? "ok" : "failed"}, ${fmtTs(status.finished_at)}.` : "";
-  $("f-status").textContent = `Snapshot taken ${fmtTs(market.window_end_at)}, exported ${fmtTs(meta.exported_at)}.${s}`;
+  $("f-status").textContent = `Snapshot taken ${fmtTs(ts)}, exported ${fmtTs(meta.exported_at)}.${s}`;
   const fromHash = new URLSearchParams(location.hash.slice(1)).get("token");
+  const scopes = $("b-scopes");
+  for (const [k, label] of [["solana", "On Solana"], ["off", "Not on Solana"], ["all", "All"]]) {
+    const n = TOKENS.filter(t => inScope(t, k)).length;
+    const b = el("button", { class: "btn", type: "button", "data-k": k, "aria-pressed": String(k === state.scope) }, `${label} ${n}`);
+    b.onclick = () => { state.scope = k; state.showAll = false; renderBoard(); };
+    scopes.append(b);
+  }
   const bySol = [...TOKENS].sort((a, b) => (b.sol_24h || 0) - (a.sol_24h || 0));
   state.token = (fromHash && TOKENS.find(t => t.asset_id === fromHash)) ? fromHash : bySol[0]?.asset_id;
   const dl = $("d-list");
@@ -364,16 +382,31 @@ async function load() {
 }
 
 /* ---------- tier 1 ---------- */
+const inScope = (t, k) => k === "all" || (k === "solana") === !!t.on_solana;
+const splitOf = m => ({ sol: m?.solana_dex_volume_usd || 0, oth: m?.other_dex_volume_usd || 0, cex: m?.cex_volume_usd || 0, tot: m?.total_volume_usd || 0 });
+
 function renderMarket() {
-  const v = { sol: MARKET.solana_dex_volume_usd || 0, oth: MARKET.other_dex_volume_usd || 0, cex: MARKET.cex_volume_usd || 0, tot: MARKET.total_volume_usd || 0 };
+  const S = MARKET.solana || {}, A = MARKET.all || {};
+  const v = splitOf(S), w = splitOf(A);
   $("hero-fig").textContent = usd(v.tot);
-  $("hero-cap").textContent = `traded in tokenized stocks, ${usd(v.sol + v.oth)} of it on DEXes`;
-  $("k-stocks").textContent = (MARKET.assets || TOKENS.length).toLocaleString();
-  $("k-stocks-l").textContent = `stocks traded, ${(MARKET.tokens || 0).toLocaleString()} tokens`;
+  $("hero-cap").textContent = `traded in tokenized stocks that have a Solana token, ${pct(v.tot / w.tot)} of the whole market's ${usd(w.tot)}`;
+  $("k-stocks").textContent = (S.assets || 0).toLocaleString();
+  $("k-stocks-l").textContent = `stocks traded, of ${(A.assets || 0).toLocaleString()} in the whole market`;
   $("k-cex").textContent = shareFmt(v.cex / v.tot);
   $("k-soldex").textContent = shareFmt(v.sol / (v.sol + v.oth));
-  $("k-beat").textContent = String(TOKENS.filter(t => (t.sol_24h || 0) > (t.cex_24h || 0)).length);
-  tallBar($("hero-bar"), v, "All stocks, last 24h");
+  $("k-beat").textContent = String(TOKENS.filter(t => t.on_solana && (t.sol_24h || 0) > (t.cex_24h || 0)).length);
+  const off = { sol: w.sol - v.sol, oth: w.oth - v.oth, cex: w.cex - v.cex, tot: w.tot - v.tot };
+  const cmp = $("cmp"); cmp.replaceChildren();
+  for (const [label, note, x, n] of [
+    ["Stocks on Solana", "the scope", v, S.assets],
+    ["Not on Solana", "no Solana token yet", off, (A.assets || 0) - (S.assets || 0)],
+    ["Whole market", "every tokenized stock", w, A.assets],
+  ]) {
+    const lab = el("div", { class: "lab" }, label); lab.append(el("small", {}, `${note} · ${(n || 0).toLocaleString()} stocks`));
+    const bar = el("div", { class: "tall" });
+    cmp.append(lab, bar, el("div", { class: "val" }, usd(x.tot)));
+    tallBar(bar, x, `${label}, last 24h`);
+  }
   legendInto($("hero-legend"));
 }
 
@@ -408,7 +441,7 @@ function renderDetail() {
   $("d-name").textContent = t.coin_name || t.asset_id;
   const chips = $("d-chips"); chips.replaceChildren();
   chips.append(el("span", { class: "chip" }, `${t.wrappers} issuer token${t.wrappers === 1 ? "" : "s"}`));
-  chips.append(el("span", { class: "chip" }, `Solana ${pct(t.solana_share_of_dex_24h, 0)} of DEX`));
+  chips.append(el("span", { class: "chip" }, t.on_solana ? `Solana ${pct(t.solana_share_of_dex_24h, 0)} of DEX` : "No Solana token yet"));
   if (t.cex_exchanges) chips.append(el("span", { class: "chip" }, `${t.cex_exchanges} CEXes`));
 
   const v = { sol: t.sol_24h || 0, oth: t.oth_24h || 0, cex: t.cex_24h || 0 }; v.tot = v.sol + v.oth + v.cex;
@@ -465,6 +498,7 @@ function renderBoard() {
   thead.append(hr); table.append(thead);
   const col = COLS.find(c => c.key === state.sort);
   const rows = TOKENS
+    .filter(t => inScope(t, state.scope))
     .filter(t => !state.query || sym(t).toLowerCase().includes(state.query) || (t.coin_name || "").toLowerCase().includes(state.query))
     .sort((a, b) => { const x = col.sort(a), y = col.sort(b); return (x > y ? 1 : x < y ? -1 : 0) * state.dir; });
   const shown = state.showAll ? rows : rows.slice(0, 20);
@@ -488,6 +522,7 @@ function renderBoard() {
     tb.append(tr);
   });
   table.append(tb);
+  for (const b of $("b-scopes").children) { const on = b.dataset.k === state.scope; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }
   const more = $("more");
   more.style.display = rows.length > 20 ? "" : "none";
   more.textContent = state.showAll ? "Show top 20" : `Show all ${rows.length}`;

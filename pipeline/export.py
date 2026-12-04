@@ -6,7 +6,7 @@ Writes to $SITE_DIR/data/:
   league.json            issuers and chains ranked for all stocks together, latest 24h snapshot
   chains.json            per asset, DEX volume by network in the latest 24h snapshot
   cex.json               per asset, CEX volume and 2% depth by exchange in the latest 24h snapshot
-  market.json            all stocks together, latest 24h split
+  market.json            latest 24h split for two scopes: solana (stocks with a Solana token) and all (whole market)
   meta.json              when this export ran and the latest day covered
 Files are written to a temp folder and swapped in, so the site never sees a half written export.
 """
@@ -96,12 +96,12 @@ def main():
         cex.setdefault(r.pop("asset_id"), []).append(r)
     (tmp / "cex.json").write_text(json.dumps(cex))
 
-    # All stocks together, latest 24h split.
-    market = rows(con, f"""
-        select solana_dex_volume_usd, other_dex_volume_usd, cex_volume_usd, total_volume_usd, tokens, assets, window_end_at
+    # Latest 24h split for the site's scope (stocks with a Solana token) and for the whole market.
+    market = {r.pop("scope"): r for r in rows(con, f"""
+        select scope, solana_dex_volume_usd, other_dex_volume_usd, cex_volume_usd, total_volume_usd, tokens, assets, window_end_at
         from marts.agg_market_24h where snapshot_date = date '{snap[0]}'
-    """)
-    (tmp / "market.json").write_text(json.dumps(market[0] if market else {}))
+    """)}
+    (tmp / "market.json").write_text(json.dumps(market))
 
     (tmp / "meta.json").write_text(json.dumps({
         "exported_at": datetime.now(timezone.utc).isoformat(),

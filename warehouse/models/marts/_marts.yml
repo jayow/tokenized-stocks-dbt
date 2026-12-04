@@ -72,10 +72,20 @@ models:
         tests: [non_negative]
 
   - name: agg_market_24h
-    description: All tracked stocks together, Solana DEX vs other DEX vs CEX, for each daily 24h snapshot.
+    description: Tokenized stocks together, Solana DEX vs other DEX vs CEX, for each daily 24h snapshot, in two scopes (solana = stocks with a Solana token, all = whole market).
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [scope, snapshot_date]
     columns:
+      - name: scope
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['solana', 'all']
       - name: snapshot_date
-        tests: [unique, not_null]
+        tests: [not_null]
       - name: total_volume_usd
         tests: [not_null, non_negative]
 
@@ -122,6 +132,9 @@ models:
           - accepted_values:
               arguments:
                 values: ['stock', 'etf']
+      - name: on_solana
+        description: True when at least one issuer's token of the stock is on Solana (the site's scope).
+        tests: [not_null]
 
   - name: fct_asset_venue_24h
     description: fct_token_venue_24h summed per asset and daily snapshot.

@@ -1,6 +1,7 @@
--- Tokens we track: every token, on any chain or none, of a stock or ETF that has at least one Solana token
--- and whose tokens span at least two chains. Grouping comes from CoinGecko (/rwas), so Binance's SpaceX
--- bStock (BNB Chain only) counts with SpaceX xStock (Solana and others).
+-- Tokens we track: every token, on any chain or none, of every stock or ETF in CoinGecko's /rwas grouping.
+-- The site's scope is stocks with a Solana token (stock_on_solana); the rest are tracked so Solana can be
+-- compared with the whole market. Grouping comes from CoinGecko, so Binance's SpaceX bStock (BNB Chain
+-- only) counts with SpaceX xStock (Solana and others) and the stock is on Solana.
 -- in_history_set marks the tokens whose pool candle history we pull (top 1000 by market cap); the daily
 -- 24h snapshot covers the whole universe.
 with latest_markets as (
@@ -15,13 +16,11 @@ chains as (
     group by coingecko_id
 ),
 
-tracked_stocks as (
-    select s.rwa_id
+solana_stocks as (
+    select distinct s.rwa_id
     from {{ ref('int_stock_underlying') }} as s
     inner join {{ ref('int_token_chain_addresses') }} as a on a.coingecko_id = s.coingecko_id
-    group by s.rwa_id
-    having max(case when a.network_id = 'solana' then 1 else 0 end) = 1
-       and count(distinct a.network_id) >= 2
+    where a.network_id = 'solana'
 )
 
 select
@@ -29,8 +28,9 @@ select
     s.rwa_id,
     k.market_cap_rank,
     coalesce(c.network_count, 0) as network_count,
+    t.rwa_id is not null as stock_on_solana,
     coalesce(k.market_cap_rank <= 1000, false) as in_history_set
 from {{ ref('int_stock_underlying') }} as s
-inner join tracked_stocks as t on t.rwa_id = s.rwa_id
+left join solana_stocks as t on t.rwa_id = s.rwa_id
 left join chains as c on c.coingecko_id = s.coingecko_id
 left join latest_markets as k on k.coingecko_id = s.coingecko_id
