@@ -196,7 +196,7 @@ footer p { margin: 0; }
     <div class="card" style="margin-top:20px">
       <p class="eyebrow">By venue · stocks on Solana, whole market below each figure</p>
       <div class="vt num" id="venues"></div>
-      <p class="fine">Liquidity: on DEXes, the money in real pools (paired with a stablecoin, a native coin or another stock token; memecoin pools and broken pools left out). On CEXes, ±2% order book depth. Different measures, shown side by side, never converted. Holders: token holder accounts summed across tokens, so a wallet holding two issuers' tokens of one stock counts twice.</p>
+      <p class="fine">Liquidity: on DEXes, the money in real pools (paired with a stablecoin, a native coin or another stock token; memecoin pools and broken pools left out). On CEXes, ±2% order book depth. Different measures, shown side by side, never converted. Holders: token holder accounts summed across tokens, so a wallet holding two issuers' tokens of one stock counts twice. *CEX depth includes "Ondo Stocks", Ondo's own mint and redeem venue. Its depth follows the real stock market, not an order book of traders, so it is large next to its volume.</p>
     </div>
   </section>
 
@@ -457,7 +457,7 @@ function renderVenues() {
     const name = el("div"), i = el("i"); i.style.background = q.color; name.append(i, document.createTextNode(q.name));
     box.append(name,
       cell(usd(s.v), `whole market ${usd(a.v)}`),
-      cell(usd(s.l), `whole market ${usd(a.l)}`, b === "cex" ? "±2% depth" : `reserves, ${num(s.pools)} pools`),
+      cell(usd(s.l), `whole market ${usd(a.l)}`, b === "cex" ? `±2% depth, ${usd(MARKET.solana?.ondo_venue_depth_usd)} on Ondo's own venue*` : `reserves, ${num(s.pools)} pools`),
       b === "cex" ? cell("–", "custodial, not onchain") : cell(num(s.h), `whole market ${num(a.h)}`));
   }
 }

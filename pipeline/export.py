@@ -104,6 +104,16 @@ def main():
         select scope, solana_dex_volume_usd, other_dex_volume_usd, cex_volume_usd, total_volume_usd, tokens, assets, window_end_at
         from marts.agg_market_24h where snapshot_date = date '{snap[0]}'
     """)}
+    # CEX depth on Ondo's own mint and redeem venue ("Ondo Stocks"), kept in CEX depth but named on the site.
+    for r in rows(con, f"""
+        select coalesce(sum(c.depth_2pct_usd), 0) as d_all,
+            coalesce(sum(c.depth_2pct_usd) filter (where a.on_solana), 0) as d_sol
+        from marts.fct_asset_cex_24h as c
+        inner join marts.dim_asset as a using (asset_id)
+        where c.snapshot_date = date '{snap[0]}' and c.exchange_id = 'ondo_global_markets'
+    """):
+        market.get("all", {})["ondo_venue_depth_usd"] = r["d_all"]
+        market.get("solana", {})["ondo_venue_depth_usd"] = r["d_sol"]
     (tmp / "market.json").write_text(json.dumps(market))
 
     # Volume, liquidity and holders per bucket: {scope: {level: {key: {bucket: {...}}}}}. Asset level only in
