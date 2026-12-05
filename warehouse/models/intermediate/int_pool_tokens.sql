@@ -53,6 +53,7 @@ select
     t.coingecko_id,
     max(s.reserve_usd) as reserve_usd,
     max(s.volume_24h_usd) as volume_24h_usd,
+    bool_or(s.token_address = s.base_address) as is_base,
     bool_or(q.token_address is not null or o.token_address is not null) as is_real,
     coalesce(bool_or(c.cap_usd > 0 and s.reserve_usd > 2 * c.cap_usd), false) as is_broken
 from sides as s

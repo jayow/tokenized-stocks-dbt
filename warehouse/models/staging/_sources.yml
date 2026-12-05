@@ -20,6 +20,13 @@ sources:
         description: /onchain/networks/{net}/pools/{pool}/ohlcv/day, one row per pool and before_timestamp page
       - name: pool_ohlcv_hour
         description: /onchain/networks/{net}/pools/{pool}/ohlcv/hour, one row per day and pool (1000 hours on first fetch, new hours after)
+      - name: token_top_holders
+        description: /onchain/networks/{net}/tokens/{addr}/top_holders, one row per week and token
+        freshness:
+          warn_after: {count: 8, period: day}
+          error_after: {count: 15, period: day}
+      - name: pool_trades
+        description: /onchain/networks/{net}/pools/{pool}/trades, latest 300 trades, latest fetch per pool only
       - name: coin_market_chart
         description: /coins/{id}/market_chart days=max, latest snapshot per coin
       - name: coin_tickers

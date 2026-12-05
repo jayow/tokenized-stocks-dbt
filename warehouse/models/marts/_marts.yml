@@ -283,3 +283,55 @@ models:
         tests: [non_negative]
       - name: reserve_after_usd
         tests: [non_negative]
+
+  - name: agg_dex_weekly
+    description: >
+      Weekly real-pool DEX volume since 2025 by chain and by issuer, from daily pool candles of every real pool
+      seen since 3 Dec 2026. Older weeks miss pools that closed before then.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [week, level, key]
+    columns:
+      - name: level
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['chain', 'issuer']
+      - name: volume_usd
+        tests: [non_negative]
+
+  - name: agg_issuer_market_cap_weekly
+    description: Weekly market cap per issuer since 2025, summed over its CoinGecko-listed tokens.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [week, issuer]
+
+  - name: fct_token_holder_concentration
+    description: Share of supply held by each token's largest wallet and top 10 wallets, latest weekly snapshot.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [network_id, token_address]
+
+  - name: agg_trade_size
+    description: Trade size mix from each real pool's latest 300 trades, by venue bucket and size band.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [bucket, band]
+
+  - name: fct_token_price_hourly
+    description: Hourly volume-weighted USD price per token, from real pools where it is the base token.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, hour_at]
+
+  - name: agg_price_gap_28d
+    description: Median price gap between issuers' tokens of the same stock, by US market session, last 28 days.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [level, key, session]

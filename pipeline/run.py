@@ -44,7 +44,11 @@ def steps(mode):
             ("extract ohlcv", [PY, "pipeline/extract.py", "ohlcv", *backfill], ROOT),
             ("extract market_chart", [PY, "pipeline/extract.py", "market_chart"], ROOT),
         ]
-    out += [("extract holders", [PY, "pipeline/extract.py", "holders"], ROOT)]
+    out += [
+        ("extract holders", [PY, "pipeline/extract.py", "holders"], ROOT),
+        ("extract top_holders", [PY, "pipeline/extract.py", "top_holders"], ROOT),
+        ("extract trades", [PY, "pipeline/extract.py", "trades"], ROOT),
+    ]
     out += [
         ("dbt source freshness", dbt + ["source", "freshness", *d], ROOT / "warehouse"),
         ("dbt build", dbt + ["build", *d], ROOT / "warehouse"),

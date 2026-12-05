@@ -12,26 +12,11 @@ with win as (
     from {{ ref('int_pool_tokens') }}
 ),
 
-hours_utc as (
-    select unnest(generate_series(start_at, end_at - interval 1 hour, interval 1 hour)) as hour_at
-    from win
-),
-
-hours_ny as (
-    select hour_at, (hour_at at time zone 'UTC') at time zone 'America/New_York' as ny_at
-    from hours_utc
-),
-
 hours as (
-    select
-        h.hour_at,
-        case
-            when isodow(h.ny_at) in (6, 7) or hol.day is not null then 'weekend'
-            when hour(h.ny_at) between 9 and 15 then 'open'
-            else 'closed'
-        end as session
-    from hours_ny as h
-    left join {{ ref('us_market_holidays') }} as hol on hol.day = cast(h.ny_at as date)
+    select h.hour_at, h.session
+    from {{ ref('int_us_market_hours') }} as h
+    cross join win as w
+    where h.hour_at >= w.start_at and h.hour_at < w.end_at
 ),
 
 session_hours as (

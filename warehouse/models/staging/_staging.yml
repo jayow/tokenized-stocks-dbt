@@ -136,3 +136,20 @@ models:
       - unique_combination:
           arguments:
             columns: [snapshot_date, network_id, token_address]
+
+  - name: stg_coins__market_cap_daily
+    description: Daily market cap per coin since launch (CoinGecko market_chart).
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [coingecko_id, day]
+
+  - name: stg_onchain__top_holders
+    description: Top 10 holders per token and weekly snapshot, share of supply and USD value.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, network_id, token_address, holder_rank]
+
+  - name: stg_onchain__pool_trades
+    description: Latest 300 trades per real pool over $1,000 of 24h volume.

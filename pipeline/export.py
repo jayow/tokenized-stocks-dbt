@@ -11,6 +11,10 @@ Writes to $SITE_DIR/data/:
   reserves.json          real-pool reserves per stock and chain bucket, latest pool snapshot against the one before
   buckets.json           volume, liquidity and holders per venue bucket, per scope, level (market, sector, issuer,
                          asset) and key, latest 24h snapshot
+  history.json           weekly DEX volume by chain and issuer since 2025, weekly issuer market cap
+  concentration.json     per token, share of supply in the largest and top 10 wallets
+  trades.json            trade size mix from each real pool's latest 300 trades
+  gaps.json              price gap between issuers' tokens of a stock, by US market session
   holders.json           per asset, weekly holder counts on Solana and on other chains since launch
   meta.json              when this export ran and the latest day covered
 Files are written to a temp folder and swapped in, so the site never sees a half written export.
@@ -154,6 +158,34 @@ def main():
         order by c.change_usd
     """)
     (tmp / "reserves.json").write_text(json.dumps(drops))
+
+    # History tab: weekly DEX volume by chain and issuer, weekly issuer market cap.
+    hist = {"dex": {"chain": {}, "issuer": {}}, "mcap": {}, "names": {}}
+    for r in rows(con, "select week, level, key, volume_usd from marts.agg_dex_weekly order by week"):
+        hist["dex"][r["level"]].setdefault(r["key"], {})[r["week"][:10]] = r["volume_usd"]
+    for r in rows(con, "select week, issuer, market_cap_usd from marts.agg_issuer_market_cap_weekly order by week"):
+        hist["mcap"].setdefault(r["issuer"], {})[r["week"][:10]] = r["market_cap_usd"]
+    for r in rows(con, "select network_id, network_name from staging.stg_onchain__networks"):
+        hist["names"][r["network_id"]] = r["network_name"]
+    (tmp / "history.json").write_text(json.dumps(hist))
+
+    # Holders tab: concentration per token, latest weekly top holders snapshot.
+    conc = rows(con, """
+        select network_id, symbol, asset_id, issuer, holders, top1_share, top10_share, top10_value_usd, balances_stale,
+            cast(snapshot_date as varchar) as day
+        from marts.fct_token_holder_concentration
+        where top10_share is not null
+    """)
+    (tmp / "concentration.json").write_text(json.dumps(conc))
+
+    # Trading tab: trade size mix and price gaps between issuers.
+    (tmp / "trades.json").write_text(json.dumps(rows(con, """
+        select bucket, band, band_label, trades, volume_usd, pools from marts.agg_trade_size order by bucket, band
+    """)))
+    gaps = {}
+    for r in rows(con, "select level, key, session, median_gap, hours, tokens, assets from marts.agg_price_gap_28d"):
+        gaps.setdefault(r.pop("level"), {}).setdefault(r.pop("key"), {})[r.pop("session")] = r
+    (tmp / "gaps.json").write_text(json.dumps(gaps))
 
     # Weekly holders per asset: {asset_id: [[week, solana, other], ...]}
     holders = {}

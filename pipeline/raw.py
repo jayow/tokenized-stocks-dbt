@@ -16,7 +16,7 @@ DB_PATH = os.environ.get("WAREHOUSE_PATH") or str(ROOT / "data" / "warehouse.duc
 
 TABLES = ["coins_list", "coins_markets", "onchain_networks", "token_pools", "pool_ohlcv_day", "coin_market_chart",
           "coin_tickers", "onchain_token_info", "exchanges", "rwas_list", "rwa_tokens", "token_holders_chart",
-          "pool_ohlcv_hour"]
+          "pool_ohlcv_hour", "token_top_holders", "pool_trades"]
 
 
 def connect():

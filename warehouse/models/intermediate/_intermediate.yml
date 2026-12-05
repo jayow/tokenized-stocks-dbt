@@ -42,3 +42,14 @@ models:
       - unique_combination:
           arguments:
             columns: [snapshot_date, network_id, pool_address, coingecko_id]
+
+  - name: int_us_market_hours
+    description: Every UTC hour since 2025 with its US stock market session (open, closed, weekend) in New York time.
+    columns:
+      - name: hour_at
+        tests: [unique, not_null]
+      - name: session
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['open', 'closed', 'weekend']

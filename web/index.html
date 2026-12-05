@@ -18,6 +18,7 @@
   --grid: #eceef1; --axis: #d3d7dd; --ring: rgba(16,24,40,0.07); --wash: rgba(16,24,40,0.035);
   --s1: #257de0; --s2: #f47230; --s3: #00b894;
   --s1-wash: rgba(37,125,224,0.10); --s2-wash: rgba(244,114,48,0.10);
+  --c-yellow: #f2a600; --c-violet: #6a4ce2; --c-magenta: #ee7fac; --c-red: #ec4647; --c-green: #008a17; --c-other: #b4b9c1;
   --shadow: 0 1px 2px rgba(16,24,40,0.04);
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -28,6 +29,7 @@
     --grid: #22252a; --axis: #363a41; --ring: rgba(255,255,255,0.07); --wash: rgba(255,255,255,0.04);
     --s1: #338ced; --s2: #e76624; --s3: #00a888;
     --s1-wash: rgba(51,140,237,0.12); --s2-wash: rgba(231,102,36,0.12);
+    --c-yellow: #d28e05; --c-violet: #9887ef; --c-magenta: #e24d8b; --c-red: #eb6263; --c-green: #0aac23; --c-other: #4a4f57;
     --shadow: none;
   }
 }
@@ -37,6 +39,7 @@
   --grid: #22252a; --axis: #363a41; --ring: rgba(255,255,255,0.07); --wash: rgba(255,255,255,0.04);
   --s1: #338ced; --s2: #e76624; --s3: #00a888;
   --s1-wash: rgba(51,140,237,0.12); --s2-wash: rgba(231,102,36,0.12);
+  --c-yellow: #d28e05; --c-violet: #9887ef; --c-magenta: #e24d8b; --c-red: #eb6263; --c-green: #0aac23; --c-other: #4a4f57;
   --shadow: none;
 }
 * { box-sizing: border-box; }
@@ -53,6 +56,14 @@ a { color: inherit; text-decoration-color: var(--axis); text-underline-offset: 3
 .cs { font-size: 13px; color: var(--ink-3); margin: 2px 0 18px; }
 .chead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px 20px; }
 .chead .legend { margin: 2px 0 14px; }
+
+/* tabs */
+.tabs { display: flex; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--grid); margin-bottom: -20px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--page); z-index: 5; padding-top: 6px; }
+.tabs button { font: inherit; font-size: 13.5px; font-weight: 500; color: var(--ink-3); background: none; border: 0; padding: 10px 14px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+.stack { display: grid; gap: 20px; }
+[data-tab][hidden] { display: none !important; }
 
 /* header */
 header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
@@ -232,8 +243,17 @@ footer p { margin: 0; }
     <div class="stamp" id="stamp"><i></i>Loading…</div>
   </header>
 
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button type="button" data-tab="overview">Overview</button>
+    <button type="button" data-tab="history">History</button>
+    <button type="button" data-tab="issuers">Issuers</button>
+    <button type="button" data-tab="holders">Holders</button>
+    <button type="button" data-tab="trading">Trading</button>
+    <button type="button" data-tab="stocks">Stocks</button>
+  </nav>
+
   <!-- Tier 1: the market -->
-  <section aria-labelledby="m-eb">
+  <section aria-labelledby="m-eb" data-tab="overview">
     <p class="eyebrow" id="m-eb">Whole market · last 24h</p>
     <div class="market">
       <div>
@@ -256,25 +276,11 @@ footer p { margin: 0; }
   </section>
 
   <!-- Tier 2: who and where -->
-  <section aria-label="Sectors, issuers and chains">
+  <section aria-label="Sectors, issuers and chains" data-tab="overview">
     <div class="card" style="margin-bottom:16px">
       <h2 class="ct">Sectors</h2>
       <p class="cs">Whole market, all venues</p>
       <div class="bl num" id="l-sectors"></div>
-    </div>
-    <div class="pair" style="margin-bottom:16px">
-      <div class="card">
-        <h2 class="ct">When it trades</h2>
-        <p class="cs">Whole market, DEX volume per hour</p>
-        <div class="num" id="l-sessions"></div>
-        <p class="fine" id="l-sessions-note"></p>
-      </div>
-      <div class="card">
-        <h2 class="ct">Reserve drops</h2>
-        <p class="cs">Solana pools, 20% or more in a day</p>
-        <div class="bl num" id="l-drops"></div>
-        <p class="fine" id="l-drops-note"></p>
-      </div>
     </div>
     <div class="pair">
       <div class="card">
@@ -290,8 +296,92 @@ footer p { margin: 0; }
     </div>
   </section>
 
+  <!-- History -->
+  <section aria-label="History" data-tab="history" class="stack">
+    <div class="card">
+      <h2 class="ct">DEX volume by chain</h2>
+      <p class="cs">Whole market, weekly, real pools</p>
+      <div id="h-chain"></div>
+    </div>
+    <div class="card">
+      <h2 class="ct">Solana's share of DEX volume</h2>
+      <p class="cs">Whole market, weekly</p>
+      <div id="h-share"></div>
+      <p class="fine" id="h-note"></p>
+    </div>
+  </section>
+
+  <!-- Issuers -->
+  <section aria-label="Issuers" data-tab="issuers" class="stack">
+    <div class="card">
+      <h2 class="ct">Market cap by issuer</h2>
+      <p class="cs">Weekly, CoinGecko-listed tokens</p>
+      <div id="i-mcap"></div>
+      <p class="fine">Market cap is CoinGecko's per token (price times circulating supply, every chain together), summed per issuer. Tokens CoinGecko has not listed are not counted.</p>
+    </div>
+    <div class="card">
+      <h2 class="ct">DEX volume by issuer</h2>
+      <p class="cs">Weekly, real pools</p>
+      <div id="i-dex"></div>
+    </div>
+  </section>
+
+  <!-- Holders -->
+  <section aria-label="Holders" data-tab="holders" class="stack">
+    <div class="card">
+      <h2 class="ct">Onchain holders</h2>
+      <p class="cs">Every stock token, weekly, summed across tokens</p>
+      <div id="o-total"></div>
+    </div>
+    <div class="pair">
+      <div class="card">
+        <h2 class="ct">Concentration by issuer</h2>
+        <p class="cs">Median share of supply in a token's 10 largest wallets</p>
+        <div class="bl num" id="o-issuers"></div>
+      </div>
+      <div class="card">
+        <h2 class="ct">Most concentrated tokens</h2>
+        <p class="cs">Tokens with 1,000 or more holders, top 10 wallets' share</p>
+        <div class="bl num" id="o-tokens"></div>
+      </div>
+    </div>
+    <p class="fine">Top wallets include DEX pools and issuer custody wallets, which the API mostly does not label, so a high share is not always one investor. Holders are token holder accounts; a wallet holding two issuers' tokens of one stock counts twice. <span id="o-stale"></span></p>
+  </section>
+
+  <!-- Trading -->
+  <section aria-label="Trading" data-tab="trading" class="stack">
+    <div class="pair">
+      <div class="card">
+        <h2 class="ct">When it trades</h2>
+        <p class="cs">Whole market, DEX volume per hour</p>
+        <div class="num" id="l-sessions"></div>
+        <p class="fine" id="l-sessions-note"></p>
+      </div>
+      <div class="card">
+        <h2 class="ct">Reserve drops</h2>
+        <p class="cs">Solana pools, 20% or more in a day</p>
+        <div class="bl num" id="l-drops"></div>
+        <p class="fine" id="l-drops-note"></p>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="card">
+        <h2 class="ct">Price gap between issuers</h2>
+        <p class="cs">Same stock, different issuers' tokens, median hourly gap</p>
+        <div id="t-gaps"></div>
+        <p class="fine" id="t-gaps-note"></p>
+      </div>
+      <div class="card">
+        <h2 class="ct">Trade sizes</h2>
+        <p class="cs">Share of trades by size, latest 300 trades per pool</p>
+        <div id="t-sizes"></div>
+        <p class="fine">Each real pool's latest 300 trades. For busy pools that is under an hour, so this is a recent sample with every pool weighing the same, not a 24h total.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Tier 3: one stock -->
-  <section class="card" id="detail" aria-label="Stock detail">
+  <section class="card" id="detail" aria-label="Stock detail" data-tab="stocks">
     <div class="stock-head">
       <div>
         <p class="eyebrow" style="margin-bottom:6px">Stock</p>
@@ -314,7 +404,7 @@ footer p { margin: 0; }
   </section>
 
   <!-- Tier 4: every stock -->
-  <section aria-labelledby="b-eb">
+  <section aria-labelledby="b-eb" data-tab="stocks">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
       <p class="eyebrow" id="b-eb">Every stock · last 24h</p>
       <div class="scopes" id="b-scopes" role="group" aria-label="Which stocks"></div>
@@ -334,6 +424,8 @@ footer p { margin: 0; }
         <li>Scope: every stock and ETF in CoinGecko's /rwas, split into three venue buckets: Solana DEX, other chains' DEX and CEX. The board can filter to stocks with or without a Solana token. One snapshot daily, just after 00:00 UTC.</li>
         <li>Liquidity: DEX reserves in real pools (GeckoTerminal pools of every token with over $1,000 in pools) and CEX ±2% depth (CoinGecko tickers). Holders: GeckoTerminal weekly holder counts since launch, for every token with DEX volume or reserves.</li>
         <li>Market sessions: GeckoTerminal hourly candles of every real pool with over $1,000 of 24h volume, last 28 days, in New York time. Market open is 9am to 4pm on trading days; weekends and full-day exchange holidays count as closed for the weekend group. Reserve drops: real-pool reserves on Solana, each daily pool snapshot against the one before.</li>
+        <li>History: weekly DEX volume by chain and issuer since mid 2025, from GeckoTerminal daily candles of every real pool seen since 3 Dec 2026 (pools that closed earlier are missing). Issuer market cap: CoinGecko daily market caps per token, summed per issuer.</li>
+        <li>Holders: GeckoTerminal weekly holder counts and weekly top 10 holders per token. Trading: price gaps between issuers from hourly pool candles; trade sizes from each real pool's latest 300 trades.</li>
         <li>Sectors: CoinGecko's own types (Stock, ETF, Pre-IPO).</li>
         <li>Raw volume, no wash filter. Depth (CEX ±2%) and pool reserves (DEX) are different measures, shown side by side.</li>
       </ul>
@@ -377,7 +469,7 @@ const VENUES = [
 ];
 
 const state = { query: "", scope: "all", sort: "total", dir: -1, showAll: false, token: null };
-let TOKENS = [], CHAINS = {}, CEX = {}, WRAPPERS = {}, LEAGUE = { issuers: [], chains: [] }, META = {}, MARKET = {}, BUCKETS = {}, HOLDERS = {}, SESSIONS = {}, RESERVES = [];
+let TOKENS = [], CHAINS = {}, CEX = {}, WRAPPERS = {}, LEAGUE = { issuers: [], chains: [] }, META = {}, MARKET = {}, BUCKETS = {}, HOLDERS = {}, SESSIONS = {}, RESERVES = [], HIST = {}, CONC = [], TRADES = [], GAPS = {};
 const SESS = [["open", "Market open", "9am to 4pm New York, trading days"], ["closed", "Market closed", "weeknights"], ["weekend", "Weekend and holidays", "no stock market"]];
 const BK = [["solana_dex", "sol"], ["other_dex", "oth"], ["cex", "cex"]];
 const B = (scope, level, key) => BUCKETS?.[scope]?.[level]?.[key] || {};
@@ -443,7 +535,7 @@ const ALL3 = () => VENUES.map(q => [q.name, q.color]);
 // Grouped column chart. groups: [{ label, sub, values: [..] }], series: [[name, color], ...]. Values on caps.
 function columnChart(box, groups, series, { fmt = usd, tick = tickUsd, title = "" } = {}) {
   box.replaceChildren();
-  const raw = Math.max(...groups.flatMap(g => g.values), 1), mag = 10 ** Math.floor(Math.log10(raw));
+  const raw = Math.max(...groups.flatMap(g => g.values)) || 1, mag = 10 ** Math.floor(Math.log10(raw));
   const max = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= raw);
   const cc = el("div", { class: "cc", role: "img", "aria-label": title + ": " + groups.map(g => `${g.label} ` + series.map((sr, j) => `${sr[0]} ${fmt(g.values[j])}`).join(", ")).join("; ") });
   for (const f of [0, 0.5, 1]) {
@@ -474,7 +566,7 @@ function columnChart(box, groups, series, { fmt = usd, tick = tickUsd, title = "
 
 // Ranked bar list: name, bar scaled to the largest value, value, optional note column.
 // rows: { name, nameEl?, value, segs: [{ v, color }], note?, tipTitle?, tipRows? }
-function barList(box, rows, { head, limit = 8, moreLabel } = {}) {
+function barList(box, rows, { head, limit = 8, moreLabel, fmt = usd } = {}) {
   box.replaceChildren();
   if (head) head.forEach((h, i) => box.append(el("div", { class: "h" + (i >= 2 ? " r" : "") + (i === 3 ? " n" : "") }, h)));
   const max = Math.max(...rows.map(r => r.value), 1);
@@ -489,7 +581,7 @@ function barList(box, rows, { head, limit = 8, moreLabel } = {}) {
       track.addEventListener("pointermove", e => showTip(e, r.tipTitle || r.name, r.tipRows));
       track.addEventListener("pointerleave", hideTip);
     }
-    box.append(name, track, el("div", { class: "r" }, usd(r.value)), el("div", { class: "note" }, r.note ?? ""));
+    box.append(name, track, el("div", { class: "r" }, fmt(r.value)), el("div", { class: "note" }, r.note ?? ""));
   }
   if (rows.length > limit) box.append(el("div", { class: "more" }, moreLabel ? moreLabel(rows.slice(limit)) : `+ ${rows.length - limit} more`));
   if (!rows.length) box.append(el("div", { class: "more" }, "None in the latest snapshot."));
@@ -499,7 +591,7 @@ function barList(box, rows, { head, limit = 8, moreLabel } = {}) {
 async function load() {
   const meta = await fetch("/data/meta.json").then(r => r.json());
   const V = encodeURIComponent(meta.exported_at);
-  const [tokens, chains, cex, wrappers, league, market, status, buckets, holders, sessions, reserves] = await Promise.all([
+  const [tokens, chains, cex, wrappers, league, market, status, buckets, holders, sessions, reserves, hist, conc, trades, gaps] = await Promise.all([
     fetch(`/data/tokens.json?v=${V}`).then(r => r.json()),
     fetch(`/data/chains.json?v=${V}`).then(r => r.json()),
     fetch(`/data/cex.json?v=${V}`).then(r => r.json()),
@@ -511,8 +603,12 @@ async function load() {
     fetch(`/data/holders.json?v=${V}`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
     fetch(`/data/sessions.json?v=${V}`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
     fetch(`/data/reserves.json?v=${V}`).then(r => r.ok ? r.json() : []).catch(() => []),
+    fetch(`/data/history.json?v=${V}`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+    fetch(`/data/concentration.json?v=${V}`).then(r => r.ok ? r.json() : []).catch(() => []),
+    fetch(`/data/trades.json?v=${V}`).then(r => r.ok ? r.json() : []).catch(() => []),
+    fetch(`/data/gaps.json?v=${V}`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   ]);
-  BUCKETS = buckets; HOLDERS = holders; SESSIONS = sessions; RESERVES = reserves;
+  BUCKETS = buckets; HOLDERS = holders; SESSIONS = sessions; RESERVES = reserves; HIST = hist; CONC = conc; TRADES = trades; GAPS = gaps;
   TOKENS = tokens.filter(t => (t.total_24h || 0) > 0); CHAINS = chains; CEX = cex; WRAPPERS = wrappers; LEAGUE = league; META = meta; MARKET = market;
   const ts = (market.all || market).window_end_at;
   $("stamp").replaceChildren(el("i"), document.createTextNode(`Snapshot ${fmtTs(ts)}`));
@@ -536,7 +632,10 @@ async function load() {
     if (t) { e.target.value = ""; selectToken(t.asset_id, false); }
   });
   $("b-search").addEventListener("input", e => { state.query = e.target.value.trim().toLowerCase(); renderBoard(); });
+  for (const b of document.querySelectorAll("#tabs button")) b.onclick = () => showTab(b.dataset.tab);
+  showTab(new URLSearchParams(location.hash.slice(1)).get("tab") || (fromHash ? "stocks" : "overview"), false);
   renderMarket(); renderLeague(); renderBoard(); renderDetail();
+  renderHistory(); renderIssuersTab(); renderHoldersTab(); renderTrading();
 }
 
 /* ---------- tier 1 ---------- */
@@ -634,9 +733,22 @@ function renderLeague() {
 }
 
 /* ---------- tier 3 ---------- */
+function setHash() {
+  const h = new URLSearchParams({ tab: state.tab || "overview" });
+  if (state.tab === "stocks" && state.token) h.set("token", state.token);
+  history.replaceState(null, "", "#" + h.toString());
+}
+function showTab(name, update = true) {
+  if (!document.querySelector(`#tabs button[data-tab="${name}"]`)) name = "overview";
+  state.tab = name;
+  for (const sec of document.querySelectorAll("section[data-tab]")) sec.hidden = sec.dataset.tab !== name;
+  for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-current", b.dataset.tab === name ? "page" : "false");
+  if (update) setHash();
+  hideTip();
+}
 function selectToken(id, scroll = true) {
   state.token = id;
-  history.replaceState(null, "", "#token=" + encodeURIComponent(id));
+  showTab("stocks", false); setHash();
   renderBoard(); renderDetail();
   if (scroll) $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -746,6 +858,137 @@ function holdersChart(box, pts, title) {
   box.append(head, wrap);
 }
 
+/* ---------- time chart ---------- */
+// dates: ["2025-06-02", ...]; series: [{ name, color, values: [..] }]. stacked: areas on top of each other.
+// opts: fmt (tooltip value), tick (axis value), max (fixed y max, e.g. 1 for shares), title.
+const CHAIN_COLORS = ["var(--s1)", "var(--c-yellow)", "var(--c-violet)", "var(--c-magenta)"];
+const ISSUER_COLORS = ["var(--c-red)", "var(--c-violet)", "var(--c-yellow)", "var(--c-magenta)", "var(--c-green)"];
+const OTHER = "var(--c-other)";
+function timeChart(box, dates, series, { stacked = false, fmt = usd, tick = tickUsd, max: fixedMax, title = "" } = {}) {
+  box.replaceChildren();
+  if (dates.length < 2) { box.append(el("p", { class: "fine" }, "Not enough history yet.")); return; }
+  const n = dates.length, tops = dates.map((_, i) => stacked ? sumBy(series, s => s.values[i]) : Math.max(...series.map(s => s.values[i] || 0)));
+  const raw = Math.max(...tops, 1e-9), mag = 10 ** Math.floor(Math.log10(raw));
+  const max = fixedMax ?? [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= raw);
+  const X = i => i / (n - 1) * 100, Y = v => (1 - v / max) * 100;
+  const NS = "http://www.w3.org/2000/svg", mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const lg = el("div", { class: "legend", style: "margin:-6px 0 16px" });
+  for (const sr of series) { const sp = el("span"), i = el("i"); i.style.background = sr.color; sp.append(i, document.createTextNode(sr.name)); lg.append(sp); }
+  const lc = el("div", { class: "lc", role: "img", "aria-label": `${title}, ${dates[0]} to ${dates[n - 1]}: ` + series.map(sr => `${sr.name} ${fmt(sr.values[n - 1])}`).join(", ") });
+  const svg = mk("svg", { viewBox: "0 0 100 100", preserveAspectRatio: "none" });
+  for (const f of [0, 0.5, 1]) {
+    svg.append(mk("line", { x1: 0, x2: 100, y1: Y(max * f), y2: Y(max * f), stroke: f === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1, "vector-effect": "non-scaling-stroke" }));
+    const yt = el("div", { class: "yt" }, tick(max * f)); yt.style.top = Y(max * f) + "%"; lc.append(yt);
+  }
+  const base = dates.map(() => 0);
+  for (const sr of series) {
+    const lo = [...base], hi = sr.values.map((v, i) => (stacked ? base[i] : 0) + (v || 0));
+    const top = hi.map((v, i) => `${X(i)},${Y(v)}`).join(" ");
+    if (stacked) {
+      const bottom = lo.map((v, i) => `${X(i)},${Y(v)}`).reverse().join(" ");
+      svg.append(mk("polygon", { points: `${top} ${bottom}`, fill: sr.color, "fill-opacity": 0.9, stroke: "var(--surface)", "stroke-width": 1, "vector-effect": "non-scaling-stroke" }));
+      hi.forEach((v, i) => { base[i] = v; });
+    } else {
+      if (series.length === 1) svg.append(mk("polygon", { points: `0,100 ${top} 100,100`, fill: sr.color, "fill-opacity": 0.1 }));
+      svg.append(mk("polyline", { points: top, fill: "none", stroke: sr.color, "stroke-width": 2, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    }
+  }
+  lc.append(svg);
+  for (const k of [0, Math.floor((n - 1) / 2), n - 1]) {
+    const xt = el("div", { class: "xt" }, dates[k].slice(0, 7)); xt.style.left = X(k) + "%";
+    if (k === 0) xt.style.transform = "none"; if (k === n - 1) xt.style.transform = "translateX(-100%)";
+    lc.append(xt);
+  }
+  const xh = el("div", { class: "xh" }); lc.append(xh);
+  lc.addEventListener("pointermove", e => {
+    const r = lc.getBoundingClientRect(), k = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / r.width * (n - 1))));
+    xh.style.display = "block"; xh.style.left = X(k) + "%";
+    const rows = series.map(sr => ({ label: sr.name, value: fmt(sr.values[k] || 0), color: sr.color })).reverse();
+    if (stacked) rows.unshift({ label: "Total", value: fmt(sumBy(series, sr => sr.values[k])) });
+    showTip(e, `Week of ${dates[k]}`, stacked ? rows : rows.reverse());
+  });
+  lc.addEventListener("pointerleave", () => { xh.style.display = "none"; hideTip(); });
+  const wrap = el("div", { class: "lc-wrap" }); wrap.append(lc);
+  box.append(lg, wrap);
+}
+
+// Top k keys by their latest value, the rest folded into "Other". m: { key: { date: value } }.
+function topSeries(m, dates, k, colors, nameOf = x => x, pin = null) {
+  const last = key => m[key]?.[dates.at(-1)] || 0, keys = Object.keys(m).sort((a, b) => last(b) - last(a));
+  const top = pin && keys.includes(pin) ? [pin, ...keys.filter(x => x !== pin)].slice(0, k) : keys.slice(0, k);
+  return seriesFor(m, dates, top, colors, nameOf);
+}
+// Fixed keys keep each entity's color the same across charts.
+function seriesFor(m, dates, top, colors, nameOf = x => x) {
+  const keys = Object.keys(m);
+  const out = top.map((key, i) => ({ name: nameOf(key), color: colors[i], values: dates.map(d => m[key]?.[d] || 0) }));
+  const rest = keys.filter(x => !top.includes(x));
+  if (rest.length) out.push({ name: "Other", color: OTHER, values: dates.map(d => sumBy(rest, x => m[x]?.[d])) });
+  return out;
+}
+const datesOf = m => [...new Set(Object.values(m || {}).flatMap(o => Object.keys(o)))].sort();
+
+function renderHistory() {
+  const ch = HIST.dex?.chain || {}, dates = datesOf(ch).filter(d => d >= "2025-06-01");
+  timeChart($("h-chain"), dates, topSeries(ch, dates, 4, CHAIN_COLORS, k => HIST.names?.[k] || k, "solana"), { stacked: true, title: "Weekly DEX volume by chain" });
+  const share = dates.map(d => { const t = sumBy(Object.keys(ch), k => ch[k][d]); return t ? (ch.solana?.[d] || 0) / t : 0; });
+  timeChart($("h-share"), dates, [{ name: "Solana", color: "var(--s1)", values: share }], { fmt: v => pct(v), tick: v => pct(v, 0), max: 1, title: "Solana's share of DEX volume" });
+  $("h-note").textContent = "From the daily candles of every real pool seen since 3 Dec 2026, so pools that closed earlier are missing and older weeks are a floor. CEX volume has no history in the API, so this is DEX only. Full weeks only, Monday to Sunday UTC.";
+}
+
+function renderIssuersTab() {
+  const mc = HIST.mcap || {}, md = datesOf(mc).filter(d => d >= "2025-06-01");
+  const dx = HIST.dex?.issuer || {}, dd = datesOf(dx).filter(d => d >= "2025-06-01");
+  // One issuer set for both charts, ranked by latest market cap share plus latest DEX volume share.
+  const shareOf = (m, d) => { const t = sumBy(Object.keys(m), k => m[k][d]); return k => t ? (m[k]?.[d] || 0) / t : 0; };
+  const a = shareOf(mc, md.at(-1)), b = shareOf(dx, dd.at(-1));
+  const set = [...new Set([...Object.keys(mc), ...Object.keys(dx)])].sort((x, y) => a(y) + b(y) - a(x) - b(x)).slice(0, 5);
+  timeChart($("i-mcap"), md, seriesFor(mc, md, set.filter(k => mc[k]), ISSUER_COLORS.filter((_, i) => mc[set[i]])), { title: "Weekly market cap by issuer" });
+  timeChart($("i-dex"), dd, seriesFor(dx, dd, set.filter(k => dx[k]), ISSUER_COLORS.filter((_, i) => dx[set[i]])), { stacked: true, title: "Weekly DEX volume by issuer" });
+}
+
+function renderHoldersTab() {
+  // Each stock's points can fall on different weekdays: snap to Monday, keep each stock's last point per week,
+  // and drop the newest week, which not every stock has reached yet.
+  const monday = d => { const t = new Date(d.slice(0, 10) + "T00:00:00Z"), k = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - k); return t.toISOString().slice(0, 10); };
+  const sol = {}, oth = {};
+  for (const a of Object.values(HOLDERS)) {
+    const wk = {};
+    for (const [w, s1, o1] of a) wk[monday(w)] = [s1 || 0, o1 || 0];
+    for (const [d, [s1, o1]] of Object.entries(wk)) { sol[d] = (sol[d] || 0) + s1; oth[d] = (oth[d] || 0) + o1; }
+  }
+  const weeks = Object.keys(sol).sort().filter(d => d >= "2025-06-01").slice(0, -1);
+  timeChart($("o-total"), weeks, [{ name: "Solana", color: "var(--s1)", values: weeks.map(d => sol[d] || 0) }, { name: "Other chains", color: "var(--s2)", values: weeks.map(d => oth[d] || 0) }],
+    { stacked: true, fmt: num, tick: tickNum, title: "Onchain holders of tokenized stocks" });
+  const stale = CONC.filter(c => c.balances_stale).length;
+  $("o-stale").textContent = stale ? `${num(stale)} of ${num(CONC.length)} tokens are left out: CoinGecko's top 10 balances for them add up to more than the token's supply, so the balances are out of date.` : "";
+  const big = CONC.filter(c => !c.balances_stale && (c.holders || 0) >= 1000);
+  const byIss = {};
+  for (const c of big) (byIss[c.issuer] = byIss[c.issuer] || []).push(c.top10_share);
+  const med = a => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  const share = { head: ["Issuer", "", "Top 10", "Tokens"], fmt: v => pct(v, 0) };
+  barList($("o-issuers"), Object.entries(byIss).filter(([, a]) => a.length >= 3).map(([k, a]) => ({ name: k, value: med(a), note: String(a.length), segs: [{ v: 1, color: "var(--ink-3)" }],
+    tipRows: [{ label: "Median top 10 share", value: pct(med(a)) }, { label: "Tokens with 1,000+ holders", value: String(a.length) }] })).sort((a, b) => b.value - a.value), share);
+  const tokRows = big.sort((a, b) => b.top10_share - a.top10_share);
+  barList($("o-tokens"), tokRows.map(c => ({ name: `${c.symbol || c.asset_id} · ${HIST.names?.[c.network_id] || c.network_id}`, value: c.top10_share, note: num(c.holders), segs: [{ v: 1, color: "var(--ink-3)" }],
+    tipRows: [{ label: "Top 10 wallets", value: pct(c.top10_share) }, { label: "Largest wallet", value: pct(c.top1_share) }, { label: "Holders", value: num(c.holders) }, { label: "Issuer", value: c.issuer }] })),
+    { head: ["Token", "", "Top 10", "Holders"], limit: 10, fmt: v => pct(v, 0) });
+}
+
+function renderTrading() {
+  const g = GAPS.market?.all || {};
+  columnChart($("t-gaps"), SESS.map(([k, label, sub]) => ({ label, sub, note: `${num(g[k]?.assets)} stocks`, values: [g[k]?.median_gap || 0],
+    tipRows: [{ label: "Stocks compared", value: num(g[k]?.assets) }, { label: "Stock hours", value: num(g[k]?.hours) }] })),
+    [["Median gap", "var(--ink-3)"]], { fmt: v => pct(v, 2), tick: v => pct(v, 1), title: "Median price gap between issuers by session" });
+  $("t-gaps-note").textContent = "For each stock and hour with two or more issuers' tokens trading over $500, the highest price over the lowest. Median per stock, then across stocks, last 28 days. Some gap is by design: tokens that reinvest dividends drift from those that do not.";
+  const bands = [...new Set(TRADES.map(t => t.band))].sort();
+  const of = (b, band) => TRADES.find(t => t.bucket === b && t.band === band) || {};
+  const tot = b => sumBy(TRADES.filter(t => t.bucket === b), t => t.trades);
+  cardLegend("t-sizes", SOL_OTH);
+  columnChart($("t-sizes"), bands.map(band => ({ label: of("all_dex", band).band_label, sub: "trade size", note: `${num(of("all_dex", band).trades)} trades`,
+    values: ["solana_dex", "other_dex"].map(b => (of(b, band).trades || 0) / (tot(b) || 1)) })), SOL_OTH, { fmt: v => pct(v, 0), tick: v => pct(v, 0), title: "Share of trades by size" });
+}
+
 /* ---------- tier 4 ---------- */
 const COLS = [
   { key: "rank", label: "#", sort: null },
@@ -806,6 +1049,8 @@ function renderBoard() {
 let resizeTimer;
 addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { renderMarket(); renderDetail(); }, 150); });
 addEventListener("hashchange", () => {
+  const tab = new URLSearchParams(location.hash.slice(1)).get("tab");
+  if (tab && tab !== state.tab) showTab(tab, false);
   const id = new URLSearchParams(location.hash.slice(1)).get("token");
   if (id && id !== state.token && TOKENS.find(t => t.asset_id === id)) { state.token = id; renderBoard(); renderDetail(); }
 });

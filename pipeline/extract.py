@@ -7,12 +7,15 @@ Steps (run in this order, with `dbt build` between them, see Makefile):
   pools         top 60 pools of every token holding over $1,000 in pools in the latest snapshot (for real-pool
                 reserves), plus every (coin, network) of the history set (for candle history, skipped with LIGHT=1)
   ohlcv         daily OHLCV for every pool in intermediate.int_tracked_pools (--backfill pages to pool creation)
-  market_chart  total volume across all venues for every coin in the history set
+  market_chart  daily market cap and total volume since launch: history set plus every listed coin with
+                over $10,000 of market cap or any DEX volume
   snapshot      24h snapshots that have no history in the API, saved daily so history builds up:
                 CEX and DEX tickers per coin, GeckoTerminal 24h volume per token and network (all pools),
                 and exchange details (centralized or not) for every exchange seen in the tickers
   ohlcv_hour    hourly candles (up to 1000 hours back, then only new hours) for every real pool with over $1,000 of
                 24h volume in the latest pool snapshot, plus pools already followed in the last 28 days
+  top_holders   top 10 holders per token, weekly (same tokens as holders)
+  trades        latest 300 trades of every real pool over $1,000 of 24h volume, latest fetch per pool only
   holders       weekly holder counts back to launch (/holders_chart) for every token with DEX volume or
                 reserves in the latest snapshot, refreshed when older than 7 days
 
@@ -210,16 +213,31 @@ def ohlcv_hour(con, args):
 
 
 def market_chart(con, args):
-    coins = [r["coingecko_id"] for r in raw.query(con, "select coingecko_id from intermediate.int_universe where in_history_set")]
+    """Daily market cap and total volume since launch, for the history set plus every listed coin with over
+    $10,000 of market cap or any DEX volume in the latest GeckoTerminal snapshot."""
+    coins = [r["coingecko_id"] for r in raw.query(con, """
+        select coingecko_id from intermediate.int_universe where in_history_set
+        union
+        select distinct a.coingecko_id
+        from intermediate.int_token_chain_addresses as a
+        inner join intermediate.int_universe as u using (coingecko_id)
+        inner join staging.stg_snapshot__token_info as t
+            on t.network_id = a.network_id and lower(t.token_address) = lower(a.token_address)
+        where t.snapshot_date = (select max(snapshot_date) from staging.stg_snapshot__token_info)
+          and a.coingecko_id not like 'unlisted-%'
+          and (t.market_cap_usd > 10000 or t.volume_24h_usd > 0)""")]
     only = coin_filter(args)
-    coins = [c for c in coins if not only or c in only]
-    print(f"market_chart: {len(coins)} coins")
-    for cid in coins:
-        p = {"vs_currency": "usd", "days": "max", "interval": "daily"}
+    coins = sorted({c for c in coins if not only or c in only})
+    print(f"market_chart: {len(coins)} coins", flush=True)
+    p = {"vs_currency": "usd", "days": "max", "interval": "daily"}
+
+    def get_chart(cid):
         try:
-            raw.save(con, "coin_market_chart", cid, p, cg.get(f"/coins/{cid}/market_chart", **p))
+            return [(cid, p, cg.get(f"/coins/{cid}/market_chart", **p))]
         except cg.NotFound:
-            pass
+            return []
+    for _ in _run_threads(con, "coin_market_chart", "market_chart", [(get_chart, c) for c in coins]):
+        pass
 
 
 def _fetch_tickers(cid):
@@ -339,8 +357,50 @@ def holders(con, args):
         pass
 
 
+def top_holders(con, args):
+    """Top 10 holders per token, weekly, for every token with DEX volume or reserves. History builds up from
+    the weekly snapshots (request key carries the date)."""
+    only = coin_filter(args)
+    fresh = {tuple(r["request_key"].split(":", 1)[1].split(":", 1)) for r in raw.query(con, """
+        select request_key from raw.token_top_holders where fetched_at > current_timestamp - interval 7 day""")}
+    rows = [r for r in _active_tokens(con, 0, 0) if not only or r["coingecko_id"] in only]
+    todo = sorted({(r["network_id"], r["token_address"]) for r in rows} - fresh)
+    print(f"top_holders: {len(rows)} tokens, {len(todo)} to fetch", flush=True)
+
+    def get_top(net, addr):
+        try:
+            return [(f"{TODAY}:{net}:{addr}", {"network": net, "token": addr},
+                     cg.get(f"/onchain/networks/{net}/tokens/{addr}/top_holders"))]
+        except cg.NotFound:
+            return []
+    for _ in _run_threads(con, "token_top_holders", "top_holders", [(get_top, n, a) for n, a in todo]):
+        pass
+
+
+def trades(con, args):
+    """Latest 300 trades of every real pool with over $1,000 of 24h volume. Only the latest fetch per pool is
+    kept (the payloads are large); for busy pools 300 trades cover less than an hour."""
+    only = coin_filter(args)
+    pools_ = raw.query(con, """
+        select distinct coingecko_id, network_id, pool_address from intermediate.int_pool_tokens
+        where snapshot_date = (select max(snapshot_date) from intermediate.int_pool_tokens)
+          and is_real and not is_broken and volume_24h_usd > 1000""")
+    pairs = sorted({(p["network_id"], p["pool_address"]) for p in pools_ if not only or p["coingecko_id"] in only})
+    print(f"trades: {len(pairs)} pools", flush=True)
+
+    def get_trades(net, pool):
+        try:
+            return [(f"{net}:{pool}", {"network": net, "pool": pool, "day": TODAY},
+                     cg.get(f"/onchain/networks/{net}/pools/{pool}/trades"))]
+        except cg.NotFound:
+            return []
+    for _ in _run_threads(con, "pool_trades", "trades", [(get_trades, n, p) for n, p in pairs]):
+        pass
+
+
 STEPS = {"refs": refs, "rwas": rwas, "pools": pools, "ohlcv": ohlcv, "market_chart": market_chart, "snapshot": snapshot,
-         "ohlcv_hour": ohlcv_hour, "holders": holders}
+         "ohlcv_hour": ohlcv_hour, "holders": holders,
+         "top_holders": top_holders, "trades": trades}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
