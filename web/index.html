@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where Tokenized Stocks Trade</title>
-<meta name="description" content="CEX vs DEX volume for every tokenized stock on Solana, all issuers combined, against the whole market. Measured daily from CoinGecko and GeckoTerminal.">
+<meta name="description" content="Every tokenized stock and ETF, every issuer, split three ways: Solana DEX, other chains' DEX and CEX. Measured daily from CoinGecko and GeckoTerminal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&display=swap">
@@ -71,7 +71,19 @@ h1 { font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -.025
 .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--grid); }
 .kpi .v { font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: proportional-nums; }
 .kpi .l { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
-.split { margin-top: 32px; }
+.split { margin-top: 18px; }
+.b3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+.b3 .t { background: var(--surface); border: 1px solid var(--ring); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow); min-width: 0; }
+.b3 .n { font-size: 13px; font-weight: 500; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.b3 .n i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.b3 .v { font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -.04em; margin: 10px 0 2px; }
+.b3 .s { font-size: 13px; color: var(--ink-3); }
+.b3 .s b { color: var(--ink); font-weight: 600; }
+.b3 .bar { height: 4px; border-radius: 2px; background: var(--grid); margin-top: 16px; overflow: hidden; }
+.b3 .bar span { display: block; height: 100%; border-radius: 2px; }
+.b3 .x { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--grid); }
+.b3 .x div { font-size: 12px; color: var(--ink-3); }
+.b3 .x b { display: block; font-size: 15px; color: var(--ink); font-weight: 600; letter-spacing: -.01em; }
 .cmp { display: grid; grid-template-columns: minmax(120px, 160px) minmax(0, 1fr) auto; gap: 14px 16px; align-items: center; }
 .cmp .lab { font-size: 13.5px; font-weight: 500; }
 .cmp .lab small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-3); }
@@ -189,7 +201,7 @@ footer li { margin: 4px 0; }
 footer p { margin: 0; }
 
 @media (max-width: 900px) {
-  .market, .pair, .three { grid-template-columns: 1fr; }
+  .market, .pair, .three, .b3 { grid-template-columns: 1fr; }
   .big { font-size: 64px; }
 }
 @media (max-width: 520px) {
@@ -215,49 +227,45 @@ footer p { margin: 0; }
     <div>
       <div class="brand">Hanyon Analytics</div>
       <h1>Where Tokenized Stocks Trade</h1>
-      <p class="sub">CEX vs DEX volume for every tokenized stock on Solana, all issuers combined, against the whole market.</p>
+      <p class="sub">Every tokenized stock and ETF, every issuer, split three ways: Solana DEX, other chains' DEX and CEX.</p>
     </div>
     <div class="stamp" id="stamp"><i></i>Loading…</div>
   </header>
 
   <!-- Tier 1: the market -->
   <section aria-labelledby="m-eb">
-    <p class="eyebrow" id="m-eb">Stocks on Solana · last 24h</p>
+    <p class="eyebrow" id="m-eb">Whole market · last 24h</p>
     <div class="market">
       <div>
-        <p class="big num" id="hero-fig">–</p>
-        <p class="big-cap" id="hero-cap">traded in tokenized stocks that have a Solana token</p>
+        <p class="big" id="hero-fig">–</p>
+        <p class="big-cap" id="hero-cap">traded in tokenized stocks and ETFs</p>
       </div>
       <div class="kpis num">
         <div class="kpi"><div class="v" id="k-stocks">–</div><div class="l" id="k-stocks-l">stocks traded</div></div>
-        <div class="kpi"><div class="v" id="k-cex">–</div><div class="l">on CEXes</div></div>
-        <div class="kpi"><div class="v" id="k-soldex">–</div><div class="l">Solana's share of DEX</div></div>
-        <div class="kpi"><div class="v" id="k-beat">–</div><div class="l">stocks where Solana beats all CEXes</div></div>
+        <div class="kpi"><div class="v" id="k-onsol">–</div><div class="l" id="k-onsol-l">have a Solana token</div></div>
+        <div class="kpi"><div class="v" id="k-soldex">–</div><div class="l">Solana's share of DEX volume</div></div>
+        <div class="kpi"><div class="v" id="k-beat">–</div><div class="l">stocks where Solana DEX beats all CEXes</div></div>
       </div>
     </div>
+    <div class="b3" id="b3"></div>
     <div class="split">
-      <div class="cmp" id="cmp"></div>
+      <div class="tall" id="hero-bar"></div>
       <div class="legend" id="hero-legend"></div>
     </div>
-    <div class="card" style="margin-top:20px">
-      <h2 class="ct">By venue</h2>
-      <p class="cs">Stocks on Solana, whole market below each figure</p>
-      <div class="vt num" id="venues"></div>
-      <p class="fine">Liquidity: on DEXes, the money in real pools (paired with a stablecoin, a native coin or another stock token; memecoin pools and broken pools left out). On CEXes, ±2% order book depth. Different measures, shown side by side, never converted. Holders: token holder accounts summed across tokens, so a wallet holding two issuers' tokens of one stock counts twice. *CEX depth includes "Ondo Stocks", Ondo's own mint and redeem venue. Its depth follows the real stock market, not an order book of traders, so it is large next to its volume.</p>
-    </div>
+    <p class="fine">Liquidity: on DEXes, the money in real pools (paired with a stablecoin, a native coin or another stock token; memecoin pools and broken pools left out). On CEXes, ±2% order book depth. Different measures, shown side by side, never converted. Holders: token holder accounts summed across tokens, so a wallet holding two issuers' tokens of one stock counts twice. *CEX depth includes "Ondo Stocks", Ondo's own mint and redeem venue. Its depth follows the real stock market, not an order book of traders, so it is large next to its volume.</p>
   </section>
 
   <!-- Tier 2: who and where -->
   <section aria-label="Sectors, issuers and chains">
     <div class="card" style="margin-bottom:16px">
       <h2 class="ct">Sectors</h2>
-      <p class="cs">Stocks on Solana, all venues</p>
+      <p class="cs">Whole market, all venues</p>
       <div class="bl num" id="l-sectors"></div>
     </div>
     <div class="pair" style="margin-bottom:16px">
       <div class="card">
         <h2 class="ct">When it trades</h2>
-        <p class="cs">Stocks on Solana, DEX volume per hour</p>
+        <p class="cs">Whole market, DEX volume per hour</p>
         <div class="num" id="l-sessions"></div>
         <p class="fine" id="l-sessions-note"></p>
       </div>
@@ -323,7 +331,7 @@ footer p { margin: 0; }
         <li>DEX volume: GeckoTerminal 24h volume across all pools of each token, per chain.</li>
         <li>CEX volume: CoinGecko tickers on centralized exchanges, minus stale or anomalous ones. Never total minus DEX.</li>
         <li>Grouping: CoinGecko's own /rwas data. Every issuer's token for a stock counts toward it.</li>
-        <li>Scope: stocks with at least one issuer's token on Solana. Every other stock and ETF in CoinGecko's /rwas is tracked too, as the whole market to compare against. One snapshot daily, just after 00:00 UTC.</li>
+        <li>Scope: every stock and ETF in CoinGecko's /rwas, split into three venue buckets: Solana DEX, other chains' DEX and CEX. The board can filter to stocks with or without a Solana token. One snapshot daily, just after 00:00 UTC.</li>
         <li>Liquidity: DEX reserves in real pools (GeckoTerminal pools of every token with over $1,000 in pools) and CEX ±2% depth (CoinGecko tickers). Holders: GeckoTerminal weekly holder counts since launch, for every token with DEX volume or reserves.</li>
         <li>Market sessions: GeckoTerminal hourly candles of every real pool with over $1,000 of 24h volume, last 28 days, in New York time. Market open is 9am to 4pm on trading days; weekends and full-day exchange holidays count as closed for the weekend group. Reserve drops: real-pool reserves on Solana, each daily pool snapshot against the one before.</li>
         <li>Sectors: CoinGecko's own types (Stock, ETF, Pre-IPO).</li>
@@ -368,7 +376,7 @@ const VENUES = [
   { key: "cex", name: "CEX", color: "var(--s3)" },
 ];
 
-const state = { query: "", scope: "solana", sort: "total", dir: -1, showAll: false, token: null };
+const state = { query: "", scope: "all", sort: "total", dir: -1, showAll: false, token: null };
 let TOKENS = [], CHAINS = {}, CEX = {}, WRAPPERS = {}, LEAGUE = { issuers: [], chains: [] }, META = {}, MARKET = {}, BUCKETS = {}, HOLDERS = {}, SESSIONS = {}, RESERVES = [];
 const SESS = [["open", "Market open", "9am to 4pm New York, trading days"], ["closed", "Market closed", "weeknights"], ["weekend", "Weekend and holidays", "no stock market"]];
 const BK = [["solana_dex", "sol"], ["other_dex", "oth"], ["cex", "cex"]];
@@ -512,7 +520,7 @@ async function load() {
   $("f-status").textContent = `Snapshot taken ${fmtTs(ts)}, exported ${fmtTs(meta.exported_at)}.${s}`;
   const fromHash = new URLSearchParams(location.hash.slice(1)).get("token");
   const scopes = $("b-scopes");
-  for (const [k, label] of [["solana", "On Solana"], ["off", "Not on Solana"], ["all", "All"]]) {
+  for (const [k, label] of [["all", "All"], ["solana", "On Solana"], ["off", "Not on Solana"]]) {
     const n = TOKENS.filter(t => inScope(t, k)).length;
     const b = el("button", { class: "btn", type: "button", "data-k": k, "aria-pressed": String(k === state.scope) }, `${label} ${n}`);
     b.onclick = () => { state.scope = k; state.showAll = false; renderBoard(); };
@@ -536,44 +544,30 @@ const inScope = (t, k) => k === "all" || (k === "solana") === !!t.on_solana;
 const splitOf = m => ({ sol: m?.solana_dex_volume_usd || 0, oth: m?.other_dex_volume_usd || 0, cex: m?.cex_volume_usd || 0, tot: m?.total_volume_usd || 0 });
 
 function renderMarket() {
-  const S = MARKET.solana || {}, A = MARKET.all || {};
-  const v = splitOf(S), w = splitOf(A);
-  $("hero-fig").textContent = usd(v.tot);
-  $("hero-cap").textContent = `traded in tokenized stocks that have a Solana token, ${pct(v.tot / w.tot)} of the whole market's ${usd(w.tot)}`;
-  $("k-stocks").textContent = (S.assets || 0).toLocaleString();
-  $("k-stocks-l").textContent = `stocks traded, of ${(A.assets || 0).toLocaleString()} in the whole market`;
-  $("k-cex").textContent = shareFmt(v.cex / v.tot);
-  $("k-soldex").textContent = shareFmt(v.sol / (v.sol + v.oth));
-  $("k-beat").textContent = String(TOKENS.filter(t => t.on_solana && (t.sol_24h || 0) > (t.cex_24h || 0)).length);
-  const off = { sol: w.sol - v.sol, oth: w.oth - v.oth, cex: w.cex - v.cex, tot: w.tot - v.tot };
-  const cmp = $("cmp"); cmp.replaceChildren();
-  for (const [label, note, x, n] of [
-    ["Stocks on Solana", "the scope", v, S.assets],
-    ["Not on Solana", "no Solana token yet", off, (A.assets || 0) - (S.assets || 0)],
-    ["Whole market", "every tokenized stock", w, A.assets],
-  ]) {
-    const lab = el("div", { class: "lab" }, label); lab.append(el("small", {}, `${note} · ${(n || 0).toLocaleString()} stocks`));
-    const bar = el("div", { class: "tall" });
-    cmp.append(lab, bar, el("div", { class: "val" }, usd(x.tot)));
-    tallBar(bar, x, `${label}, last 24h`);
-  }
-  legendInto($("hero-legend"));
-  renderVenues();
-}
-
-function renderVenues() {
-  const S = B("solana", "market", "all"), A = B("all", "market", "all"), box = $("venues");
-  box.replaceChildren();
-  for (const h of ["Venue", "Volume 24h", "Liquidity", "Holders"]) box.append(el("div", { class: "h" + (h === "Venue" ? "" : " r") }, h));
-  const cell = (main, sub, note) => { const d = el("div", { class: "r" }); d.append(el("b", {}, main)); if (note) d.append(el("small", {}, note)); d.append(el("small", {}, sub)); return d; };
+  const A = MARKET.all || {}, S = MARKET.solana || {}, w = splitOf(A), bk = B("all", "market", "all");
+  $("hero-fig").textContent = usd(w.tot);
+  $("hero-cap").textContent = `traded in tokenized stocks and ETFs across every issuer, chain and exchange`;
+  $("k-stocks").textContent = (A.assets || 0).toLocaleString();
+  $("k-stocks-l").textContent = `stocks and ETFs traded`;
+  $("k-onsol").textContent = (S.assets || 0).toLocaleString();
+  $("k-onsol-l").textContent = `of them have a Solana token`;
+  $("k-soldex").textContent = shareFmt(w.sol / (w.sol + w.oth));
+  $("k-beat").textContent = String(TOKENS.filter(t => (t.sol_24h || 0) > (t.cex_24h || 0) && (t.sol_24h || 0) > 0).length);
+  const box = $("b3"); box.replaceChildren();
   for (const [b, k] of BK) {
-    const q = VENUES.find(v => v.key === k), s = S[b] || {}, a = A[b] || {};
-    const name = el("div"), i = el("i"); i.style.background = q.color; name.append(i, document.createTextNode(q.name));
-    box.append(name,
-      cell(usd(s.v), `whole market ${usd(a.v)}`),
-      cell(usd(s.l), `whole market ${usd(a.l)}`, b === "cex" ? `±2% depth, ${usd(MARKET.solana?.ondo_venue_depth_usd)} on Ondo's own venue*` : `reserves, ${num(s.pools)} pools`),
-      b === "cex" ? cell("–", "custodial, not onchain") : cell(num(s.h), `whole market ${num(a.h)}`));
+    const q = VENUES.find(x => x.key === k), x = bk[b] || {}, share = w[k] / (w.tot || 1);
+    const t = el("div", { class: "t" }), n = el("div", { class: "n" }), i = el("i"); i.style.background = q.color;
+    n.append(i, document.createTextNode(q.name));
+    const s = el("div", { class: "s" }); s.append(el("b", {}, pct(share, share < 0.1 ? 1 : 0)), document.createTextNode(" of volume"));
+    const bar = el("div", { class: "bar" }), fill = el("span"); fill.style.width = (share * 100) + "%"; fill.style.background = q.color; bar.append(fill);
+    const xs = el("div", { class: "x" }), cellx = (val, lab) => { const d = el("div"); d.append(el("b", {}, val), document.createTextNode(lab)); xs.append(d); };
+    cellx(usd(x.l), b === "cex" ? `±2% depth, ${usd(MARKET.all?.ondo_venue_depth_usd)} on Ondo's venue*` : `in ${num(x.pools)} real pools`);
+    cellx(b === "cex" ? "–" : num(x.h), b === "cex" ? "holders, custodial" : "holders");
+    t.append(n, el("div", { class: "v" }, usd(w[k])), s, bar, xs);
+    box.append(t);
   }
+  tallBar($("hero-bar"), w, "Whole market, last 24h");
+  legendInto($("hero-legend"));
 }
 
 /* ---------- tier 2 ---------- */
@@ -590,7 +584,7 @@ const nameOf = id => { const t = TOKENS.find(x => x.asset_id === id); return t ?
 const pickBtn = id => { const b = el("button", { class: "link", type: "button" }, nameOf(id)); b.onclick = () => selectToken(id); return b; };
 
 function renderSessions() {
-  const o = sessOf(SESSIONS?.solana?.market?.all), tot = sumBy(SESS, ([k]) => o[k].tot);
+  const o = sessOf(SESSIONS?.all?.market?.all), tot = sumBy(SESS, ([k]) => o[k].tot);
   cardLegend("l-sessions", SOL_OTH);
   columnChart($("l-sessions"), SESS.map(([k, label, sub]) => {
     const x = o[k];
@@ -602,22 +596,22 @@ function renderSessions() {
 }
 
 function renderDrops() {
-  const rows = RESERVES.filter(r => r.on_solana && r.bucket === "solana_dex" && r.before >= 10000 && r.change_pct <= -0.2);
+  const rows = RESERVES.filter(r => r.bucket === "solana_dex" && r.before >= 10000 && r.change_pct <= -0.2);
   barList($("l-drops"), rows.map(r => ({ name: nameOf(r.asset_id), nameEl: pickBtn(r.asset_id), value: -r.change_usd, note: pct(r.change_pct, 0),
     segs: [{ v: 1, color: "var(--s1)" }], tipTitle: `${nameOf(r.asset_id)} · Solana pools`,
     tipRows: [{ label: `Reserves ${r.prev}`, value: usd(r.before) }, { label: `Reserves ${r.day}`, value: usd(r.after) }, { label: "Change", value: `${usd(r.change_usd)} · ${pct(r.change_pct, 0)}` }, { label: "Real pools", value: `${r.pools_before} → ${r.pools_after}` }] })),
     { head: ["Stock", "", "Lost", "Change"], limit: 8 });
   const r0 = RESERVES[0];
-  if (!rows.length) $("l-drops").replaceChildren(el("div", { class: "more" }, r0 ? `No stock on Solana lost 20% or more of its Solana pool money between ${r0.prev} and ${r0.day}.` : "Builds up from daily pool snapshots."));
+  if (!rows.length) $("l-drops").replaceChildren(el("div", { class: "more" }, r0 ? `No stock lost 20% or more of its Solana pool money between ${r0.prev} and ${r0.day}.` : "Builds up from daily pool snapshots."));
   $("l-drops-note").textContent = r0 ? `Real-pool reserves on Solana, ${r0.prev} against ${r0.day}, stocks with at least $10K in pools the day before. Reserves move with the token's price too, so a 20% fall means money left the pools. Only tokens whose pools were read on both days are compared.` : "";
 }
 
 function renderLeague() {
-  const sectors = Object.keys(BUCKETS?.solana?.sector || {}).map(k => {
-    const x = BUCKETS.solana.sector[k], v = { sol: x.solana_dex?.v || 0, oth: x.other_dex?.v || 0, cex: x.cex?.v || 0 };
+  const sectors = Object.keys(BUCKETS?.all?.sector || {}).map(k => {
+    const x = BUCKETS.all.sector[k], v = { sol: x.solana_dex?.v || 0, oth: x.other_dex?.v || 0, cex: x.cex?.v || 0 };
     v.tot = v.sol + v.oth + v.cex;
     return { name: k, value: v.tot, note: `${Math.max(...BK.map(([b]) => x[b]?.assets || 0))} stocks`,
-      segs: VENUES.map(q => ({ v: v[q.key], color: q.color })), tipTitle: `${k} · stocks on Solana`, tipRows: venueRows(v).concat(liqRows(x)) };
+      segs: VENUES.map(q => ({ v: v[q.key], color: q.color })), tipTitle: `${k} · whole market`, tipRows: venueRows(v).concat(liqRows(x)) };
   }).sort((a, b) => b.value - a.value);
   cardLegend("l-sectors", ALL3());
   barList($("l-sectors"), sectors, { limit: 5 });
