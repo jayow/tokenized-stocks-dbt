@@ -31,3 +31,11 @@ seeds:
           - accepted_values:
               arguments:
                 values: ['stablecoin', 'native']
+
+  - name: us_market_holidays
+    description: >
+      Full-day closures of the New York Stock Exchange in 2026 and 2027 (nyse.com holiday calendar). Early closes
+      are not listed: those days count as normal trading days from 9am to 4pm New York time.
+    columns:
+      - name: day
+        tests: [unique, not_null]

@@ -119,3 +119,20 @@ models:
     columns:
       - name: holders
         tests: [not_null]
+
+  - name: stg_onchain__pool_ohlcv_hour
+    description: Hourly volume per pool (GeckoTerminal hourly candles), for real pools with over $1,000 of 24h volume.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [network_id, pool_address, hour_at]
+    columns:
+      - name: volume_usd
+        tests: [not_null]
+
+  - name: stg_onchain__token_pool_fetches
+    description: Every (day, network, token) whose pool list was fetched, empty lists included.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, network_id, token_address]

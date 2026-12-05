@@ -7,6 +7,8 @@ Writes to $SITE_DIR/data/:
   chains.json            per asset, DEX volume by network in the latest 24h snapshot
   cex.json               per asset, CEX volume and 2% depth by exchange in the latest 24h snapshot
   market.json            latest 24h split for two scopes: solana (stocks with a Solana token) and all (whole market)
+  sessions.json          real-pool DEX volume by US market session, last 28 days, market and per asset
+  reserves.json          real-pool reserves per stock and chain bucket, latest pool snapshot against the one before
   buckets.json           volume, liquidity and holders per venue bucket, per scope, level (market, sector, issuer,
                          asset) and key, latest 24h snapshot
   holders.json           per asset, weekly holder counts on Solana and on other chains since launch
@@ -127,6 +129,31 @@ def main():
     """):
         buckets.setdefault(r.pop("scope"), {}).setdefault(r.pop("level"), {}).setdefault(r.pop("key"), {})[r.pop("bucket")] = r
     (tmp / "buckets.json").write_text(json.dumps(buckets))
+
+    # Volume by US market session: {window: [...], scope: {level: {key: {bucket: {session: {...}}}}}}
+    sessions = {}
+    for r in rows(con, """
+        select scope, level, key, bucket, session, volume_usd as v, volume_per_hour as vph, hours as h, pools,
+            cast(window_start as varchar) as ws, cast(window_end as varchar) as we
+        from marts.agg_session_28d
+    """):
+        sessions["window"] = [r.pop("ws"), r.pop("we")]
+        sessions.setdefault(r.pop("scope"), {}).setdefault(r.pop("level"), {}).setdefault(r.pop("key"), {}) \
+            .setdefault(r.pop("bucket"), {})[r.pop("session")] = r
+    (tmp / "sessions.json").write_text(json.dumps(sessions))
+
+    # Real-pool reserve change per stock and chain bucket, latest pool snapshot against the one before.
+    drops = rows(con, """
+        select cast(c.snapshot_date as varchar) as day, cast(c.prev_date as varchar) as prev, c.asset_id, c.bucket,
+            c.reserve_before_usd as before, c.reserve_after_usd as after, c.change_usd, c.change_pct,
+            c.pools_before, c.pools_after, d.on_solana
+        from marts.fct_asset_reserve_change_daily as c
+        inner join marts.dim_asset as d using (asset_id)
+        where c.snapshot_date = (select max(snapshot_date) from marts.fct_asset_reserve_change_daily)
+          and greatest(c.reserve_before_usd, c.reserve_after_usd) >= 10000
+        order by c.change_usd
+    """)
+    (tmp / "reserves.json").write_text(json.dumps(drops))
 
     # Weekly holders per asset: {asset_id: [[week, solana, other], ...]}
     holders = {}

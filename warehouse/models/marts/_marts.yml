@@ -246,3 +246,40 @@ models:
           - accepted_values:
               arguments:
                 values: ['market', 'sector', 'issuer', 'asset']
+
+  - name: agg_session_28d
+    description: >
+      Real-pool DEX volume by US stock market session (open 9am to 4pm New York on trading days, closed the rest
+      of a trading day, weekend and holidays), last 28 full UTC days, from GeckoTerminal hourly pool candles.
+      Levels: market (scope all and solana) and asset (scope all). volume_per_hour divides by calendar hours.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [scope, level, key, bucket, session]
+    columns:
+      - name: session
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['open', 'closed', 'weekend']
+      - name: bucket
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['solana_dex', 'other_dex']
+      - name: volume_usd
+        tests: [non_negative]
+
+  - name: fct_asset_reserve_change_daily
+    description: >
+      Real-pool reserves per stock and chain bucket against the previous pool snapshot, counting only tokens whose
+      pool list was fetched on both days. Basis for reserve drop alerts.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, asset_id, bucket]
+    columns:
+      - name: reserve_before_usd
+        tests: [non_negative]
+      - name: reserve_after_usd
+        tests: [non_negative]

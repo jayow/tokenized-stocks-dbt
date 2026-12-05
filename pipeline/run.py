@@ -30,6 +30,12 @@ def steps(mode):
     ]
     # Pool lists (for real-pool reserves) and weekly holder counts run in every mode.
     out += [("extract pools", [PY, "pipeline/extract.py", "pools"], ROOT)]
+    # Hourly candles of today's real pools, for volume by US market session.
+    out += [
+        ("dbt pool tokens", dbt + ["build", *d, "--select", "+int_pool_tokens", "stg_onchain__pool_ohlcv_hour"],
+         ROOT / "warehouse"),
+        ("extract ohlcv_hour", [PY, "pipeline/extract.py", "ohlcv_hour"], ROOT),
+    ]
     # LIGHT=1 skips the pool candle history (the bulk of the API calls) and keeps the daily 24h snapshot.
     # Use it once the free Analyst key ends and a smaller plan is in place.
     if os.environ.get("LIGHT") != "1":

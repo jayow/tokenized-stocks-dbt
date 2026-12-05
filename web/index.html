@@ -110,6 +110,7 @@ h1 { font: 700 30px/1.15 var(--display); letter-spacing: -.02em; margin: 2px 0 4
 .mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0 14px; }
 .mini .v { font: 650 22px/1.1 var(--display); letter-spacing: -.02em; }
 .mini .l { font-size: 12.5px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+.link { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
 .mini .l i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--grid); }
 .three h3 { font: 600 14px/1.3 var(--body); margin: 0 0 12px; }
@@ -206,6 +207,18 @@ footer p { margin: 0; }
       <p class="eyebrow">Sectors · stocks on Solana, all venues</p>
       <div class="bl num" id="l-sectors"></div>
     </div>
+    <div class="pair" style="margin-bottom:16px">
+      <div class="card">
+        <p class="eyebrow">When it trades · stocks on Solana, DEX volume per hour</p>
+        <div class="bl num" id="l-sessions"></div>
+        <p class="fine" id="l-sessions-note"></p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Reserve drops · Solana pools, 20% or more in a day</p>
+        <div class="bl num" id="l-drops"></div>
+        <p class="fine" id="l-drops-note"></p>
+      </div>
+    </div>
     <div class="pair">
       <div class="card">
         <p class="eyebrow">Issuers · whole market, all venues</p>
@@ -232,6 +245,7 @@ footer p { margin: 0; }
     <div class="mini num" id="d-mini"></div>
     <div class="tall" id="d-bar"></div>
     <div class="mini num" id="d-liq"></div>
+    <div class="mini num" id="d-sess"></div>
     <div class="hchart" id="d-holders"></div>
     <div class="three">
       <div><h3>CEXes</h3><div class="bl num" id="d-cex"></div></div>
@@ -260,6 +274,7 @@ footer p { margin: 0; }
         <li>Grouping: CoinGecko's own /rwas data. Every issuer's token for a stock counts toward it.</li>
         <li>Scope: stocks with at least one issuer's token on Solana. Every other stock and ETF in CoinGecko's /rwas is tracked too, as the whole market to compare against. One snapshot daily, just after 00:00 UTC.</li>
         <li>Liquidity: DEX reserves in real pools (GeckoTerminal pools of every token with over $1,000 in pools) and CEX ±2% depth (CoinGecko tickers). Holders: GeckoTerminal weekly holder counts since launch, for every token with DEX volume or reserves.</li>
+        <li>Market sessions: GeckoTerminal hourly candles of every real pool with over $1,000 of 24h volume, last 28 days, in New York time. Market open is 9am to 4pm on trading days; weekends and full-day exchange holidays count as closed for the weekend group. Reserve drops: real-pool reserves on Solana, each daily pool snapshot against the one before.</li>
         <li>Sectors: CoinGecko's own types (Stock, ETF, Pre-IPO).</li>
         <li>Raw volume, no wash filter. Depth (CEX ±2%) and pool reserves (DEX) are different measures, shown side by side.</li>
       </ul>
@@ -301,7 +316,8 @@ const VENUES = [
 ];
 
 const state = { query: "", scope: "solana", sort: "total", dir: -1, showAll: false, token: null };
-let TOKENS = [], CHAINS = {}, CEX = {}, WRAPPERS = {}, LEAGUE = { issuers: [], chains: [] }, META = {}, MARKET = {}, BUCKETS = {}, HOLDERS = {};
+let TOKENS = [], CHAINS = {}, CEX = {}, WRAPPERS = {}, LEAGUE = { issuers: [], chains: [] }, META = {}, MARKET = {}, BUCKETS = {}, HOLDERS = {}, SESSIONS = {}, RESERVES = [];
+const SESS = [["open", "Market open", "9am to 4pm New York, trading days"], ["closed", "Market closed", "weeknights"], ["weekend", "Weekend and holidays", "no stock market"]];
 const BK = [["solana_dex", "sol"], ["other_dex", "oth"], ["cex", "cex"]];
 const B = (scope, level, key) => BUCKETS?.[scope]?.[level]?.[key] || {};
 const num = n => n == null || isNaN(n) ? "–" : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1) + "K" : String(Math.round(n));
@@ -379,7 +395,7 @@ function barList(box, rows, { head, limit = 8, moreLabel } = {}) {
 async function load() {
   const meta = await fetch("/data/meta.json").then(r => r.json());
   const V = encodeURIComponent(meta.exported_at);
-  const [tokens, chains, cex, wrappers, league, market, status, buckets, holders] = await Promise.all([
+  const [tokens, chains, cex, wrappers, league, market, status, buckets, holders, sessions, reserves] = await Promise.all([
     fetch(`/data/tokens.json?v=${V}`).then(r => r.json()),
     fetch(`/data/chains.json?v=${V}`).then(r => r.json()),
     fetch(`/data/cex.json?v=${V}`).then(r => r.json()),
@@ -389,8 +405,10 @@ async function load() {
     fetch("/status.json").then(r => r.ok ? r.json() : null).catch(() => null),
     fetch(`/data/buckets.json?v=${V}`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
     fetch(`/data/holders.json?v=${V}`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+    fetch(`/data/sessions.json?v=${V}`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+    fetch(`/data/reserves.json?v=${V}`).then(r => r.ok ? r.json() : []).catch(() => []),
   ]);
-  BUCKETS = buckets; HOLDERS = holders;
+  BUCKETS = buckets; HOLDERS = holders; SESSIONS = sessions; RESERVES = reserves;
   TOKENS = tokens.filter(t => (t.total_24h || 0) > 0); CHAINS = chains; CEX = cex; WRAPPERS = wrappers; LEAGUE = league; META = meta; MARKET = market;
   const ts = (market.all || market).window_end_at;
   $("stamp").replaceChildren(el("i"), document.createTextNode(`Snapshot ${fmtTs(ts)}`));
@@ -463,6 +481,42 @@ function renderVenues() {
 }
 
 /* ---------- tier 2 ---------- */
+const sessOf = x => {
+  const o = {};
+  for (const [k] of SESS) {
+    const s = x?.solana_dex?.[k] || {}, a = x?.other_dex?.[k] || {}, h = s.h || a.h || 0;
+    o[k] = { sol: s.v || 0, oth: a.v || 0, h };
+    o[k].tot = o[k].sol + o[k].oth;
+  }
+  return o;
+};
+const nameOf = id => { const t = TOKENS.find(x => x.asset_id === id); return t ? sym(t) : id; };
+const pickBtn = id => { const b = el("button", { class: "link", type: "button" }, nameOf(id)); b.onclick = () => selectToken(id); return b; };
+
+function renderSessions() {
+  const o = sessOf(SESSIONS?.solana?.market?.all), tot = sumBy(SESS, ([k]) => o[k].tot);
+  barList($("l-sessions"), SESS.map(([k, label, sub]) => {
+    const x = o[k], ph = { sol: x.h ? x.sol / x.h : 0, oth: x.h ? x.oth / x.h : 0 };
+    return { name: label, value: ph.sol + ph.oth, note: shareFmt(x.tot / (tot || 1)),
+      segs: [{ v: ph.sol, color: "var(--s1)" }, { v: ph.oth, color: "var(--s2)" }], tipTitle: `${label} · ${sub}`,
+      tipRows: [{ label: "Solana DEX per hour", value: usd(ph.sol), color: "var(--s1)" }, { label: "Other chains' DEX per hour", value: usd(ph.oth), color: "var(--s2)" },
+        { label: "Volume, 28 days", value: usd(x.tot) }, { label: "Share of volume", value: pct(x.tot / (tot || 1)) }, { label: "Hours in window", value: String(x.h) }] };
+  }), { head: ["Session", "", "Per hour", "Share"] });
+  const w = SESSIONS.window || [];
+  $("l-sessions-note").textContent = w.length ? `Real-pool volume from hourly pool candles, ${w[0].slice(0, 10)} to ${w[1].slice(0, 10)} (28 days, UTC). Per hour divides by the hours each session had, so a short session is not penalized. Market open counts the 9am hour, which includes the half hour before the 9:30 open.` : "Builds up from the first hourly candle fetch.";
+}
+
+function renderDrops() {
+  const rows = RESERVES.filter(r => r.on_solana && r.bucket === "solana_dex" && r.before >= 10000 && r.change_pct <= -0.2);
+  barList($("l-drops"), rows.map(r => ({ name: nameOf(r.asset_id), nameEl: pickBtn(r.asset_id), value: -r.change_usd, note: pct(r.change_pct, 0),
+    segs: [{ v: 1, color: "var(--s1)" }], tipTitle: `${nameOf(r.asset_id)} · Solana pools`,
+    tipRows: [{ label: `Reserves ${r.prev}`, value: usd(r.before) }, { label: `Reserves ${r.day}`, value: usd(r.after) }, { label: "Change", value: `${usd(r.change_usd)} · ${pct(r.change_pct, 0)}` }, { label: "Real pools", value: `${r.pools_before} → ${r.pools_after}` }] })),
+    { head: ["Stock", "", "Lost", "Change"], limit: 8 });
+  const r0 = RESERVES[0];
+  if (!rows.length) $("l-drops").replaceChildren(el("div", { class: "more" }, r0 ? `No stock on Solana lost 20% or more of its Solana pool money between ${r0.prev} and ${r0.day}.` : "Builds up from daily pool snapshots."));
+  $("l-drops-note").textContent = r0 ? `Real-pool reserves on Solana, ${r0.prev} against ${r0.day}, stocks with at least $10K in pools the day before. Reserves move with the token's price too, so a 20% fall means money left the pools. Only tokens whose pools were read on both days are compared.` : "";
+}
+
 function renderLeague() {
   const sectors = Object.keys(BUCKETS?.solana?.sector || {}).map(k => {
     const x = BUCKETS.solana.sector[k], v = { sol: x.solana_dex?.v || 0, oth: x.other_dex?.v || 0, cex: x.cex?.v || 0 };
@@ -471,6 +525,7 @@ function renderLeague() {
       segs: VENUES.map(q => ({ v: v[q.key], color: q.color })), tipTitle: `${k} · stocks on Solana`, tipRows: venueRows(v).concat(liqRows(x)) };
   }).sort((a, b) => b.value - a.value);
   barList($("l-sectors"), sectors, { limit: 5 });
+  renderSessions(); renderDrops();
 
   barList($("l-issuers"), LEAGUE.issuers.map(r => {
     const v = { sol: r.sol, oth: r.oth, cex: r.cex, tot: r.total };
@@ -525,6 +580,12 @@ function renderDetail() {
   lcell(usd(x.solana_dex?.l), "Solana pool reserves", "var(--s1)");
   lcell(usd(x.other_dex?.l), "Other chains' pool reserves", "var(--s2)");
   lcell(usd(x.cex?.l), "CEX ±2% depth", "var(--s3)");
+  const so = sessOf(SESSIONS?.all?.asset?.[t.asset_id]), sb = $("d-sess"); sb.replaceChildren();
+  for (const [k, label] of SESS) {
+    const d = el("div"); d.append(el("div", { class: "v" }, so[k].h ? usd(so[k].tot / so[k].h) : "–"), el("div", { class: "l" }, `DEX per hour, ${label.toLowerCase()}`)); sb.append(d);
+  }
+  const rc = RESERVES.find(r => r.asset_id === t.asset_id && r.bucket === "solana_dex"), d4 = el("div");
+  d4.append(el("div", { class: "v" }, rc ? pct(rc.change_pct, 0) : "–"), el("div", { class: "l" }, rc ? `Solana reserves since ${rc.prev}` : "Solana reserves, day change")); sb.append(d4);
   holdersChart($("d-holders"), HOLDERS[t.asset_id] || [], sym(t));
 
   const cexList = CEX[t.asset_id] || [];

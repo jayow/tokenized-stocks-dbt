@@ -18,6 +18,8 @@ sources:
         description: /onchain/networks/{net}/tokens/{addr}/pools, one row per day, token and page
       - name: pool_ohlcv_day
         description: /onchain/networks/{net}/pools/{pool}/ohlcv/day, one row per pool and before_timestamp page
+      - name: pool_ohlcv_hour
+        description: /onchain/networks/{net}/pools/{pool}/ohlcv/hour, one row per day and pool (1000 hours on first fetch, new hours after)
       - name: coin_market_chart
         description: /coins/{id}/market_chart days=max, latest snapshot per coin
       - name: coin_tickers

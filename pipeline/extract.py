@@ -11,6 +11,8 @@ Steps (run in this order, with `dbt build` between them, see Makefile):
   snapshot      24h snapshots that have no history in the API, saved daily so history builds up:
                 CEX and DEX tickers per coin, GeckoTerminal 24h volume per token and network (all pools),
                 and exchange details (centralized or not) for every exchange seen in the tickers
+  ohlcv_hour    hourly candles (up to 1000 hours back, then only new hours) for every real pool with over $1,000 of
+                24h volume in the latest pool snapshot, plus pools already followed in the last 28 days
   holders       weekly holder counts back to launch (/holders_chart) for every token with DEX volume or
                 reserves in the latest snapshot, refreshed when older than 7 days
 
@@ -79,6 +81,14 @@ def pools(con, args):
     # Real-pool reserves need the pool list of every token with money in pools; candle history needs the
     # history set's pools (not fetched with LIGHT=1).
     rows = _active_tokens(con, 1000, 1e18)
+    # Tokens that had real-pool reserves in the last pool snapshot are fetched again, so a token whose pools
+    # emptied today shows as a drop instead of dropping out of the comparison.
+    rows += raw.query(con, """
+        select distinct p.coingecko_id, a.network_id, a.token_address
+        from intermediate.int_pool_tokens as p
+        inner join intermediate.int_token_chain_addresses as a using (coingecko_id, network_id)
+        where p.snapshot_date = (select max(snapshot_date) from intermediate.int_pool_tokens)
+          and p.is_real and not p.is_broken and p.reserve_usd > 0""")
     if os.environ.get("LIGHT") != "1":
         rows += raw.query(con, """
             select a.coingecko_id, a.network_id, a.token_address
@@ -160,6 +170,43 @@ def ohlcv(con, args):
             if i % 200 == 0:
                 print(f"  {i}/{len(futures)} pools, {cg.calls} calls", flush=True)
     print(f"ohlcv: {failed} pools failed", flush=True)
+
+
+def ohlcv_hour(con, args):
+    """Hourly candles for the market session split. First fetch: 1000 hours back; after that only the hours
+    since the last candle (plus a few, so the last partial hour is refetched whole)."""
+    only = coin_filter(args)
+    pools_ = raw.query(con, """
+        select distinct coingecko_id, network_id, pool_address
+        from intermediate.int_pool_tokens
+        where snapshot_date = (select max(snapshot_date) from intermediate.int_pool_tokens)
+          and is_real and not is_broken and volume_24h_usd > 1000
+        union
+        select distinct p.coingecko_id, h.network_id, h.pool_address
+        from staging.stg_onchain__pool_ohlcv_hour as h
+        inner join intermediate.int_pool_tokens as p using (network_id, pool_address)
+        where h.hour_at > current_timestamp - interval 28 day""")
+    pairs = sorted({(p["network_id"], p["pool_address"]) for p in pools_ if not only or p["coingecko_id"] in only})
+    last = {(r["network_id"], r["pool_address"]): r["last_hour"] for r in raw.query(con, """
+        select network_id, pool_address, max(hour_at) as last_hour
+        from staging.stg_onchain__pool_ohlcv_hour group by network_id, pool_address""")}
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
+    print(f"ohlcv_hour: {len(pairs)} pools, {sum(1 for k in pairs if k not in last)} new", flush=True)
+
+    def get_hours(net, pool, limit):
+        p = {"limit": limit, "currency": "usd"}
+        try:
+            data = cg.get(f"/onchain/networks/{net}/pools/{pool}/ohlcv/hour", **p)
+        except cg.NotFound:
+            return []
+        return [(f"{TODAY}:{net}:{pool}", {"network": net, "pool": pool, **p}, data)]
+    calls = []
+    for net, pool in pairs:
+        have = last.get((net, pool))
+        limit = 1000 if have is None else min(1000, int((now - have).total_seconds() // 3600) + 3)
+        calls.append((get_hours, net, pool, limit))
+    for _ in _run_threads(con, "pool_ohlcv_hour", "ohlcv_hour", calls):
+        pass
 
 
 def market_chart(con, args):
@@ -293,7 +340,7 @@ def holders(con, args):
 
 
 STEPS = {"refs": refs, "rwas": rwas, "pools": pools, "ohlcv": ohlcv, "market_chart": market_chart, "snapshot": snapshot,
-         "holders": holders}
+         "ohlcv_hour": ohlcv_hour, "holders": holders}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
